@@ -1,0 +1,13 @@
+{
+  "name": "izvestia-kalmykii-portal",
+  "version": "1.0.0",
+  "description": "Backend and portal for Izvestia Kalmykii newspaper",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1",
+    "sqlite3": "^5.1.7"
+  }
+}
