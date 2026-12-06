@@ -3,21 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Известия Калмыкии</title>
+  <title>Известия Калмыкии — Общественно-политическая газета</title>
   <style>
     :root {
       --primary: #133873;
       --primary-dark: #0a2044;
+      --primary-mid: #1d53a8;
       --primary-soft: #eef3fb;
       --accent: #c89b3c;
-      --bg: #eef2f7;
+      --accent-soft: rgba(200, 155, 60, 0.16);
+      --bg: #f3f6fa;
       --surface: #ffffff;
-      --text: #121722;
-      --muted: #5a6577;
-      --border: rgba(19, 56, 115, 0.14);
-      --radius: 14px;
+      --surface-subtle: #f9fbfe;
+      --text: #121826;
+      --muted: #5a6578;
+      --border: rgba(19, 56, 115, 0.12);
+      --border-strong: rgba(19, 56, 115, 0.22);
+      --shadow-sm: 0 6px 20px rgba(10, 32, 68, 0.05);
+      --shadow-md: 0 14px 34px rgba(10, 32, 68, 0.09);
+      --shadow-lg: 0 24px 60px rgba(10, 32, 68, 0.18);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --font-serif: "Georgia", "Times New Roman", serif;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Arial, sans-serif;
     }
 
     * {
@@ -26,11 +36,19 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: var(--font-sans);
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(19, 56, 115, 0.07), transparent 40%),
+        radial-gradient(circle at 92% 6%, rgba(200, 155, 60, 0.07), transparent 36%),
+        var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.6;
+      overflow-x: clip;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -48,156 +66,325 @@
       text-decoration: none;
     }
 
-    /* Мобильный контейнер */
-    .phone-wrap {
-      max-width: 480px;
-      min-height: 100vh;
+    @keyframes riseIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .rise {
+      animation: riseIn 0.38s var(--ease) both;
+    }
+
+    /* Индикатор прокрутки */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-mid), var(--accent));
+      z-index: 200;
+      transition: width 0.08s linear;
+    }
+
+    .wrap {
+      max-width: 1220px;
       margin: 0 auto;
-      background: var(--bg);
-      padding-bottom: 84px;
+      padding: 0 20px;
+    }
+
+    /* Верхняя тонкая полоса */
+    .topstrip {
+      background: var(--primary-dark);
+      color: #dbe6f7;
+      font-size: 12.5px;
+      padding: 7px 0;
+    }
+    .topstrip-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .topstrip-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .pill-gold {
+      background: rgba(200, 155, 60, 0.2);
+      color: #f7dc9c;
+      border: 1px solid rgba(200, 155, 60, 0.35);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .topstrip-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      padding: 5px 11px;
+      min-height: 32px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.2s var(--ease);
+    }
+    .topstrip-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
     }
 
     /* Шапка */
-    .m-header {
-      background: var(--surface);
+    .header {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 14px 0;
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 90;
+      transition: box-shadow 0.25s var(--ease);
     }
-
-    .m-top {
+    .header.scrolled {
+      box-shadow: var(--shadow-sm);
+    }
+    .header-top {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 10px;
+      align-items: center;
+      padding: 14px 0 10px;
+      gap: 14px;
     }
-
-    .m-brand {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 14px;
       min-width: 0;
     }
-
-    .m-logo {
-      height: 40px;
+    .brand-logo {
+      height: 52px;
       width: auto;
       object-fit: contain;
       mix-blend-mode: multiply;
       flex-shrink: 0;
     }
-
-    .m-title {
+    .brand-mark {
+      width: 50px;
+      height: 50px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-mid));
+      color: #fff;
       font-family: var(--font-serif);
-      font-size: 17px;
+      font-weight: 700;
+      font-size: 21px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 24px;
       font-weight: 700;
       color: var(--primary);
-      line-height: 1.15;
+      line-height: 1.12;
       text-transform: uppercase;
+      letter-spacing: 0.3px;
     }
-
-    .m-sub {
-      font-size: 11.5px;
+    .brand-tagline {
+      font-size: 12.5px;
       color: var(--muted);
+      margin-top: 2px;
     }
 
-    .m-tip-btn {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 10px;
-      min-height: 38px;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    /* Вкладки разделов */
-    .m-tabs {
+    /* Навигация */
+    .nav {
       display: flex;
-      gap: 4px;
+      gap: 6px;
       overflow-x: auto;
       scrollbar-width: none;
+      border-top: 1px solid var(--border);
     }
-    .m-tabs::-webkit-scrollbar {
+    .nav::-webkit-scrollbar {
       display: none;
     }
-    .m-tab {
+    .nav-btn {
       background: transparent;
       border: none;
       border-bottom: 2.5px solid transparent;
-      padding: 10px 12px;
-      min-height: 40px;
-      font-size: 13px;
-      font-weight: 600;
       color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 16px;
+      min-height: 44px;
       white-space: nowrap;
+      transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
     }
-    .m-tab.active {
+    .nav-btn:hover {
+      color: var(--primary);
+    }
+    .nav-btn.active {
       color: var(--primary);
       border-bottom-color: var(--primary);
     }
 
-    .m-content {
-      padding: 14px;
-    }
-
-    .m-page {
-      display: none;
-    }
-    .m-page.active {
-      display: block;
-    }
-
-    /* Строка дня */
-    .m-ticker {
+    /* Главная лента дня */
+    .ticker {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 10px 12px;
-      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding: 9px 0;
+      font-size: 13.5px;
+    }
+    .ticker-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      font-size: 13px;
+      gap: 12px;
     }
-    .m-ticker-text {
-      flex: 1;
+    .ticker-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       min-width: 0;
+      flex: 1;
+      cursor: pointer;
+    }
+    .dot-gold {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+      flex-shrink: 0;
+    }
+    .ticker-tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    .ticker-headline {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       font-weight: 500;
     }
-    .m-ticker-next {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: none;
-      border-radius: 7px;
-      width: 34px;
-      height: 34px;
-      font-size: 16px;
+    .ticker-controls {
+      display: flex;
+      gap: 6px;
       flex-shrink: 0;
     }
+    .ticker-controls button {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      transition: all 0.2s var(--ease);
+    }
+    .ticker-controls button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
 
-    /* Поиск и рубрики */
-    .m-search {
+    /* Страницы */
+    .page {
+      display: none;
+      padding: 24px 0 64px;
+    }
+    .page.active {
+      display: block;
+      animation: riseIn 0.35s var(--ease);
+    }
+
+    .grid-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 26px;
+      align-items: start;
+    }
+
+    /* Фильтры и поиск */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .cats {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .cats::-webkit-scrollbar {
+      display: none;
+    }
+    .cat-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 7px 14px;
+      min-height: 36px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.2s var(--ease);
+    }
+    .cat-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .cat-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 8px;
+    }
+    .search-input-wrap {
+      flex: 1;
       display: flex;
       align-items: center;
       gap: 8px;
-      background: var(--surface);
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 11px;
-      padding: 0 12px;
+      padding: 0 13px;
       min-height: 44px;
-      margin-bottom: 10px;
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
     }
-    .m-search input {
+    .search-input-wrap:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .search-input-wrap input {
       border: none;
       background: transparent;
       outline: none;
@@ -205,542 +392,943 @@
       font-size: 15px;
       color: var(--text);
     }
-
-    .m-cats {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding-bottom: 4px;
-      margin-bottom: 14px;
-    }
-    .m-cats::-webkit-scrollbar {
-      display: none;
-    }
-    .m-cat {
-      background: var(--surface);
+    .reset-btn {
+      background: var(--bg);
       border: 1px solid var(--border);
       color: var(--muted);
-      border-radius: 999px;
-      padding: 7px 13px;
-      min-height: 36px;
-      font-size: 12.5px;
+      border-radius: 11px;
+      padding: 0 14px;
+      min-height: 44px;
+      font-size: 13px;
       font-weight: 600;
-      white-space: nowrap;
     }
-    .m-cat.active {
-      background: var(--primary);
-      color: #fff;
+    .reset-btn:hover {
       border-color: var(--primary);
+      color: var(--primary);
     }
 
-    /* Главная карточка */
-    .m-hero {
-      background: linear-gradient(145deg, var(--primary-dark), var(--primary));
-      color: #fff;
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 14px;
+    /* Главная статья */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+      cursor: pointer;
+      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
     }
-    .m-badge {
+    .hero:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+    .hero-top {
+      background: linear-gradient(135deg, #081c3b 0%, var(--primary) 58%, var(--primary-mid) 100%);
+      color: #fff;
+      padding: 28px;
+    }
+    .hero-badge {
       display: inline-block;
       background: var(--accent);
       color: #111827;
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 5px;
+      padding: 4px 10px;
+      border-radius: 6px;
       text-transform: uppercase;
-      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
     }
-    .m-hero h1 {
+    .hero h1 {
       font-family: var(--font-serif);
-      font-size: 19px;
-      line-height: 1.28;
-      margin-bottom: 8px;
-    }
-    .m-hero p {
-      font-size: 13.5px;
-      color: rgba(255, 255, 255, 0.88);
+      font-size: 25px;
+      line-height: 1.25;
       margin-bottom: 10px;
+      font-weight: 700;
     }
-    .m-hero-foot {
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.78);
+    .hero-meta {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+    .hero-bottom {
+      padding: 18px 24px;
+      background: var(--surface-subtle);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 16px;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+    .hero-link {
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    /* Карточки новостей и выпусков */
-    .m-list {
+    /* Заголовок ленты */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-left: 4px solid var(--primary);
+      padding-left: 12px;
+      margin-bottom: 16px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sec-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    /* Лента материалов */
+    .feed {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 14px;
     }
-    .m-card {
+    .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), border-color 0.22s var(--ease);
     }
-    .m-card-meta {
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+    .card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 11.5px;
+      gap: 10px;
+      font-size: 12px;
       color: var(--muted);
-      margin-bottom: 5px;
+      margin-bottom: 7px;
+      flex-wrap: wrap;
     }
-    .m-tag {
+    .card-meta-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .tag {
       color: var(--primary);
       font-weight: 800;
       text-transform: uppercase;
+      letter-spacing: 0.35px;
     }
-    .m-card h2,
-    .m-card h3 {
+    .save-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      min-height: 32px;
+      border-radius: 7px;
+      transition: all 0.2s var(--ease);
+    }
+    .save-btn:hover,
+    .save-btn.saved {
+      color: #9a6b0d;
+      background: var(--accent-soft);
+      border-color: rgba(200, 155, 60, 0.35);
+    }
+    .card h2,
+    .card h3 {
       font-family: var(--font-serif);
-      font-size: 16.5px;
+      font-size: 18.5px;
       line-height: 1.3;
       margin-bottom: 6px;
+      transition: color 0.2s var(--ease);
     }
-    .m-card p {
-      font-size: 13.5px;
+    .card:hover h2 {
+      color: var(--primary);
+    }
+    .card p {
+      font-size: 14.5px;
       color: var(--muted);
     }
 
-    .m-btn {
+    /* Сайдбар */
+    .aside {
       display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .box-title {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      padding-bottom: 10px;
+      margin-bottom: 13px;
+      border-bottom: 1.5px solid var(--border-strong);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn-main {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 7px;
       width: 100%;
       min-height: 44px;
-      border-radius: 10px;
       border: none;
-      background: var(--primary);
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-mid));
       color: #fff;
       font-size: 14px;
       font-weight: 600;
-      margin-top: 10px;
-      padding: 10px 14px;
+      padding: 10px 16px;
+      transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
     }
-    .m-btn-light {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid var(--border);
+    .btn-main:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(19, 56, 115, 0.22);
     }
 
-    /* Нижнее меню для телефона */
-    .m-bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      max-width: 480px;
-      margin: 0 auto;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 6px 4px env(safe-area-inset-bottom, 6px);
-      z-index: 60;
-    }
-    .m-nav-item {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 6px 2px;
-      min-height: 46px;
-      border-radius: 8px;
+    .popular-item {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
+      gap: 11px;
+      align-items: flex-start;
+      padding: 7px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.2s var(--ease);
     }
-    .m-nav-item span {
-      font-size: 16px;
+    .popular-item:hover {
+      background: var(--primary-soft);
+    }
+    .popular-num {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
       line-height: 1;
+      min-width: 22px;
     }
-    .m-nav-item.active {
+    .popular-text {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      min-height: 34px;
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: all 0.2s var(--ease);
+    }
+    .chip:hover {
+      border-color: var(--primary);
       color: var(--primary);
       background: var(--primary-soft);
     }
 
-    /* Модалка */
-    .m-modal-bg {
+    /* Подвал */
+    .footer {
+      background: var(--primary-dark);
+      color: #cbd5e1;
+      padding: 36px 0 24px;
+      font-size: 13.5px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 20px;
+    }
+    .footer h4 {
+      color: #fff;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      color: #94a3b8;
+    }
+
+    /* Тост */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px);
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s var(--ease);
+      z-index: 400;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Модальное окно */
+    .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(8, 18, 38, 0.65);
+      background: rgba(7, 17, 36, 0.65);
+      backdrop-filter: blur(5px);
       display: none;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
-      z-index: 100;
+      padding: 14px;
+      z-index: 300;
     }
-    .m-modal-bg.open {
+    .modal-bg.open {
       display: flex;
     }
-    .m-modal {
+    .modal {
       background: var(--surface);
+      color: var(--text);
       width: 100%;
-      max-width: 480px;
-      max-height: 88vh;
+      max-width: 720px;
+      max-height: 90vh;
       overflow-y: auto;
-      border-radius: 18px 18px 0 0;
-      padding: 18px 16px 28px;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      animation: riseIn 0.25s var(--ease);
     }
-    .m-modal-top {
+    .modal-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
       margin-bottom: 10px;
     }
-    .m-close {
+    .modal-close {
       background: var(--bg);
-      border: none;
+      border: 1px solid var(--border);
+      color: var(--text);
       width: 36px;
       height: 36px;
       border-radius: 50%;
       font-size: 16px;
-      color: var(--text);
+      flex-shrink: 0;
     }
-    .m-modal-title {
+    .modal-title {
       font-family: var(--font-serif);
-      font-size: 19px;
+      font-size: 22px;
       line-height: 1.3;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
-    .m-modal-body {
-      font-size: 15px;
-      color: var(--text);
+    .modal-body {
+      font-size: 16px;
     }
-    .m-modal-body p {
-      margin-bottom: 12px;
+    .modal-body p {
+      margin-bottom: 13px;
     }
-    .m-field {
-      margin-bottom: 12px;
+
+    .field {
+      margin-bottom: 13px;
     }
-    .m-field label {
+    .field label {
       display: block;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
-    .m-field input,
-    .m-field textarea {
+    .field input,
+    .field textarea {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
+      padding: 10px 13px;
+      border: 1px solid var(--border-strong);
       border-radius: 10px;
-      font-size: 15px;
       background: var(--bg);
       color: var(--text);
+      font-size: 15px;
+    }
+
+    /* Адаптив под планшеты и телефоны */
+    @media (max-width: 920px) {
+      .grid-layout {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .header {
+        position: static;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .wrap {
+        padding: 0 14px;
+      }
+      .brand-logo {
+        height: 42px;
+      }
+      .brand-name {
+        font-size: 18px;
+      }
+      .brand-tagline {
+        font-size: 11.5px;
+      }
+      .nav-btn {
+        padding: 11px 12px;
+        font-size: 13px;
+      }
+      .hero-top {
+        padding: 20px 18px;
+      }
+      .hero h1 {
+        font-size: 19px;
+      }
+      .hero-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 18px;
+        gap: 10px;
+        font-size: 14px;
+      }
+      .card {
+        padding: 15px;
+      }
+      .card h2,
+      .card h3 {
+        font-size: 17px;
+      }
+      .modal-bg {
+        align-items: flex-end;
+        padding: 0;
+      }
+      .modal {
+        border-radius: 20px 20px 0 0;
+        padding: 20px 16px 26px;
+        max-height: 92vh;
+      }
+      .modal-title {
+        font-size: 19px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="phone-wrap">
-    <header class="m-header">
-      <div class="m-top">
-        <div class="m-brand">
-          <img src="logo.jpg" alt="Известия Калмыкии" class="m-logo" onerror="this.style.display='none'" />
+  <div class="progress-bar" id="progress-bar"></div>
+
+  <div class="topstrip">
+    <div class="wrap topstrip-inner">
+      <div class="topstrip-left">
+        <span class="pill-gold">Республика Калмыкия</span>
+        <span id="today-label">г. Элиста</span>
+        <span>16+</span>
+      </div>
+      <button type="button" class="topstrip-btn" onclick="openTipModal()">✉️ Сообщить новость</button>
+    </div>
+  </div>
+
+  <header class="header" id="site-header">
+    <div class="wrap">
+      <div class="header-top">
+        <a href="#feed" class="brand" onclick="switchTab('feed'); resetAll(); return false;">
+          <img
+            src="logo.jpg"
+            alt="Известия Калмыкии"
+            class="brand-logo"
+            onerror="this.style.display='none'; document.getElementById('brand-mark').style.display='flex';"
+          />
+          <div class="brand-mark" id="brand-mark">ИК</div>
           <div>
-            <div class="m-title">Известия Калмыкии</div>
-            <div class="m-sub" id="m-date">Республика Калмыкия</div>
+            <div class="brand-name">Известия Калмыкии</div>
+            <div class="brand-tagline">Общественно-политическая газета • Издаётся с 1991 года</div>
+          </div>
+        </a>
+      </div>
+
+      <nav class="nav" aria-label="Разделы">
+        <button type="button" class="nav-btn active" data-tab="feed" onclick="switchTab('feed')">📰 Лента новостей</button>
+        <button type="button" class="nav-btn" data-tab="docs" onclick="switchTab('docs')">⚖️ Официальные документы</button>
+        <button type="button" class="nav-btn" data-tab="about" onclick="switchTab('about')">🏛 О редакции</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="ticker">
+    <div class="wrap ticker-inner">
+      <div class="ticker-main" onclick="openTickerArticle()">
+        <span class="dot-gold"></span>
+        <span class="ticker-tag">Главное</span>
+        <span class="ticker-headline" id="ticker-headline">Загрузка заголовков...</span>
+      </div>
+      <div class="ticker-controls">
+        <button type="button" onclick="prevHeadline()" title="Назад">‹</button>
+        <button type="button" onclick="nextHeadline()" title="Вперёд">›</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ЛЕНТА -->
+  <main class="wrap page active" id="page-feed">
+    <div class="grid-layout">
+      <div>
+        <div class="toolbar">
+          <div class="cats" id="cats">
+            <button type="button" class="cat-btn active" data-cat="all">Все новости</button>
+            <button type="button" class="cat-btn" data-cat="Политика">Политика</button>
+            <button type="button" class="cat-btn" data-cat="Экономика">Экономика</button>
+            <button type="button" class="cat-btn" data-cat="Общество">Общество</button>
+            <button type="button" class="cat-btn" data-cat="Районы РК">Районы РК</button>
+            <button type="button" class="cat-btn" data-cat="Культура">Культура и спорт</button>
+          </div>
+
+          <div class="search-bar">
+            <div class="search-input-wrap">
+              <span>🔍</span>
+              <input type="text" id="search-input" placeholder="Поиск по новостям, районам и событиям..." />
+            </div>
+            <button type="button" class="reset-btn" onclick="resetAll()">Сброс</button>
           </div>
         </div>
-        <button type="button" class="m-tip-btn" onclick="openTip()">✉️ Новость</button>
-      </div>
 
-      <div class="m-tabs">
-        <button type="button" class="m-tab active" data-page="feed" onclick="goPage('feed')">Лента</button>
-        <button type="button" class="m-tab" data-page="pdf" onclick="goPage('pdf')">PDF-номера</button>
-        <button type="button" class="m-tab" data-page="docs" onclick="goPage('docs')">Документы</button>
-        <button type="button" class="m-tab" data-page="about" onclick="goPage('about')">Редакция</button>
-      </div>
-    </header>
-
-    <main class="m-content">
-      <!-- ЛЕНТА -->
-      <section class="m-page active" id="page-feed">
-        <div class="m-ticker">
-          <span class="m-ticker-text" id="m-ticker" onclick="openHero()">Главное за день</span>
-          <button type="button" class="m-ticker-next" onclick="nextTicker()" title="Следующая">›</button>
-        </div>
-
-        <div class="m-search">
-          <span>🔍</span>
-          <input type="text" id="m-search" placeholder="Поиск по новостям и районам..." />
-        </div>
-
-        <div class="m-cats" id="m-cats">
-          <button type="button" class="m-cat active" data-cat="all">Все</button>
-          <button type="button" class="m-cat" data-cat="Политика">Политика</button>
-          <button type="button" class="m-cat" data-cat="Экономика">Экономика</button>
-          <button type="button" class="m-cat" data-cat="Общество">Общество</button>
-          <button type="button" class="m-cat" data-cat="Районы РК">Районы РК</button>
-          <button type="button" class="m-cat" data-cat="Культура">Культура</button>
-        </div>
-
-        <article class="m-hero" onclick="openHero()">
-          <span class="m-badge">Главная тема</span>
-          <h1>Развитие АПК и поддержка фермерских хозяйств Калмыкии</h1>
-          <p>Субсидирование стоянок, мелиорация и подготовка к сезону в районах республики.</p>
-          <div class="m-hero-foot">
-            <span>г. Элиста</span>
-            <strong>Читать →</strong>
+        <article class="hero rise" onclick="openHeroModal()">
+          <div class="hero-top">
+            <span class="hero-badge">Главная тема</span>
+            <h1>Развитие агропромышленного комплекса и поддержка фермерских хозяйств Калмыкии в новом сезоне</h1>
+            <div class="hero-meta">Сегодня, 10:30 • Экономика и АПК • г. Элиста</div>
+          </div>
+          <div class="hero-bottom">
+            <span>В правительстве республики обсудили меры субсидирования животноводческих стоянок, обновление мелиоративных систем и подготовку к сезонным работам в районах.</span>
+            <span class="hero-link">Читать →</span>
           </div>
         </article>
 
-        <div class="m-list" id="m-news-list"></div>
-      </section>
-
-      <!-- PDF-НОМЕРА -->
-      <section class="m-page" id="page-pdf">
-        <div class="m-list">
-          <div class="m-card">
-            <div class="m-card-meta">
-              <span class="m-tag">Свежий выпуск</span>
-              <span>01.12.2026</span>
-            </div>
-            <h3>Газета № 29 (6171)</h3>
-            <p>Выпуск от 01.12.2026 — события республики и официальные публикации.</p>
-            <a href="issue-29-6171-2026-12-01.pdf" target="_blank" class="m-btn">Открыть PDF</a>
-            <a href="issue-29-6171-2026-12-01.pdf" download class="m-btn m-btn-light">Скачать файл</a>
-          </div>
-
-          <div class="m-card">
-            <div class="m-card-meta">
-              <span class="m-tag">Архив</span>
-              <span>28.11.2026</span>
-            </div>
-            <h3>Газета № 28 (6170)</h3>
-            <p>Выпуск от 28.11.2026 — районные материалы и постановления.</p>
-            <a href="issue-28-6170-2026-11-28.pdf" target="_blank" class="m-btn">Открыть PDF</a>
-            <a href="issue-28-6170-2026-11-28.pdf" download class="m-btn m-btn-light">Скачать файл</a>
-          </div>
+        <div class="sec-head">
+          <h2 class="sec-title" id="feed-title">Лента новостей</h2>
+          <span id="feed-count" style="font-size: 13px; color: var(--muted);"></span>
         </div>
-      </section>
 
-      <!-- ДОКУМЕНТЫ -->
-      <section class="m-page" id="page-docs">
-        <div class="m-list">
-          <div class="m-card">
-            <div class="m-card-meta">
-              <span class="m-tag">Документ</span>
-              <span>01.12.2026</span>
-            </div>
-            <h3>О мерах социальной поддержки многодетных семей в Республике Калмыкия</h3>
-            <p>Региональные гарантии и порядок оформления выплат.</p>
-            <a href="issue-29-6171-2026-12-01.pdf" target="_blank" class="m-btn m-btn-light">Открыть выпуск № 29</a>
-          </div>
-
-          <div class="m-card">
-            <div class="m-card-meta">
-              <span class="m-tag">Постановление</span>
-              <span>28.11.2026</span>
-            </div>
-            <h3>Перечень общественных территорий для благоустройства</h3>
-            <p>Обновление общественных пространств в Элисте и районах.</p>
-            <a href="issue-28-6170-2026-11-28.pdf" target="_blank" class="m-btn m-btn-light">Открыть выпуск № 28</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- О РЕДАКЦИИ -->
-      <section class="m-page" id="page-about">
-        <div class="m-card">
-          <h3>«Известия Калмыкии»</h3>
-          <p style="margin-bottom: 10px;">Республиканская общественно-политическая газета. Издаётся с 1991 года.</p>
-          <p><strong>Адрес:</strong> 358000, г. Элиста, ул. Ленина, 243</p>
-          <p><strong>Телефон:</strong> +7 (84722) 3-45-67</p>
-          <p><strong>Индекс подписки:</strong> П2418</p>
-          <button type="button" class="m-btn" onclick="openTip()">Написать в редакцию</button>
-        </div>
-      </section>
-    </main>
-
-    <nav class="m-bottom-nav">
-      <button type="button" class="m-nav-item active" data-page="feed" onclick="goPage('feed')">
-        <span>📰</span>Лента
-      </button>
-      <button type="button" class="m-nav-item" data-page="pdf" onclick="goPage('pdf')">
-        <span>📄</span>PDF
-      </button>
-      <button type="button" class="m-nav-item" data-page="docs" onclick="goPage('docs')">
-        <span>⚖️</span>Документы
-      </button>
-      <button type="button" class="m-nav-item" data-page="about" onclick="goPage('about')">
-        <span>🏛</span>Редакция
-      </button>
-    </nav>
-  </div>
-
-  <!-- Модальное окно -->
-  <div class="m-modal-bg" id="m-modal-bg" onclick="if(event.target===this) closeModal()">
-    <div class="m-modal">
-      <div class="m-modal-top">
-        <span class="m-tag" id="m-modal-tag">Рубрика</span>
-        <button type="button" class="m-close" onclick="closeModal()">✕</button>
+        <div class="feed" id="feed-list"></div>
       </div>
-      <h3 class="m-modal-title" id="m-modal-title">Заголовок</h3>
-      <div class="m-modal-body" id="m-modal-body"></div>
+
+      <aside class="aside">
+        <section class="box">
+          <div class="box-title"><span>Приём сообщений</span></div>
+          <p style="font-size: 13.5px; color: var(--muted); margin-bottom: 12px;">
+            Знаете важное событие в вашем районе или хотите предложить тему редакции? Напишите нам напрямую.
+          </p>
+          <button type="button" class="btn-main" onclick="openTipModal()">✉️ Написать в редакцию</button>
+        </section>
+
+        <section class="box">
+          <div class="box-title"><span>Самое читаемое</span></div>
+          <div id="popular-box"></div>
+        </section>
+
+        <section class="box" id="bookmarks-box" style="display: none;">
+          <div class="box-title">
+            <span>Сохранённое</span>
+            <span id="bookmarks-count" style="font-size: 12px; color: var(--primary);">0</span>
+          </div>
+          <div id="bookmarks-list"></div>
+        </section>
+
+        <section class="box">
+          <div class="box-title"><span>Районы Калмыкии</span></div>
+          <div class="chips">
+            <button type="button" class="chip" onclick="filterByPlace('Элиста')">Элиста</button>
+            <button type="button" class="chip" onclick="filterByPlace('Лаганск')">Лаганский</button>
+            <button type="button" class="chip" onclick="filterByPlace('Черноземельск')">Черноземельский</button>
+            <button type="button" class="chip" onclick="filterByPlace('Городовиковск')">Городовиковский</button>
+            <button type="button" class="chip" onclick="filterByPlace('Яшкуль')">Яшкульский</button>
+            <button type="button" class="chip" onclick="filterByPlace('Целинн')">Целинный</button>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ДОКУМЕНТЫ -->
+  <section class="wrap page" id="page-docs">
+    <div class="sec-head">
+      <h2 class="sec-title">Официальные документы и публикации</h2>
+      <span style="font-size: 13.5px; color: var(--muted);">Нормативные акты и извещения</span>
+    </div>
+
+    <div class="card rise" onclick="openModal('О дополнительных мерах социальной поддержки многодетных семей', 'Официальный документ • 01.12.2026', 'Документ устанавливает региональные гарантии и порядок оформления мер социальной поддержки для многодетных семей в Республике Калмыкия.')">
+      <div class="card-top">
+        <span class="tag">Официальная публикация</span>
+        <span>01.12.2026</span>
+      </div>
+      <h3>О дополнительных мерах социальной поддержки многодетных семей в Республике Калмыкия</h3>
+      <p>Региональные гарантии и порядок оформления выплат для многодетных семей на территории республики.</p>
+    </div>
+
+    <div class="card rise" style="margin-top: 14px;" onclick="openModal('Постановление об утверждении перечня общественных территорий для благоустройства', 'Постановление • 28.11.2026', 'В перечень вошли общественные пространства, отобранные с учётом предложений жителей и муниципальных программ благоустройства в Элисте и районах.')">
+      <div class="card-top">
+        <span class="tag">Постановление</span>
+        <span>28.11.2026</span>
+      </div>
+      <h3>Постановление об утверждении перечня общественных территорий для благоустройства</h3>
+      <p>Приоритетное обновление скверов, дворов и общественных пространств в Элисте и районах.</p>
+    </div>
+  </section>
+
+  <!-- О РЕДАКЦИИ -->
+  <section class="wrap page" id="page-about">
+    <div class="sec-head">
+      <h2 class="sec-title">О редакции газеты «Известия Калмыкии»</h2>
+      <span style="font-size: 13.5px; color: var(--muted);">Контакты и подписка</span>
+    </div>
+
+    <div class="card rise" style="cursor: default;">
+      <h3>Республиканское общественно-политическое издание</h3>
+      <p style="margin-bottom: 12px;">Газета освещает ключевые события жизни Республики Калмыкия и города Элисты: работу органов власти, развитие сельского хозяйства и промышленности, социальные программы, культуру, спорт и жизнь всех районов.</p>
+      <p style="margin-bottom: 6px;"><strong>Адрес редакции:</strong> 358000, Республика Калмыкия, г. Элиста, ул. Ленина, 243</p>
+      <p style="margin-bottom: 6px;"><strong>Телефон:</strong> +7 (84722) 3-45-67</p>
+      <p style="margin-bottom: 14px;"><strong>Подписной индекс:</strong> П2418</p>
+      <button type="button" class="btn-main" style="max-width: 260px;" onclick="openTipModal()">✉️ Написать в редакцию</button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h4>Газета «Известия Калмыкии»</h4>
+          <p>Республиканское общественно-политическое издание. Освещение ключевых событий Элисты и районов Республики Калмыкия.</p>
+        </div>
+        <div>
+          <h4>Редакция</h4>
+          <p>358000, Республика Калмыкия,<br>г. Элиста, ул. Ленина, 243</p>
+          <p style="margin-top: 8px;">Тел.: +7 (84722) 3-45-67<br>Email: redaction@izvestia-rk.ru</p>
+        </div>
+        <div>
+          <h4>Разделы</h4>
+          <p><a href="#feed" onclick="switchTab('feed'); return false;">Лента новостей</a></p>
+          <p style="margin-top: 6px;"><a href="#docs" onclick="switchTab('docs'); return false;">Официальные документы</a></p>
+          <p style="margin-top: 6px;"><a href="#about" onclick="switchTab('about'); return false;">О редакции</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Газета «Известия Калмыкии». Все права защищены.</span>
+        <span>Свидетельство о регистрации СМИ ПИ № ТУ08-00142</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-bg" id="modal-bg" onclick="if (event.target === this) closeModal()">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-top">
+        <span class="tag" id="modal-tag">Рубрика</span>
+        <button type="button" class="modal-close" onclick="closeModal()" aria-label="Закрыть">✕</button>
+      </div>
+      <h3 class="modal-title" id="modal-title">Заголовок</h3>
+      <div class="modal-body" id="modal-body"></div>
     </div>
   </div>
 
   <script>
-    const news = [
+    const articles = [
       {
+        id: 1,
         category: "Общество",
-        date: "Сегодня",
-        title: "В Элисте открыли обновлённый молодёжный культурно-образовательный центр",
-        excerpt: "Лекторий, коворкинг и занятия по калмыцкому языку и истории.",
-        text: "В столице Калмыкии открылся новый молодёжный центр с лекторием, коворкингом и площадкой для культурных и образовательных встреч."
+        date: "Сегодня, 12:15",
+        read: "2 мин",
+        title: "В Элисте открыли обновлённый культурно-образовательный центр для молодёжи",
+        excerpt: "Новое пространство оснащено лекторием, коворкингом и студией для изучения калмыцкого языка и истории.",
+        text: "В столице Калмыкии открылся обновлённый молодёжный центр. На площадке будут проходить лекции, мастер-классы, встречи с деятелями культуры и языковые клубы с упором на доступную среду и современное оснащение."
       },
       {
+        id: 2,
         category: "Районы РК",
-        date: "Сегодня",
-        title: "В Лаганском и Черноземельском районах обновляют водопроводные сети",
-        excerpt: "Работы улучшат водоснабжение жителей прибрежных и степных посёлков.",
-        text: "Коммунальные службы обновляют магистральные трубы и насосное оборудование, чтобы повысить надёжность водоснабжения в районах республики."
+        date: "Сегодня, 09:40",
+        read: "3 мин",
+        title: "В Лаганском и Черноземельском районах завершают модернизацию водопроводных сетей",
+        excerpt: "Работы идут по региональной программе повышения надёжности коммунальной инфраструктуры.",
+        text: "Специалисты завершают укладку новых магистральных труб и монтаж насосного оборудования. Обновление сетей повысит стабильность водоснабжения жителей прибрежных и степных посёлков."
       },
       {
+        id: 3,
         category: "Политика",
-        date: "Вчера",
-        title: "В Народном Хурале обсудили поддержку малого бизнеса",
-        excerpt: "Рассматриваются льготы для проектов в сфере туризма и ремёсел.",
-        text: "На заседании парламентского комитета обсудили меры поддержки предпринимателей, развивающих местные сервисы и внутренний туризм."
+        date: "Вчера, 17:20",
+        read: "2 мин",
+        title: "Депутаты Народного Хурала рассмотрели поправки в закон о поддержке малого бизнеса",
+        excerpt: "Предлагается продлить налоговые каникулы для начинающих предпринимателей в туризме и ремёслах.",
+        text: "На заседании парламентского комитета обсудили поддержку локального предпринимательства. Льготный режим поможет запускать новые проекты в сфере внутреннего туризма и народных промыслов."
       },
       {
+        id: 4,
         category: "Культура",
-        date: "Вчера",
-        title: "Национальный оркестр Калмыкии выступит с праздничной программой",
-        excerpt: "В программе — традиционные домбровые мелодии и современные произведения.",
-        text: "Зрителей ждёт концерт с участием Национального оркестра Калмыкии, объединяющий классические мотивы и современные аранжировки."
+        date: "Вчера, 14:05",
+        read: "2 мин",
+        title: "Национальный оркестр Калмыкии представит праздничную программу в Большом зале",
+        excerpt: "В программе — традиционные домбровые наигрыши и сочинения современных композиторов.",
+        text: "Концерт объединит классические степные мелодии и современные аранжировки. Билеты на вечернюю программу доступны в том числе по Пушкинской карте."
       },
       {
+        id: 5,
         category: "Экономика",
-        date: "02.12.2026",
-        title: "Поставки продукции животноводства из Калмыкии выросли на 14%",
-        excerpt: "Основной объём составляет мясная продукция региональных предприятий.",
-        text: "Предприятия агропромышленного комплекса республики увеличили объёмы переработки и расширили географию поставок продукции."
+        date: "2 декабря 2026",
+        read: "3 мин",
+        title: "Экспорт продукции животноводства из Калмыкии вырос на 14% с начала года",
+        excerpt: "Основной объём поставок составляет мясная продукция региональных перерабатывающих предприятий.",
+        text: "Предприятия республики нарастили объёмы переработки и расширили поставки продукции благодаря программам поддержки на обновление холодильного и упаковочного оборудования."
       }
     ];
 
-    let cat = "all";
-    let query = "";
+    let activeCat = "all";
+    let searchText = "";
     let tickerIdx = 0;
+    let savedIds = JSON.parse(localStorage.getItem("ik_bookmarks_v2") || "[]");
 
-    document.getElementById("m-date").textContent =
-      new Date().toLocaleDateString("ru-RU", { day: "numeric", month: "long" }) + " • Элиста";
+    document.getElementById("today-label").textContent =
+      new Date().toLocaleDateString("ru-RU", { day: "numeric", month: "long" }) + " • г. Элиста";
 
-    function goPage(page) {
-      document.querySelectorAll(".m-page").forEach(el => el.classList.remove("active"));
-      document.getElementById("page-" + page).classList.add("active");
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
 
-      document.querySelectorAll(".m-tab, .m-nav-item").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.page === page);
-      });
+    function switchTab(tab) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById("page-" + tab).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function updateTicker() {
-      const item = news[tickerIdx % news.length];
-      document.getElementById("m-ticker").textContent = item.title;
+    function updateHeadline() {
+      const item = articles[tickerIdx % articles.length];
+      document.getElementById("ticker-headline").textContent = `${item.title} (${item.date})`;
     }
-    function nextTicker() {
-      tickerIdx = (tickerIdx + 1) % news.length;
-      updateTicker();
+    function nextHeadline() {
+      tickerIdx = (tickerIdx + 1) % articles.length;
+      updateHeadline();
+    }
+    function prevHeadline() {
+      tickerIdx = (tickerIdx - 1 + articles.length) % articles.length;
+      updateHeadline();
+    }
+    function openTickerArticle() {
+      openById(articles[tickerIdx % articles.length].id);
+    }
+    setInterval(nextHeadline, 6500);
+
+    function toggleSave(e, id) {
+      e.stopPropagation();
+      if (savedIds.includes(id)) {
+        savedIds = savedIds.filter(x => x !== id);
+        toast("Удалено из сохранённого");
+      } else {
+        savedIds.push(id);
+        toast("Сохранено в закладки");
+      }
+      localStorage.setItem("ik_bookmarks_v2", JSON.stringify(savedIds));
+      renderFeed();
+      renderBookmarks();
     }
 
-    function renderList() {
-      const q = query.trim().toLowerCase();
-      const filtered = news.filter(item => {
-        const okCat = cat === "all" || item.category === cat;
-        const okQ = !q || item.title.toLowerCase().includes(q) || item.excerpt.toLowerCase().includes(q);
-        return okCat && okQ;
-      });
+    function renderBookmarks() {
+      const box = document.getElementById("bookmarks-box");
+      const list = document.getElementById("bookmarks-list");
+      const count = document.getElementById("bookmarks-count");
+      const items = articles.filter(a => savedIds.includes(a.id));
 
-      const box = document.getElementById("m-news-list");
-      if (!filtered.length) {
-        box.innerHTML = `<div class="m-card"><p>Ничего не найдено.</p></div>`;
+      count.textContent = items.length;
+      if (!items.length) {
+        box.style.display = "none";
         return;
       }
-
-      box.innerHTML = filtered.map((item, i) => `
-        <article class="m-card" onclick="openArticle(${i})">
-          <div class="m-card-meta">
-            <span class="m-tag">${item.category}</span>
-            <span>${item.date}</span>
-          </div>
-          <h2>${item.title}</h2>
-          <p>${item.excerpt}</p>
-        </article>
+      box.style.display = "block";
+      list.innerHTML = items.map(a => `
+        <div class="popular-item" onclick="openById(${a.id})">
+          <span class="popular-num">★</span>
+          <div class="popular-text">${a.title}</div>
+        </div>
       `).join("");
     }
 
-    function openArticle(idx) {
-      const item = news[idx];
-      document.getElementById("m-modal-tag").textContent = `${item.category} • ${item.date}`;
-      document.getElementById("m-modal-title").textContent = item.title;
-      document.getElementById("m-modal-body").innerHTML = `<p>${item.text}</p>`;
-      document.getElementById("m-modal-bg").classList.add("open");
+    function renderFeed() {
+      const q = searchText.trim().toLowerCase();
+      const filtered = articles.filter(a => {
+        const okCat = activeCat === "all" || a.category === activeCat;
+        const okQ = !q || a.title.toLowerCase().includes(q) || a.excerpt.toLowerCase().includes(q) || a.category.toLowerCase().includes(q);
+        return okCat && okQ;
+      });
+
+      document.getElementById("feed-title").textContent =
+        activeCat === "all" ? "Лента новостей" : `Рубрика: ${activeCat}`;
+      document.getElementById("feed-count").textContent = `Материалов: ${filtered.length}`;
+
+      const container = document.getElementById("feed-list");
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="cursor:default;"><p>По вашему запросу ничего не найдено.</p></div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((a, i) => {
+        const isSaved = savedIds.includes(a.id);
+        return `
+          <article class="card rise" style="animation-delay: ${i * 0.04}s" onclick="openById(${a.id})">
+            <div class="card-top">
+              <div class="card-meta-group">
+                <span class="tag">${a.category}</span>
+                <span>•</span>
+                <span>${a.date}</span>
+                <span>•</span>
+                <span>${a.read}</span>
+              </div>
+              <button type="button" class="save-btn ${isSaved ? "saved" : ""}" onclick="toggleSave(event, ${a.id})">
+                ${isSaved ? "★ В закладках" : "☆ Сохранить"}
+              </button>
+            </div>
+            <h2>${a.title}</h2>
+            <p>${a.excerpt}</p>
+          </article>
+        `;
+      }).join("");
     }
 
-    function openHero() {
-      document.getElementById("m-modal-tag").textContent = "Главная тема • Экономика";
-      document.getElementById("m-modal-title").textContent = "Развитие АПК и поддержка фермерских хозяйств Калмыкии";
-      document.getElementById("m-modal-body").innerHTML =
-        "<p>В республике обсудили меры поддержки животноводческих стоянок, восстановление мелиорации и подготовку к сезонным работам в районах.</p>";
-      document.getElementById("m-modal-bg").classList.add("open");
+    function renderPopular() {
+      document.getElementById("popular-box").innerHTML = articles.slice(0, 3).map((a, idx) => `
+        <div class="popular-item" onclick="openById(${a.id})">
+          <span class="popular-num">0${idx + 1}</span>
+          <div>
+            <div class="popular-text">${a.title}</div>
+            <div style="font-size: 11.5px; color: var(--muted); margin-top: 2px;">${a.category} • ${a.date}</div>
+          </div>
+        </div>
+      `).join("");
     }
 
-    function openTip() {
-      document.getElementById("m-modal-tag").textContent = "Редакция";
-      document.getElementById("m-modal-title").textContent = "Сообщить новость";
-      document.getElementById("m-modal-body").innerHTML = `
-        <form onsubmit="event.preventDefault(); document.getElementById('m-modal-body').innerHTML='<p>Сообщение отправлено в редакцию.</p>';">
-          <div class="m-field">
-            <label>Имя и район</label>
-            <input type="text" required placeholder="Например: Санал, Элиста" />
+    function openById(id) {
+      const a = articles.find(x => x.id === id);
+      if (!a) return;
+      openModal(a.title, `${a.category} • ${a.date} • ${a.read}`, a.text);
+    }
+
+    function openHeroModal() {
+      openModal(
+        "Развитие агропромышленного комплекса и поддержка фермерских хозяйств Калмыкии в новом сезоне",
+        "Главная тема • Экономика • г. Элиста",
+        "В правительстве Республики Калмыкия прошло совещание по развитию животноводства и растениеводства. Основные акценты сделаны на поддержке семейных ферм, развитии мелиорации и подготовке техники в районах."
+      );
+    }
+
+    function openModal(title, tag, text) {
+      document.getElementById("modal-tag").textContent = tag;
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-body").innerHTML = `<p>${text}</p>`;
+      document.getElementById("modal-bg").classList.add("open");
+    }
+
+    function openTipModal() {
+      document.getElementById("modal-tag").textContent = "Обратная связь";
+      document.getElementById("modal-title").textContent = "Сообщить новость в редакцию";
+      document.getElementById("modal-body").innerHTML = `
+        <form onsubmit="event.preventDefault(); document.getElementById('modal-body').innerHTML='<p style=&quot;padding:14px;background:var(--primary-soft);border-radius:10px;font-weight:600;&quot;>✅ Сообщение отправлено в редакцию газеты «Известия Калмыкии».</p>'; toast('Отправлено в редакцию');">
+          <div class="field">
+            <label>Ваше имя и район</label>
+            <input type="text" required placeholder="Например: Баатр, г. Элиста" />
           </div>
-          <div class="m-field">
-            <label>Телефон или почта</label>
-            <input type="text" required placeholder="+7..." />
+          <div class="field">
+            <label>Телефон или Email</label>
+            <input type="text" required placeholder="+7 (___) ___-__-__" />
           </div>
-          <div class="m-field">
+          <div class="field">
             <label>Текст сообщения</label>
-            <textarea rows="3" required placeholder="Опишите событие..."></textarea>
+            <textarea rows="3" required placeholder="Расскажите о событии..."></textarea>
           </div>
-          <button type="submit" class="m-btn">Отправить</button>
+          <button type="submit" class="btn-main">Отправить сообщение</button>
         </form>
       `;
-      document.getElementById("m-modal-bg").classList.add("open");
+      document.getElementById("modal-bg").classList.add("open");
     }
 
     function closeModal() {
-      document.getElementById("m-modal-bg").classList.remove("open");
+      document.getElementById("modal-bg").classList.remove("open");
     }
 
-    document.getElementById("m-cats").addEventListener("click", e => {
+    function filterByPlace(place) {
+      activeCat = "all";
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === "all"));
+      searchText = place;
+      document.getElementById("search-input").value = place;
+      renderFeed();
+      document.getElementById("feed-title").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetAll() {
+      activeCat = "all";
+      searchText = "";
+      document.getElementById("search-input").value = "";
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === "all"));
+      renderFeed();
+    }
+
+    document.getElementById("cats").addEventListener("click", e => {
       if (e.target.dataset.cat) {
-        cat = e.target.dataset.cat;
-        document.querySelectorAll(".m-cat").forEach(b => b.classList.toggle("active", b === e.target));
-        renderList();
+        activeCat = e.target.dataset.cat;
+        document.querySelectorAll(".cat-btn").forEach(b => b.classList.toggle("active", b === e.target));
+        renderFeed();
       }
     });
 
-    document.getElementById("m-search").addEventListener("input", e => {
-      query = e.target.value;
-      renderList();
+    document.getElementById("search-input").addEventListener("input", e => {
+      searchText = e.target.value;
+      renderFeed();
     });
 
-    updateTicker();
-    renderList();
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      document.getElementById("progress-bar").style.width = max > 0 ? `${Math.min(100, (y / max) * 100)}%` : "0%";
+      document.getElementById("site-header").classList.toggle("scrolled", y > 12);
+    });
+
+    updateHeadline();
+    renderFeed();
+    renderPopular();
+    renderBookmarks();
   </script>
 </body>
 </html>
