@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Известия Калмыкии — Общественно-политическая газета Республики Калмыкия</title>
+  <style>
+    :root {
+      --primary: #7a1c24;        /* Благородный бордовый акцент */
+      --primary-dark: #571117;
+      --gold: #c89b3c;           /* Степной золотой акцент */
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --text: #1c1e21;
+      --text-muted: #5f6672;
+      --border: #dfe3e8;
+      --radius: 10px;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      --font-serif: "Georgia", "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    /* Режим для слабовидящих */
+    body.a11y-mode {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --text: #000000;
+      --text-muted: #000000;
+      --primary: #000000;
+      --primary-dark: #000000;
+      --border: #000000;
+      font-size: 19px;
+    }
+    body.a11y-mode * {
+      box-shadow: none !important;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Верхняя информационная панель */
+    .topbar {
+      background: #181a1f;
+      color: #e4e6eb;
+      font-size: 13px;
+      padding: 8px 0;
+    }
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .topbar-info {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .a11y-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .a11y-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* Шапка газеты */
+    .header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0 0;
+    }
+    .header-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-emblem {
+      width: 54px;
+      height: 54px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-weight: bold;
+      font-size: 24px;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--primary);
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+    .brand-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Поиск */
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      width: 100%;
+      max-width: 340px;
+    }
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .search-box span {
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    /* Навигация и рубрики */
+    .nav-bar {
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-bar::-webkit-scrollbar {
+      display: none;
+    }
+    .nav-list {
+      display: flex;
+      list-style: none;
+      gap: 4px;
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+    }
+    .nav-btn:hover {
+      color: var(--primary);
+    }
+    .nav-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Главная сетка контента */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 24px;
+      margin-top: 24px;
+      margin-bottom: 48px;
+    }
+
+    /* Главная новость (Hero) */
+    .hero-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .hero-card:hover {
+      transform: translateY(-2px);
+    }
+    .hero-banner {
+      height: 280px;
+      background: linear-gradient(135deg, #571117 0%, #8f242e 60%, #c89b3c 100%);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      color: #fff;
+      position: relative;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--gold);
+      color: #181a1f;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 5px;
+      text-transform: uppercase;
+      width: fit-content;
+      margin-bottom: 12px;
+    }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .hero-meta {
+      font-size: 13px;
+      opacity: 0.9;
+    }
+    .hero-body {
+      padding: 18px 24px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    /* Секции и заголовки */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      border-left: 4px solid var(--primary);
+      padding-left: 12px;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    /* Лента новостей */
+    .news-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .news-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .news-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .news-card-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .news-tag {
+      color: var(--primary);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .news-card-title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .news-card-excerpt {
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+
+    /* Боковая колонка (Сайдбар) */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .widget {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .widget-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Карточка свежего PDF-номера */
+    .pdf-showcase {
+      background: linear-gradient(180deg, #faf7f2 0%, #f1ebe0 100%);
+      border: 1px solid #dfd3be;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    body.a11y-mode .pdf-showcase {
+      background: #fff;
+      border: 1px solid #000;
+    }
+    .newspaper-mockup {
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 12px;
+      margin: 0 auto 12px;
+      max-width: 190px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      text-align: left;
+    }
+    .mockup-head {
+      font-family: var(--font-serif);
+      font-size: 11px;
+      font-weight: bold;
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+    .mockup-lines div {
+      height: 5px;
+      background: #e0e0e0;
+      margin-bottom: 4px;
+      border-radius: 2px;
+    }
+    .mockup-lines div.accent {
+      height: 36px;
+      background: #f0e4e5;
+      margin: 6px 0;
+    }
+    .btn-primary {
+      display: block;
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 14px;
+      text-align: center;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+    .btn-outline {
+      display: block;
+      width: 100%;
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 9px 14px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 13.5px;
+      text-align: center;
+      margin-top: 8px;
+    }
+    .btn-outline:hover {
+      background: rgba(122, 28, 36, 0.06);
+    }
+
+    /* Архив PDF */
+    .archive-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .archive-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: var(--bg);
+      border-radius: 7px;
+      font-size: 13.5px;
+    }
+    .archive-item button {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .archive-item button:hover {
+      border-color: var(--primary);
+    }
+
+    /* Официальные документы */
+    .doc-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+    .doc-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .doc-date {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    /* Секция архива выпусков во всю ширину */
+    .pdf-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 36px 0;
+      margin-bottom: 36px;
+    }
+    .pdf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .pdf-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Подвал сайта */
+    .footer {
+      background: #181a1f;
+      color: #b0b5bd;
+      padding: 36px 0 24px;
+      font-size: 13.5px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 28px;
+      margin-bottom: 24px;
+    }
+    .footer h4 {
+      color: #fff;
+      font-family: var(--font-serif);
+      margin-bottom: 12px;
+      font-size: 16px;
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
+    /* Модальное окно для чтения статьи / PDF */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal {
+      background: var(--surface);
+      color: var(--text);
+      max-width: 720px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 12px;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.25);
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      margin: 10px 0 14px;
+      line-height: 1.3;
+    }
+    .modal-content p {
+      margin-bottom: 14px;
+      font-size: 16px;
+    }
+
+    /* Адаптивность для планшетов и смартфонов */
+    @media (max-width: 920px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .brand-title {
+        font-size: 22px;
+      }
+      .hero-banner {
+        height: 230px;
+        padding: 20px;
+      }
+      .hero-title {
+        font-size: 20px;
+      }
+      .search-box {
+        max-width: 100%;
+      }
+      .modal {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Верхняя панель -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-info">
+        <span id="current-date">Республика Калмыкия, г. Элиста</span>
+        <span>☀️ Элиста: +6°C</span>
+        <span>16+</span>
+      </div>
+      <button class="a11y-btn" id="toggle-a11y" type="button">
+        👁 Версия для слабовидящих
+      </button>
+    </div>
+  </div>
+
+  <!-- Шапка сайта -->
+  <header class="header">
+    <div class="container">
+      <div class="header-main">
+        <a href="#" class="brand" onclick="resetFilters(event)">
+          <div class="brand-emblem">ИК</div>
+          <div>
+            <div class="brand-title">Известия Калмыкии</div>
+            <div class="brand-subtitle">Общественно-политическая газета • Издаётся с 1991 года</div>
+          </div>
+        </a>
+
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Поиск по новостям и выпускам..." />
+          <span>🔍</span>
+        </div>
+      </div>
+
+      <!-- Рубрикатор -->
+      <nav class="nav-bar" aria-label="Рубрики газеты">
+        <ul class="nav-list" id="category-nav">
+          <li><button class="nav-btn active" data-cat="all">Все новости</button></li>
+          <li><button class="nav-btn" data-cat="Политика">Политика</button></li>
+          <li><button class="nav-btn" data-cat="Экономика">Экономика</button></li>
+          <li><button class="nav-btn" data-cat="Общество">Общество</button></li>
+          <li><button class="nav-btn" data-cat="Районы РК">Районы РК</button></li>
+          <li><button class="nav-btn" data-cat="Культура">Культура и спорт</button></li>
+          <li><a href="#pdf-archive-section" class="nav-btn" style="color: var(--primary);">📄 PDF-выпуски</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Основной контент -->
+  <main class="container main-grid">
+    <!-- Левая колонка: Главная тема + лента новостей -->
+    <div>
+      <!-- Главная новость -->
+      <article class="hero-card" id="hero-article">
+        <div class="hero-banner">
+          <span class="badge">Главная тема номера</span>
+          <h1 class="hero-title">Развитие агропромышленного комплекса и поддержка фермерских хозяйств Калмыкии в новом сезоне</h1>
+          <div class="hero-meta">Сегодня, 10:30 • Экономика и АПК • Элиста</div>
+        </div>
+        <div class="hero-body">
+          В правительстве республики обсудили меры субсидирования животноводческих стоянок, обновление мелиоративных систем и подготовку к весенне-полевым работам в районах.
+        </div>
+      </article>
+
+      <!-- Лента новостей -->
+      <div class="section-header">
+        <h2 class="section-title" id="feed-heading">Лента новостей</h2>
+        <span id="news-count" style="font-size: 13px; color: var(--text-muted);"></span>
+      </div>
+
+      <div class="news-feed" id="news-feed"></div>
+    </div>
+
+    <!-- Правая колонка: Свежий номер PDF и Официальные документы -->
+    <aside class="sidebar">
+      <!-- Блок свежего PDF-выпуска -->
+      <section class="widget">
+        <div class="widget-title">
+          <span>Свежий номер (PDF)</span>
+          <span style="font-size: 12px; color: var(--primary);">№ 134 (6892)</span>
+        </div>
+
+        <div class="pdf-showcase">
+          <div class="newspaper-mockup">
+            <div class="mockup-head">ИЗВЕСТИЯ КАЛМЫКИИ</div>
+            <div class="mockup-lines">
+              <div></div>
+              <div></div>
+              <div class="accent"></div>
+              <div></div>
+              <div></div>
+              <div></div>
+            </div>
+          </div>
+          <div style="font-weight: 700; font-size: 15px;">Выпуск от 4 декабря 2026</div>
+          <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 3px;">Формат PDF • 8 полос • 4.2 МБ</div>
+        </div>
+
+        <button class="btn-primary" type="button" onclick="openPdfModal('№ 134 (6892) от 4 декабря 2026', 'В свежем выпуске: итоги недели в Элисте, репортаж из Яшкульского района, программа культурных мероприятий на выходные и официальные документы Республики Калмыкия.')">
+          📖 Читать / Скачать PDF
+        </button>
+        <a href="#pdf-archive-section" class="btn-outline">Все PDF-выпуски за месяц</a>
+      </section>
+
+      <!-- Блок официальных документов -->
+      <section class="widget">
+        <div class="widget-title">
+          <span>Официальный раздел</span>
+        </div>
+        <div class="doc-item">
+          <span class="doc-date">03.12.2026 • Указ Главы РК</span>
+          <a href="#docs" onclick="openArticleModal('Официальный документ: Указ о дополнительных мерах социальной поддержки семей', 'Официальный раздел', '03.12.2026', 'Полный текст нормативного правового акта опубликован в печатном выпуске газеты «Известия Калмыкии» и вступает в силу со дня его официального опубликования.')">
+            О дополнительных мерах социальной поддержки многодетных семей в Республике Калмыкия
+          </a>
+        </div>
+        <div class="doc-item">
+          <span class="doc-date">01.12.2026 • Постановление Правительства</span>
+          <a href="#docs" onclick="openArticleModal('Постановление об утверждении региональной программы благоустройства', 'Официальный раздел', '01.12.2026', 'Документ определяет перечень общественных территорий г. Элисты и районных центров, подлежащих благоустройству в следующем календарном году.')">
+            Об утверждении перечня общественных территорий для благоустройства в г. Элисте
+          </a>
+        </div>
+        <div class="doc-item">
+          <span class="doc-date">28.11.2026 • Извещение</span>
+          <a href="#docs" onclick="openArticleModal('Извещение о проведении публичных слушаний по проекту бюджета', 'Официальный раздел', '28.11.2026', 'Публичные слушания состоятся в зале заседаний. Ознакомиться с материалами можно в свежем PDF-выпуске газеты.')">
+            Извещение о проведении публичных слушаний по проекту республиканского бюджета
+          </a>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Полноширинный блок архива PDF-выпусков -->
+  <section class="pdf-section" id="pdf-archive-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Архив PDF-выпусков газеты</h2>
+        <span style="font-size: 13.5px; color: var(--text-muted);">Электронные копии печатных номеров</span>
+      </div>
+
+      <div class="pdf-grid" id="pdf-grid"></div>
+    </div>
+  </section>
+
+  <!-- Подвал -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Газета «Известия Калмыкии»</h4>
+          <p>Республиканское общественно-политическое издание. Освещение ключевых событий Элисты и всех 13 районов Республики Калмыкия, официальные публикации органов власти.</p>
+        </div>
+        <div>
+          <h4>Редакция</h4>
+          <p>358000, Республика Калмыкия,<br>г. Элиста, ул. Ленина, 243</p>
+          <p style="margin-top: 8px;">Тел.: +7 (84722) 3-45-67<br>Email: redaction@izvestia-rk.ru</p>
+        </div>
+        <div>
+          <h4>Подписка и реклама</h4>
+          <p>Подписной индекс в каталоге Почты России: П2418</p>
+          <p style="margin-top: 8px;">Выходит 2 раза в неделю (вторник, пятница)</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 АУ РК «РИА Калмыкия» / Газета «Известия Калмыкии». Все права защищены.</span>
+        <span>Свидетельство о регистрации СМИ ПИ № ТУ08-00142</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно -->
+  <div class="modal-backdrop" id="modal-backdrop" onclick="closeModalOnBackdrop(event)">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" type="button" onclick="closeModal()" aria-label="Закрыть">✕</button>
+      <span class="news-tag" id="modal-category">Рубрика</span>
+      <h3 class="modal-title" id="modal-title">Заголовок</h3>
+      <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;" id="modal-meta">Дата</div>
+      <div class="modal-content" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    // База новостей для демонстрации работы ленты
+    const newsData = [
+      {
+        id: 1,
+        category: "Общество",
+        date: "Сегодня, 12:15",
+        title: "В Элисте открыли обновлённый культурно-образовательный центр для молодёжи",
+        excerpt: "Новое пространство оснащено мультимедийным лекторием, коворкингом и студией для изучения калмыцкого языка и истории.",
+        fullText: "В столице Калмыкии состоялось торжественное открытие современного молодёжного центра. На площадке будут проходить лекции, мастер-классы, встречи с деятелями культуры и языковые клубы. Особое внимание уделили доступности среды и техническому оснащению аудиторий."
+      },
+      {
+        id: 2,
+        category: "Районы РК",
+        date: "Сегодня, 09:40",
+        title: "В Лаганском и Черноземельском районах завершают модернизацию водопроводных сетей",
+        excerpt: "Работы проводятся в рамках региональной программы повышения качества коммунальной инфраструктуры.",
+        fullText: "Специалисты коммунальных служб завершают укладку новых магистральных труб и установку современных насосных станций. Реализация проекта позволит обеспечить бесперебойным водоснабжением более 12 тысяч жителей прибрежных и степных посёлков."
+      },
+      {
+        id: 3,
+        category: "Политика",
+        date: "Вчера, 17:20",
+        title: "Депутаты Народного Хурала рассмотрели поправки в закон о поддержке малого бизнеса",
+        excerpt: "Предлагается продлить налоговые каникулы для начинающих предпринимателей в сфере туризма и ремёсел.",
+        fullText: "На очередном заседании парламентского комитета обсудили стимулирование локального предпринимательства. Льготный режим налогообложения позволит снизить финансовую нагрузку на новые проекты, ориентированные на развитие внутреннего туризма в республике."
+      },
+      {
+        id: 4,
+        category: "Культура",
+        date: "Вчера, 14:05",
+        title: "Национальный оркестр Калмыкии представит праздничную программу в Большом зале",
+        excerpt: "В программе прозвучат традиционные домбровые наигрыши и произведения современных композиторов республики.",
+        fullText: "Концертная программа объединит классические степные мелодии и современные аранжировки. Билеты на мероприятие также доступны по Пушкинской карте для школьников и студентов."
+      },
+      {
+        id: 5,
+        category: "Экономика",
+        date: "2 декабря 2026",
+        title: "Экспорт продукции животноводства из Калмыкии вырос на 14% с начала года",
+        excerpt: "Основной объём поставок приходится на экологически чистую мясную продукцию местных перерабатывающих предприятий.",
+        fullText: "По данным профильного министерства, предприятия республики нарастили объёмы переработки и расширили географию поставок. Этому способствовала государственная поддержка на закупку современного холодильного и упаковочного оборудования."
+      },
+      {
+        id: 6,
+        category: "Районы РК",
+        date: "1 декабря 2026",
+        title: "В Городовиковском районе капитально отремонтировали сельский Дом культуры",
+        excerpt: "В здании обновили зрительный зал, кровлю и закупили новое звуковое оборудование.",
+        fullText: "Сельский Дом культуры является центром общественной жизни для нескольких близлежащих посёлков. После завершения ремонта здесь возобновили работу детские танцевальные и вокальные кружки."
+      }
+    ];
+
+    // База PDF-выпусков
+    const pdfIssues = [
+      { number: "№ 134 (6892)", date: "4 декабря 2026", pages: "8 полос", size: "4.2 МБ", highlight: "Итоги недели, АПК республики, официальные указы" },
+      { number: "№ 133 (6891)", date: "1 декабря 2026", pages: "8 полос", size: "3.9 МБ", highlight: "Развитие Элисты, интервью с врачами, спорт" },
+      { number: "№ 132 (6890)", date: "27 ноября 2026", pages: "12 полос", size: "5.6 МБ", highlight: "Спецвыпуск: образование, история и культура" },
+      { number: "№ 131 (6889)", date: "24 ноября 2026", pages: "8 полос", size: "4.0 МБ", highlight: "Районные вести, социальные выплаты, афиша" }
+    ];
+
+    let activeCategory = "all";
+    let searchQuery = "";
+
+    // Установка текущей даты в шапке
+    const dateEl = document.getElementById("current-date");
+    const now = new Date();
+    dateEl.textContent = now.toLocaleDateString("ru-RU", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    }) + " • г. Элиста";
+
+    // Рендер ленты новостей
+    function renderNews() {
+      const feed = document.getElementById("news-feed");
+      const countEl = document.getElementById("news-count");
+      const headingEl = document.getElementById("feed-heading");
+
+      const filtered = newsData.filter(item => {
+        const matchesCat = activeCategory === "all" || item.category === activeCategory;
+        const q = searchQuery.toLowerCase().trim();
+        const matchesQuery = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.excerpt.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      headingEl.textContent = activeCategory === "all" ? "Лента новостей" : `Рубрика: ${activeCategory}`;
+      countEl.textContent = `Материалов: ${filtered.length}`;
+
+      if (filtered.length === 0) {
+        feed.innerHTML = `<div class="news-card"><p>По вашему запросу новостей не найдено. Попробуйте изменить фильтры.</p></div>`;
+        return;
+      }
+
+      feed.innerHTML = filtered.map(item => `
+        <article class="news-card" onclick="openArticleById(${item.id})">
+          <div class="news-card-top">
+            <span class="news-tag">${item.category}</span>
+            <span>•</span>
+            <span>${item.date}</span>
+          </div>
+          <h3 class="news-card-title">${item.title}</h3>
+          <p class="news-card-excerpt">${item.excerpt}</p>
+        </article>
+      `).join("");
+    }
+
+    // Рендер архива PDF
+    function renderPdfArchive() {
+      const grid = document.getElementById("pdf-grid");
+      grid.innerHTML = pdfIssues.map(issue => `
+        <div class="pdf-card">
+          <div>
+            <div style="font-size: 12px; font-weight: 700; color: var(--primary); text-transform: uppercase;">Печатный выпуск</div>
+            <h3 style="font-family: var(--font-serif); font-size: 18px; margin: 4px 0;">${issue.number}</h3>
+            <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px;">от ${issue.date} (${issue.pages}, ${issue.size})</div>
+            <p style="font-size: 13.5px;">${issue.highlight}</p>
+          </div>
+          <button class="btn-outline" type="button" onclick="openPdfModal('${issue.number} от ${issue.date}', '${issue.highlight}')">
+            📥 Открыть PDF (${issue.size})
+          </button>
+        </div>
+      `).join("");
+    }
+
+    // Фильтрация по рубрикам
+    document.getElementById("category-nav").addEventListener("click", (e) => {
+      if (e.target.dataset.cat) {
+        document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+        e.target.classList.add("active");
+        activeCategory = e.target.dataset.cat;
+        renderNews();
+      }
+    });
+
+    // Поиск в реальном времени
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderNews();
+    });
+
+    function resetFilters(e) {
+      e.preventDefault();
+      activeCategory = "all";
+      searchQuery = "";
+      document.getElementById("search-input").value = "";
+      document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+      document.querySelector('[data-cat="all"]').classList.add("active");
+      renderNews();
+    }
+
+    // Клик по главной новости
+    document.getElementById("hero-article").addEventListener("click", () => {
+      openArticleModal(
+        "Развитие агропромышленного комплекса и поддержка фермерских хозяйств Калмыкии в новом сезоне",
+        "Главная тема номера • Экономика",
+        "Сегодня, 10:30 • Элиста",
+        "В правительстве Республики Калмыкия прошло расширенное совещание, посвящённое развитию животноводства и растениеводства. Особое внимание уделено грантовой поддержке семейных ферм, бурению артезианских скважин и обновлению парка сельскохозяйственной техники в районах республики."
+      );
+    });
+
+    // Модальные окна
+    function openArticleById(id) {
+      const article = newsData.find(n => n.id === id);
+      if (!article) return;
+      openArticleModal(article.title, article.category, article.date, article.fullText);
+    }
+
+    function openArticleModal(title, category, meta, text) {
+      document.getElementById("modal-category").textContent = category;
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-meta").textContent = meta;
+      document.getElementById("modal-body").innerHTML = `<p>${text}</p>`;
+      document.getElementById("modal-backdrop").classList.add("open");
+    }
+
+    function openPdfModal(issueTitle, description) {
+      document.getElementById("modal-category").textContent = "Электронная версия газеты (PDF)";
+      document.getElementById("modal-title").textContent = `Газета «Известия Калмыкии» ${issueTitle}`;
+      document.getElementById("modal-meta").textContent = "Формат A3 • Полноцветная обложка и официальные полосы";
+      document.getElementById("modal-body").innerHTML = `
+        <p><strong>Анонс номера:</strong> ${description}</p>
+        <div style="background: var(--bg); padding: 16px; border-radius: 8px; border: 1px solid var(--border); margin: 16px 0;">
+          <p style="margin-bottom: 10px; font-size: 14px;">Для подключения реального скачивания загрузите PDF-файлы выпусков в папку <code>/pdf/</code> на вашем сервере и укажите прямую ссылку в атрибуте <code>href</code>.</p>
+          <a href="#" onclick="alert('В рабочей версии здесь начинается загрузка файла выпуска в формате .pdf'); return false;" class="btn-primary">⬇ Скачать файл выпуска (PDF)</a>
+        </div>
+      `;
+      document.getElementById("modal-backdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modal-backdrop").classList.remove("open");
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === "modal-backdrop") closeModal();
+    }
+
+    // Режим для слабовидящих
+    document.getElementById("toggle-a11y").addEventListener("click", function () {
+      document.body.classList.toggle("a11y-mode");
+      const isEnabled = document.body.classList.contains("a11y-mode");
+      this.textContent = isEnabled ? "👁 Обычная версия сайта" : "👁 Версия для слабовидящих";
+    });
+
+    // Инициализация
+    renderNews();
+    renderPdfArchive();
+  </script>
+</body>
+</html>
