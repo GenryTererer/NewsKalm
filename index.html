@@ -17,7 +17,7 @@
       --bg-glow-2: rgba(200, 155, 60, 0.07);
       --surface: #ffffff;
       --surface-subtle: #f9fbfe;
-      --header-bg: rgba(255, 255, 255, 0.88);
+      --header-bg: rgba(255, 255, 255, 0.9);
       --text: #121826;
       --muted: #5a6578;
       --border: rgba(19, 56, 115, 0.12);
@@ -45,7 +45,7 @@
       --bg-glow-2: rgba(224, 179, 84, 0.07);
       --surface: #121928;
       --surface-subtle: #162033;
-      --header-bg: rgba(18, 25, 40, 0.88);
+      --header-bg: rgba(18, 25, 40, 0.9);
       --text: #eef3fc;
       --muted: #9fb0c9;
       --border: rgba(159, 176, 201, 0.16);
@@ -104,7 +104,7 @@
     }
 
     .rise {
-      animation: riseIn 0.38s var(--ease) both;
+      animation: riseIn 0.36s var(--ease) both;
     }
 
     .progress-bar {
@@ -252,10 +252,10 @@
       margin-top: 2px;
     }
 
-    /* Навигация */
+    /* 5 основных разделов */
     .nav {
       display: flex;
-      gap: 6px;
+      gap: 4px;
       overflow-x: auto;
       scrollbar-width: none;
       border-top: 1px solid var(--border);
@@ -270,7 +270,7 @@
       color: var(--muted);
       font-size: 14px;
       font-weight: 600;
-      padding: 12px 16px;
+      padding: 12px 15px;
       min-height: 44px;
       white-space: nowrap;
       display: inline-flex;
@@ -451,7 +451,7 @@
       font-weight: 600;
     }
 
-    /* Главная статья */
+    /* Главная новость */
     .hero {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -514,7 +514,7 @@
       flex-shrink: 0;
     }
 
-    /* Заголовок секции */
+    /* Заголовки секций */
     .sec-head {
       display: flex;
       justify-content: space-between;
@@ -531,11 +531,16 @@
       font-weight: 700;
     }
 
-    /* Лента материалов */
+    /* Карточки новостей и статей */
     .feed {
       display: flex;
       flex-direction: column;
       gap: 14px;
+    }
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
     }
     .card {
       background: var(--surface);
@@ -545,6 +550,9 @@
       box-shadow: var(--shadow-sm);
       cursor: pointer;
       transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), border-color 0.22s var(--ease);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
     .card:hover {
       transform: translateY(-2px);
@@ -593,14 +601,75 @@
       font-family: var(--font-serif);
       font-size: 18.5px;
       line-height: 1.3;
-      margin-bottom: 6px;
+      margin-bottom: 7px;
     }
     .card p {
       font-size: 14.5px;
       color: var(--muted);
     }
+    .article-author {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-    /* Архив PDF карточка */
+    /* Фотогалерея */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .photo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+    .photo-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .photo-cover {
+      height: 185px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #fff;
+      position: relative;
+    }
+    .photo-cover-icon {
+      font-size: 34px;
+    }
+    .photo-count-pill {
+      align-self: flex-start;
+      background: rgba(8, 22, 46, 0.58);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .photo-info {
+      padding: 16px 18px;
+    }
+    .photo-info h3 {
+      font-family: var(--font-serif);
+      font-size: 17.5px;
+      line-height: 1.3;
+      margin: 5px 0;
+    }
+
+    /* Архив номеров PDF */
     .pdf-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -632,6 +701,59 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+    }
+
+    /* История газеты (таймлайн) */
+    .history-hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+    }
+    .timeline {
+      position: relative;
+      padding-left: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: var(--border-strong);
+    }
+    .timeline-item {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -22px;
+      top: 20px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--surface);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .timeline-year {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
     }
 
     /* Сайдбар */
@@ -905,7 +1027,7 @@
         font-size: 11.5px;
       }
       .nav-btn {
-        padding: 11px 12px;
+        padding: 11px 11px;
         font-size: 13px;
       }
       .hero-top {
@@ -921,7 +1043,7 @@
         gap: 10px;
         font-size: 14px;
       }
-      .card, .pdf-card {
+      .card, .pdf-card, .history-hero {
         padding: 15px;
       }
       .card h2,
@@ -966,7 +1088,7 @@
   <header class="header" id="site-header">
     <div class="wrap">
       <div class="header-top">
-        <a href="#feed" class="brand" onclick="switchTab('feed'); resetAll(); return false;">
+        <a href="#news" class="brand" onclick="switchTab('news'); resetAll(); return false;">
           <img
             src="logo.jpg"
             alt="Известия Калмыкии"
@@ -981,11 +1103,13 @@
         </a>
       </div>
 
-      <nav class="nav" aria-label="Разделы">
-        <button type="button" class="nav-btn active" data-tab="feed" onclick="switchTab('feed')">📰 Лента новостей</button>
-        <button type="button" class="nav-btn" data-tab="archive" onclick="switchTab('archive')">📄 Архив PDF <span class="nav-count" id="pdf-badge">2</span></button>
-        <button type="button" class="nav-btn" data-tab="docs" onclick="switchTab('docs')">⚖️ Документы</button>
-        <button type="button" class="nav-btn" data-tab="about" onclick="switchTab('about')">🏛 О редакции</button>
+      <!-- 5 ОСНОВНЫХ РАЗДЕЛОВ -->
+      <nav class="nav" aria-label="Основные разделы">
+        <button type="button" class="nav-btn active" data-tab="news" onclick="switchTab('news')">📰 Новости</button>
+        <button type="button" class="nav-btn" data-tab="articles" onclick="switchTab('articles')">✍️ Статьи</button>
+        <button type="button" class="nav-btn" data-tab="gallery" onclick="switchTab('gallery')">📸 Фотогалерея</button>
+        <button type="button" class="nav-btn" data-tab="archive" onclick="switchTab('archive')">📄 Архив номеров <span class="nav-count" id="pdf-badge">2</span></button>
+        <button type="button" class="nav-btn" data-tab="history" onclick="switchTab('history')">🏛 История газеты</button>
       </nav>
     </div>
   </header>
@@ -1004,8 +1128,8 @@
     </div>
   </div>
 
-  <!-- ЛЕНТА -->
-  <main class="wrap page active" id="page-feed">
+  <!-- РАЗДЕЛ 1: НОВОСТИ -->
+  <main class="wrap page active" id="page-news">
     <div class="grid-layout">
       <div>
         <div class="toolbar">
@@ -1029,7 +1153,7 @@
 
         <article class="hero rise" onclick="openHeroModal()">
           <div class="hero-top">
-            <span class="hero-badge">Главная тема</span>
+            <span class="hero-badge">Главная новость</span>
             <h1>Развитие агропромышленного комплекса и поддержка фермерских хозяйств Калмыкии в новом сезоне</h1>
             <div class="hero-meta">Сегодня, 10:30 • Экономика и АПК • г. Элиста</div>
           </div>
@@ -1054,11 +1178,11 @@
             <span style="font-size: 12px; color: var(--primary); font-weight: 700;">№ 29 (6171)</span>
           </div>
           <p style="font-size: 13.5px; color: var(--muted); margin-bottom: 12px;">
-            Электронный выпуск газеты от 01.12.2026 — ключевые события республики и официальные публикации.
+            Электронный выпуск газеты от 01.12.2026 — главные новости республики и официальные публикации.
           </p>
           <div class="pdf-actions">
             <a href="issue-29-6171-2026-12-01.pdf" target="_blank" class="btn-main">📖 Открыть свежий PDF</a>
-            <button type="button" class="btn-sub" onclick="switchTab('archive')">Все выпуски в архиве</button>
+            <button type="button" class="btn-sub" onclick="switchTab('archive')">Перейти в архив номеров</button>
           </div>
         </section>
 
@@ -1090,56 +1214,67 @@
     </div>
   </main>
 
-  <!-- АРХИВ PDF -->
+  <!-- РАЗДЕЛ 2: СТАТЬИ -->
+  <section class="wrap page" id="page-articles">
+    <div class="sec-head">
+      <h2 class="sec-title">Аналитика, очерки и интервью</h2>
+      <span style="font-size: 13.5px; color: var(--muted);">Авторские материалы редакции «Известия Калмыкии»</span>
+    </div>
+    <div class="articles-grid" id="articles-grid"></div>
+  </section>
+
+  <!-- РАЗДЕЛ 3: ФОТОГАЛЕРЕЯ -->
+  <section class="wrap page" id="page-gallery">
+    <div class="sec-head">
+      <h2 class="sec-title">Фотогалерея и репортажи</h2>
+      <span style="font-size: 13.5px; color: var(--muted);">События Элисты и районов в кадрах фотокорреспондентов</span>
+    </div>
+    <div class="gallery-grid" id="gallery-grid"></div>
+  </section>
+
+  <!-- РАЗДЕЛ 4: АРХИВ НОМЕРОВ -->
   <section class="wrap page" id="page-archive">
     <div class="sec-head">
-      <h2 class="sec-title">Архив PDF-выпусков газеты</h2>
-      <span style="font-size: 13.5px; color: var(--muted);">Электронные номера для чтения и скачивания</span>
+      <h2 class="sec-title">Архив номеров газеты</h2>
+      <span style="font-size: 13.5px; color: var(--muted);">Электронные PDF-выпуски для чтения и скачивания</span>
     </div>
-
     <div class="pdf-grid" id="pdf-grid"></div>
   </section>
 
-  <!-- ДОКУМЕНТЫ -->
-  <section class="wrap page" id="page-docs">
+  <!-- РАЗДЕЛ 5: ИСТОРИЯ ГАЗЕТЫ -->
+  <section class="wrap page" id="page-history">
     <div class="sec-head">
-      <h2 class="sec-title">Официальные документы и публикации</h2>
-      <span style="font-size: 13.5px; color: var(--muted);">Нормативные акты и извещения</span>
+      <h2 class="sec-title">История газеты «Известия Калмыкии»</h2>
+      <span style="font-size: 13.5px; color: var(--muted);">Летопись республики с 1991 года</span>
     </div>
 
-    <div class="card rise" onclick="openPdfIssueModal('№ 29 (6171) от 01.12.2026', 'issue-29-6171-2026-12-01.pdf', 'О дополнительных мерах социальной поддержки многодетных семей в Республике Калмыкия')">
-      <div class="card-top">
-        <span class="tag">Официальная публикация</span>
-        <span>01.12.2026 • № 29 (6171)</span>
+    <div class="history-hero rise">
+      <h3 style="font-family: var(--font-serif); font-size: 20px; margin-bottom: 10px;">Главная республиканская общественно-политическая газета</h3>
+      <p style="color: var(--muted); margin-bottom: 12px;">
+        Газета «Известия Калмыкии» была основана в 1991 году как официальное общественно-политическое издание Республики Калмыкия. На протяжении десятилетий на страницах газеты публиковались ключевые государственные решения, экономические обзоры, очерки о людях труда, культурные и спортивные события.
+      </p>
+      <p style="font-size: 14px;">
+        <strong>Адрес редакции:</strong> 358000, Республика Калмыкия, г. Элиста, ул. Ленина, 243 • <strong>Тел.:</strong> +7 (84722) 3-45-67 • <strong>Подписной индекс:</strong> П2418
+      </p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item rise">
+        <div class="timeline-year">1991 год — Основание издания</div>
+        <p style="color: var(--muted);">Выход первых номеров республиканской газеты «Известия Калмыкии», формирование редакционного коллектива и сети районных корреспондентов.</p>
       </div>
-      <h3>О дополнительных мерах социальной поддержки многодетных семей в Республике Калмыкия</h3>
-      <p>Региональные гарантии и порядок оформления выплат для многодетных семей на территории республики.</p>
-    </div>
-
-    <div class="card rise" style="margin-top: 14px;" onclick="openPdfIssueModal('№ 28 (6170) от 28.11.2026', 'issue-28-6170-2026-11-28.pdf', 'Постановление об утверждении перечня общественных территорий для благоустройства')">
-      <div class="card-top">
-        <span class="tag">Постановление</span>
-        <span>28.11.2026 • № 28 (6170)</span>
+      <div class="timeline-item rise">
+        <div class="timeline-year">2000-е годы — Развитие тематических рубрик</div>
+        <p style="color: var(--muted);">Запуск специальных полос, посвящённых сельскому хозяйству, образованию, сохранению калмыцкого языка и национальных традиций.</p>
       </div>
-      <h3>Постановление об утверждении перечня общественных территорий для благоустройства</h3>
-      <p>Приоритетное обновление скверов, дворов и общественных пространств в Элисте и районах.</p>
-    </div>
-  </section>
-
-  <!-- О РЕДАКЦИИ -->
-  <section class="wrap page" id="page-about">
-    <div class="sec-head">
-      <h2 class="sec-title">О редакции газеты «Известия Калмыкии»</h2>
-      <span style="font-size: 13.5px; color: var(--muted);">Контакты и подписка</span>
-    </div>
-
-    <div class="card rise" style="cursor: default;">
-      <h3>Республиканское общественно-политическое издание</h3>
-      <p style="margin-bottom: 12px;">Газета освещает ключевые события жизни Республики Калмыкия и города Элисты: работу органов власти, развитие сельского хозяйства и промышленности, социальные программы, культуру, спорт и жизнь всех районов.</p>
-      <p style="margin-bottom: 6px;"><strong>Адрес редакции:</strong> 358000, Республика Калмыкия, г. Элиста, ул. Ленина, 243</p>
-      <p style="margin-bottom: 6px;"><strong>Телефон:</strong> +7 (84722) 3-45-67</p>
-      <p style="margin-bottom: 14px;"><strong>Подписной индекс:</strong> П2418</p>
-      <button type="button" class="btn-main" style="max-width: 260px;" onclick="openTipModal()">✉️ Написать в редакцию</button>
+      <div class="timeline-item rise">
+        <div class="timeline-year">2010-е годы — Переход к цифровой вёрстке</div>
+        <p style="color: var(--muted);">Внедрение современных издательских стандартов и формирование электронного архива PDF-выпусков для подписчиков по всей России.</p>
+      </div>
+      <div class="timeline-item rise">
+        <div class="timeline-year">2026 год — Современный мультимедийный портал</div>
+        <p style="color: var(--muted);">Обновление веб-платформы издания: оперативная лента новостей, авторские статьи, фоторепортажи и открытый онлайн-архив номеров.</p>
+      </div>
     </div>
   </section>
 
@@ -1156,11 +1291,12 @@
           <p style="margin-top: 8px;">Тел.: +7 (84722) 3-45-67<br>Email: redaction@izvestia-rk.ru</p>
         </div>
         <div>
-          <h4>Разделы</h4>
-          <p><a href="#feed" onclick="switchTab('feed'); return false;">Лента новостей</a></p>
-          <p style="margin-top: 6px;"><a href="#archive" onclick="switchTab('archive'); return false;">Архив PDF</a></p>
-          <p style="margin-top: 6px;"><a href="#docs" onclick="switchTab('docs'); return false;">Документы</a></p>
-          <p style="margin-top: 6px;"><a href="#about" onclick="switchTab('about'); return false;">О редакции</a></p>
+          <h4>Разделы сайта</h4>
+          <p><a href="#news" onclick="switchTab('news'); return false;">Новости</a></p>
+          <p style="margin-top: 5px;"><a href="#articles" onclick="switchTab('articles'); return false;">Статьи</a></p>
+          <p style="margin-top: 5px;"><a href="#gallery" onclick="switchTab('gallery'); return false;">Фотогалерея</a></p>
+          <p style="margin-top: 5px;"><a href="#archive" onclick="switchTab('archive'); return false;">Архив номеров</a></p>
+          <p style="margin-top: 5px;"><a href="#history" onclick="switchTab('history'); return false;">История газеты</a></p>
         </div>
       </div>
       <div class="footer-bottom">
@@ -1184,7 +1320,7 @@
   </div>
 
   <script>
-    const articles = [
+    const newsList = [
       {
         id: 1,
         category: "Общество",
@@ -1232,6 +1368,60 @@
       }
     ];
 
+    const featureArticles = [
+      {
+        topic: "Экономика и село",
+        readTime: "6 мин чтения",
+        author: "Редакционный отдел",
+        title: "Степной характер: как семейные фермы Калмыкии внедряют современные технологии животноводства",
+        lead: "Репортаж из животноводческих хозяйств республики о солнечных электростанциях на стоянках, племенной работе и поддержке молодых фермеров.",
+        body: "Современная животноводческая стоянка в калмыцкой степи всё чаще сочетает многовековой опыт отгонного скотоводства с автономными солнечными панелями, спутниковой связью и современными системами водопоя. Корреспонденты «Известий Калмыкии» побывали в хозяйствах и поговорили с фермерами о планах на предстоящий сезон."
+      },
+      {
+        topic: "Культура и наследие",
+        readTime: "5 мин чтения",
+        author: "Отдел культуры",
+        title: "Мелодия домбры и голос степи: как в школах Элисты возрождают интерес к народным инструментам",
+        lead: "Интервью с педагогами детских школ искусств о том, почему всё больше юных элистинцев выбирают национальную музыку.",
+        body: "В музыкальных классах столицы республики сегодня звучат как старинные калмыцкие наигрыши, так и современные обработки для ансамблей домбристов. Педагоги отмечают, что участие ребят в республиканских фестивалях помогает бережно передавать культурный код новым поколениям."
+      },
+      {
+        topic: "Городская среда",
+        readTime: "4 мин чтения",
+        author: "Обозреватель",
+        title: "Зелёный каркас Элисты: какие общественные пространства обновят в ближайшем году",
+        lead: "Разбираем планы благоустройства скверов, пешеходных зон и дворовых территорий столицы республики.",
+        body: "Комфортная городская среда начинается с небольших, но продуманных деталей: теневых навесов, поливочного водопровода для молодых саженцев, освещения и удобных пешеходных связей между микрорайонами Элисты."
+      }
+    ];
+
+    const photoReports = [
+      {
+        title: "Утренняя Элиста: архитектурные символы и обновлённые скверы столицы",
+        date: "01.12.2026",
+        count: "12 фото",
+        icon: "🏛",
+        gradient: "linear-gradient(135deg, #102a56, #255bb5)",
+        desc: "Фотопрогулка по центральным площадям, пагоде Семи Дней и благоустроенным аллеям Элисты."
+      },
+      {
+        title: "Трудовые будни районов: репортаж с животноводческих стоянок",
+        date: "28.11.2026",
+        count: "18 фото",
+        icon: "🌾",
+        gradient: "linear-gradient(135deg, #1e3c72, #8c6b27)",
+        desc: "Кадры из Черноземельского и Яшкульского районов — подготовка к зимовке скота и работа фермерских хозяйств."
+      },
+      {
+        title: "Концерт Национального оркестра Калмыкии в Большом зале",
+        date: "25.11.2026",
+        count: "15 фото",
+        icon: "🎼",
+        gradient: "linear-gradient(135deg, #0b1e3d, #1f54a8)",
+        desc: "Репортаж со сцены и закулисья большого праздничного концерта мастеров искусств республики."
+      }
+    ];
+
     const pdfIssues = [
       {
         number: "№ 29 (6171)",
@@ -1250,7 +1440,7 @@
     let activeCat = "all";
     let searchText = "";
     let tickerIdx = 0;
-    let savedIds = JSON.parse(localStorage.getItem("ik_bookmarks_v2") || "[]");
+    let savedIds = JSON.parse(localStorage.getItem("ik_bookmarks_v3") || "[]");
 
     document.getElementById("pdf-badge").textContent = pdfIssues.length;
 
@@ -1289,19 +1479,19 @@
     }
 
     function updateHeadline() {
-      const item = articles[tickerIdx % articles.length];
+      const item = newsList[tickerIdx % newsList.length];
       document.getElementById("ticker-headline").textContent = `${item.title} (${item.date})`;
     }
     function nextHeadline() {
-      tickerIdx = (tickerIdx + 1) % articles.length;
+      tickerIdx = (tickerIdx + 1) % newsList.length;
       updateHeadline();
     }
     function prevHeadline() {
-      tickerIdx = (tickerIdx - 1 + articles.length) % articles.length;
+      tickerIdx = (tickerIdx - 1 + newsList.length) % newsList.length;
       updateHeadline();
     }
     function openTickerArticle() {
-      openById(articles[tickerIdx % articles.length].id);
+      openById(newsList[tickerIdx % newsList.length].id);
     }
     setInterval(nextHeadline, 6500);
 
@@ -1314,7 +1504,7 @@
         savedIds.push(id);
         toast("Сохранено в закладки");
       }
-      localStorage.setItem("ik_bookmarks_v2", JSON.stringify(savedIds));
+      localStorage.setItem("ik_bookmarks_v3", JSON.stringify(savedIds));
       renderFeed();
       renderBookmarks();
     }
@@ -1323,7 +1513,7 @@
       const box = document.getElementById("bookmarks-box");
       const list = document.getElementById("bookmarks-list");
       const count = document.getElementById("bookmarks-count");
-      const items = articles.filter(a => savedIds.includes(a.id));
+      const items = newsList.filter(a => savedIds.includes(a.id));
 
       count.textContent = items.length;
       if (!items.length) {
@@ -1341,7 +1531,7 @@
 
     function renderFeed() {
       const q = searchText.trim().toLowerCase();
-      const filtered = articles.filter(a => {
+      const filtered = newsList.filter(a => {
         const okCat = activeCat === "all" || a.category === activeCat;
         const okQ = !q || a.title.toLowerCase().includes(q) || a.excerpt.toLowerCase().includes(q) || a.category.toLowerCase().includes(q);
         return okCat && okQ;
@@ -1361,23 +1551,60 @@
         const isSaved = savedIds.includes(a.id);
         return `
           <article class="card rise" style="animation-delay: ${i * 0.04}s" onclick="openById(${a.id})">
-            <div class="card-top">
-              <div class="card-meta-group">
-                <span class="tag">${a.category}</span>
-                <span>•</span>
-                <span>${a.date}</span>
-                <span>•</span>
-                <span>${a.read}</span>
+            <div>
+              <div class="card-top">
+                <div class="card-meta-group">
+                  <span class="tag">${a.category}</span>
+                  <span>•</span>
+                  <span>${a.date}</span>
+                  <span>•</span>
+                  <span>${a.read}</span>
+                </div>
+                <button type="button" class="save-btn ${isSaved ? "saved" : ""}" onclick="toggleSave(event, ${a.id})">
+                  ${isSaved ? "★ В закладках" : "☆ Сохранить"}
+                </button>
               </div>
-              <button type="button" class="save-btn ${isSaved ? "saved" : ""}" onclick="toggleSave(event, ${a.id})">
-                ${isSaved ? "★ В закладках" : "☆ Сохранить"}
-              </button>
+              <h2>${a.title}</h2>
+              <p>${a.excerpt}</p>
             </div>
-            <h2>${a.title}</h2>
-            <p>${a.excerpt}</p>
           </article>
         `;
       }).join("");
+    }
+
+    function renderFeatureArticles() {
+      document.getElementById("articles-grid").innerHTML = featureArticles.map((art, i) => `
+        <article class="card rise" style="animation-delay: ${i * 0.05}s" onclick="openFeatureArticle(${i})">
+          <div>
+            <div class="card-top">
+              <span class="tag">${art.topic}</span>
+              <span>${art.readTime}</span>
+            </div>
+            <h3>${art.title}</h3>
+            <p>${art.lead}</p>
+          </div>
+          <div class="article-author">
+            <span>✍️ ${art.author}</span>
+            <strong style="color: var(--primary);">Читать статью →</strong>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderGallery() {
+      document.getElementById("gallery-grid").innerHTML = photoReports.map((rep, i) => `
+        <article class="photo-card rise" style="animation-delay: ${i * 0.05}s" onclick="openGalleryReport(${i})">
+          <div class="photo-cover" style="background: ${rep.gradient};">
+            <span class="photo-count-pill">📸 ${rep.count}</span>
+            <div class="photo-cover-icon">${rep.icon}</div>
+          </div>
+          <div class="photo-info">
+            <span class="tag">${rep.date}</span>
+            <h3>${rep.title}</h3>
+            <p style="font-size: 13.5px; color: var(--muted);">${rep.desc}</p>
+          </div>
+        </article>
+      `).join("");
     }
 
     function renderPdfGrid() {
@@ -1404,7 +1631,7 @@
     }
 
     function renderPopular() {
-      document.getElementById("popular-box").innerHTML = articles.slice(0, 3).map((a, idx) => `
+      document.getElementById("popular-box").innerHTML = newsList.slice(0, 3).map((a, idx) => `
         <div class="popular-item" onclick="openById(${a.id})">
           <span class="popular-num">0${idx + 1}</span>
           <div>
@@ -1416,15 +1643,35 @@
     }
 
     function openById(id) {
-      const a = articles.find(x => x.id === id);
+      const a = newsList.find(x => x.id === id);
       if (!a) return;
       openModal(a.title, `${a.category} • ${a.date} • ${a.read}`, `<p>${a.text}</p>`);
+    }
+
+    function openFeatureArticle(idx) {
+      const art = featureArticles[idx];
+      openModal(art.title, `Статья • ${art.topic} • ${art.readTime}`, `<p><strong>${art.lead}</strong></p><p>${art.body}</p>`);
+    }
+
+    function openGalleryReport(idx) {
+      const rep = photoReports[idx];
+      openModal(
+        rep.title,
+        `Фоторепортаж • ${rep.date} • ${rep.count}`,
+        `
+          <div style="background: ${rep.gradient}; color: #fff; padding: 36px 20px; border-radius: 14px; text-align: center; margin-bottom: 14px;">
+            <div style="font-size: 46px; margin-bottom: 8px;">${rep.icon}</div>
+            <div style="font-weight: 700;">${rep.count} из редакционного фотоархива</div>
+          </div>
+          <p>${rep.desc}</p>
+        `
+      );
     }
 
     function openHeroModal() {
       openModal(
         "Развитие агропромышленного комплекса и поддержка фермерских хозяйств Калмыкии в новом сезоне",
-        "Главная тема • Экономика • г. Элиста",
+        "Главная новость • Экономика • г. Элиста",
         "<p>В правительстве Республики Калмыкия прошло совещание по развитию животноводства и растениеводства. Основные акценты сделаны на поддержке семейных ферм, развитии мелиорации и подготовке техники в районах.</p>"
       );
     }
@@ -1432,7 +1679,7 @@
     function openPdfIssueModal(issueLabel, fileName, description) {
       openModal(
         `Газета «Известия Калмыкии» ${issueLabel}`,
-        `Архив PDF • ${fileName}`,
+        `Архив номеров • ${fileName}`,
         `
           <p>${description}</p>
           <iframe src="${fileName}" class="pdf-frame" title="${issueLabel}"></iframe>
@@ -1518,6 +1765,8 @@
 
     updateHeadline();
     renderFeed();
+    renderFeatureArticles();
+    renderGallery();
     renderPdfGrid();
     renderPopular();
     renderBookmarks();
