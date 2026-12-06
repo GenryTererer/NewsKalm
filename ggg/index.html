@@ -373,14 +373,6 @@
       color: var(--primary);
       border-bottom-color: var(--primary);
     }
-    .tab-badge {
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 1px 7px;
-      border-radius: 999px;
-    }
 
     /* Строка главных новостей */
     .ticker-bar {
@@ -811,50 +803,6 @@
       align-items: center;
     }
 
-    .pdf-showcase {
-      background: linear-gradient(165deg, var(--primary-soft) 0%, rgba(200, 155, 60, 0.1) 100%);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 16px;
-      text-align: center;
-      margin-bottom: 14px;
-    }
-    .newspaper-mockup {
-      background: #fff;
-      border: 1px solid #cbd5e1;
-      padding: 12px;
-      margin: 0 auto 12px;
-      max-width: 188px;
-      box-shadow: 0 8px 18px rgba(10, 32, 68, 0.12);
-      text-align: left;
-      color: #111;
-      transition: transform 0.3s var(--ease-out);
-    }
-    .widget:hover .newspaper-mockup {
-      transform: translateY(-3px) rotate(-0.6deg);
-    }
-    .mockup-head {
-      font-family: var(--font-serif);
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #133873;
-      border-bottom: 2px solid #133873;
-      padding-bottom: 4px;
-      margin-bottom: 6px;
-      text-align: center;
-    }
-    .mockup-lines div {
-      height: 5px;
-      background: #e2e8f0;
-      margin-bottom: 4px;
-      border-radius: 2px;
-    }
-    .mockup-lines div.accent {
-      height: 34px;
-      background: #dbe7fa;
-      margin: 6px 0;
-    }
-
     .btn-primary {
       display: inline-flex;
       align-items: center;
@@ -951,54 +899,6 @@
       color: var(--primary);
       background: var(--primary-soft);
       transform: translateY(-1px);
-    }
-
-    /* Архив PDF */
-    .archive-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-      background: var(--surface);
-      padding: 14px 16px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-xs);
-    }
-    .pdf-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 18px;
-    }
-    .pdf-card {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      background: var(--surface);
-      box-shadow: var(--shadow-xs);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
-    }
-    .pdf-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-sm);
-      border-color: var(--border-strong);
-    }
-    .pdf-file-chip {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 11.5px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      padding: 4px 9px;
-      border-radius: 6px;
-      display: inline-block;
-      margin-top: 10px;
-      word-break: break-all;
     }
 
     /* Официальные документы и О редакции */
@@ -1327,7 +1227,6 @@
       <nav class="nav-wrapper" aria-label="Разделы газеты">
         <ul class="page-tabs" id="page-tabs">
           <li><button class="page-tab active" data-page="home" type="button" onclick="switchPage('home', this)">📰 Главная и лента</button></li>
-          <li><button class="page-tab" data-page="archive" type="button" onclick="switchPage('archive', this)">📄 Архив PDF <span class="tab-badge" id="pdf-count-badge">2</span></button></li>
           <li><button class="page-tab" data-page="docs" type="button" onclick="switchPage('docs', this)">⚖️ Официальные документы</button></li>
           <li><button class="page-tab" data-page="about" type="button" onclick="switchPage('about', this)">🏛 О редакции</button></li>
         </ul>
@@ -1375,8 +1274,8 @@
         <article class="hero-card reveal-item" id="hero-article">
           <div class="hero-banner">
             <div class="hero-kicker-row">
-              <span class="badge">Главная тема номера</span>
-              <span class="hero-issue-tag">Выпуск № 29 (6171)</span>
+              <span class="badge">Главная тема</span>
+              <span class="hero-issue-tag">Республика Калмыкия</span>
             </div>
             <h1 class="hero-title">Развитие агропромышленного комплекса и поддержка фермерских хозяйств Калмыкии в новом сезоне</h1>
             <div class="hero-meta">Сегодня, 10:30 • Экономика и АПК • г. Элиста</div>
@@ -1399,35 +1298,13 @@
       <aside class="sidebar">
         <section class="widget">
           <div class="widget-title">
-            <span>Свежий номер (PDF)</span>
-            <span style="font-size: 12px; color: var(--primary); font-weight: 700;">№ 29 (6171)</span>
+            <span>Приём сообщений</span>
           </div>
-
-          <div class="pdf-showcase">
-            <div class="newspaper-mockup">
-              <div class="mockup-head">ИЗВЕСТИЯ КАЛМЫКИИ</div>
-              <div class="mockup-lines">
-                <div></div>
-                <div></div>
-                <div class="accent"></div>
-                <div></div>
-                <div></div>
-                <div></div>
-              </div>
-            </div>
-            <div style="font-weight: 700; font-size: 15px;">Выпуск от 01.12.2026</div>
-            <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 3px;">Электронная версия • Формат PDF</div>
-          </div>
-
-          <button
-            class="btn-primary"
-            type="button"
-            onclick="openPdfModal('№ 29 (6171) от 01.12.2026', 'Свежий выпуск газеты: ключевые события республики, материалы из районов и официальные публикации.', 'pdf/issue-29-6171-2026-12-01.pdf')"
-          >
-            📖 Открыть / Скачать PDF
-          </button>
-          <button class="btn-outline" type="button" onclick="openArchivePageFromBtn()">
-            Все выпуски в архиве
+          <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 12px;">
+            Знаете важное событие в вашем районе или хотите предложить тему корреспонденту? Напишите в редакцию напрямую.
+          </p>
+          <button class="btn-primary" type="button" onclick="openSuggestModal()">
+            ✉️ Написать в редакцию
           </button>
         </section>
 
@@ -1463,27 +1340,7 @@
     </div>
   </div>
 
-  <!-- СТРАНИЦА 2: АРХИВ PDF -->
-  <div class="container page-view" id="page-archive">
-    <div class="section-header">
-      <h2 class="section-title">Архив PDF-выпусков газеты</h2>
-      <span style="font-size: 13.5px; color: var(--text-muted);">Электронные копии печатных номеров</span>
-    </div>
-
-    <div class="archive-controls">
-      <div class="search-box" style="max-width: 400px; width: 100%;">
-        <input type="text" id="pdf-search-input" placeholder="Найти выпуск по номеру или дате (29, 28, 01.12)..." />
-        <span>🔍</span>
-      </div>
-      <div style="font-size: 13px; color: var(--text-muted);">
-        Каталог выпусков: <code>pdf/</code>
-      </div>
-    </div>
-
-    <div class="pdf-grid" id="pdf-grid"></div>
-  </div>
-
-  <!-- СТРАНИЦА 3: ОФИЦИАЛЬНЫЕ ДОКУМЕНТЫ -->
+  <!-- СТРАНИЦА 2: ОФИЦИАЛЬНЫЕ ДОКУМЕНТЫ -->
   <div class="container page-view" id="page-docs">
     <div class="section-header">
       <h2 class="section-title">Официальные документы и публикации</h2>
@@ -1491,25 +1348,25 @@
     </div>
 
     <div class="info-card reveal-item">
-      <span class="doc-date">01.12.2026 • Опубликовано в № 29 (6171)</span>
+      <span class="doc-date">01.12.2026 • Официальная публикация</span>
       <h3 style="font-family: var(--font-serif); font-size: 18.5px; margin-bottom: 8px;">О дополнительных мерах социальной поддержки многодетных семей в Республике Калмыкия</h3>
-      <p style="font-size: 14.5px; color: var(--text-muted); margin-bottom: 14px;">Полный текст документа доступен в свежем электронном выпуске газеты.</p>
-      <button class="btn-outline" style="width: auto; margin-top: 0;" type="button" onclick="openPdfModal('№ 29 (6171) от 01.12.2026', 'Официальный выпуск от 01.12.2026.', 'pdf/issue-29-6171-2026-12-01.pdf')">
-        Открыть выпуск № 29 (6171)
+      <p style="font-size: 14.5px; color: var(--text-muted); margin-bottom: 14px;">Документ устанавливает региональные гарантии и порядок оформления выплат для многодетных семей на территории республики.</p>
+      <button class="btn-outline" style="width: auto; margin-top: 0;" type="button" onclick="openArticleModal('О дополнительных мерах социальной поддержки многодетных семей в Республике Калмыкия', 'Официальный документ', '01.12.2026 • 2 мин чтения', 'Документ устанавливает региональные гарантии и порядок оформления мер социальной поддержки для многодетных семей в Республике Калмыкия. Подробности и разъяснения профильных ведомств публикуются в редакционных материалах газеты.')">
+        Читать справку по документу
       </button>
     </div>
 
     <div class="info-card reveal-item">
-      <span class="doc-date">28.11.2026 • Опубликовано в № 28 (6170)</span>
+      <span class="doc-date">28.11.2026 • Постановление</span>
       <h3 style="font-family: var(--font-serif); font-size: 18.5px; margin-bottom: 8px;">Постановление об утверждении перечня общественных территорий для благоустройства</h3>
-      <p style="font-size: 14.5px; color: var(--text-muted); margin-bottom: 14px;">Материалы и официальные сообщения за конец ноября опубликованы в номере № 28 (6170).</p>
-      <button class="btn-outline" style="width: auto; margin-top: 0;" type="button" onclick="openPdfModal('№ 28 (6170) от 28.11.2026', 'Выпуск газеты от 28.11.2026.', 'pdf/issue-28-6170-2026-11-28.pdf')">
-        Открыть выпуск № 28 (6170)
+      <p style="font-size: 14.5px; color: var(--text-muted); margin-bottom: 14px;">Определён перечень скверов, дворов и общественных пространств в Элисте и районах для приоритетного обновления.</p>
+      <button class="btn-outline" style="width: auto; margin-top: 0;" type="button" onclick="openArticleModal('Постановление об утверждении перечня общественных территорий для благоустройства', 'Официальный документ', '28.11.2026 • 2 мин чтения', 'В перечень вошли общественные пространства, отобранные с учётом предложений жителей и муниципальных программ благоустройства. Работы охватывают городскую среду Элисты и районные центры.')">
+        Читать справку по документу
       </button>
     </div>
   </div>
 
-  <!-- СТРАНИЦА 4: О РЕДАКЦИИ -->
+  <!-- СТРАНИЦА 3: О РЕДАКЦИИ -->
   <div class="container page-view" id="page-about">
     <div class="section-header">
       <h2 class="section-title">О редакции газеты «Известия Калмыкии»</h2>
@@ -1531,7 +1388,7 @@
       <div class="footer-grid">
         <div>
           <h4>Газета «Известия Калмыкии»</h4>
-          <p>Республиканское общественно-политическое издание. Освещение ключевых событий Элисты и районов Республики Калмыкия, электронный архив PDF-выпусков.</p>
+          <p>Республиканское общественно-политическое издание. Освещение ключевых событий Элисты и районов Республики Калмыкия, официальные сообщения и аналитика.</p>
         </div>
         <div>
           <h4>Редакция</h4>
@@ -1541,8 +1398,8 @@
         <div>
           <h4>Разделы сайта</h4>
           <p><a href="#home" onclick="switchPage('home', document.querySelector('[data-page=home]')); return false;">Главная и лента новостей</a></p>
-          <p style="margin-top: 6px;"><a href="#archive" onclick="switchPage('archive', document.querySelector('[data-page=archive]')); return false;">Архив PDF-выпусков</a></p>
           <p style="margin-top: 6px;"><a href="#docs" onclick="switchPage('docs', document.querySelector('[data-page=docs]')); return false;">Официальные документы</a></p>
+          <p style="margin-top: 6px;"><a href="#about" onclick="switchPage('about', document.querySelector('[data-page=about]')); return false;">О редакции</a></p>
         </div>
       </div>
       <div class="footer-bottom">
@@ -1634,29 +1491,11 @@
       }
     ];
 
-    const pdfIssues = [
-      {
-        number: "№ 29 (6171)",
-        date: "01.12.2026",
-        file: "pdf/issue-29-6171-2026-12-01.pdf",
-        highlight: "Свежий выпуск: ключевые новости республики, социальная поддержка и официальные материалы"
-      },
-      {
-        number: "№ 28 (6170)",
-        date: "28.11.2026",
-        file: "pdf/issue-28-6170-2026-11-28.pdf",
-        highlight: "Постановления о благоустройстве, районные репортажи и события недели"
-      }
-    ];
-
     let activeCategory = "all";
     let searchQuery = "";
-    let pdfSearchQuery = "";
     let tickerIndex = 0;
     let readerFontPx = 16;
     let savedIds = JSON.parse(localStorage.getItem("ik_saved_news") || "[]");
-
-    document.getElementById("pdf-count-badge").textContent = pdfIssues.length;
 
     const dateEl = document.getElementById("current-date");
     const now = new Date();
@@ -1675,7 +1514,6 @@
       window._toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
     }
 
-    // Световой блик на главной карточке
     const heroCard = document.getElementById("hero-article");
     heroCard.addEventListener("mousemove", (e) => {
       const rect = heroCard.getBoundingClientRect();
@@ -1699,11 +1537,6 @@
       }
 
       if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function openArchivePageFromBtn() {
-      const archiveTab = document.querySelector('.page-tab[data-page="archive"]');
-      switchPage("archive", archiveTab, true);
     }
 
     function updateTicker() {
@@ -1831,37 +1664,6 @@
       `).join("");
     }
 
-    function renderPdfArchive() {
-      const grid = document.getElementById("pdf-grid");
-      const q = pdfSearchQuery.toLowerCase().trim();
-      const filtered = pdfIssues.filter(issue =>
-        !q ||
-        issue.number.toLowerCase().includes(q) ||
-        issue.date.toLowerCase().includes(q) ||
-        issue.highlight.toLowerCase().includes(q)
-      );
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="pdf-card"><p>Выпуск по вашему запросу не найден.</p></div>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map((issue, idx) => `
-        <div class="pdf-card reveal-item" style="animation-delay: ${idx * 0.05}s">
-          <div>
-            <div style="font-size: 11.5px; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.4px;">Печатный выпуск</div>
-            <h3 style="font-family: var(--font-serif); font-size: 19px; margin: 5px 0;">${issue.number}</h3>
-            <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 10px;">от ${issue.date}</div>
-            <p style="font-size: 13.5px; color: var(--text-muted);">${issue.highlight}</p>
-            <div class="pdf-file-chip">${issue.file}</div>
-          </div>
-          <button class="btn-outline" type="button" onclick="openPdfModal('${issue.number} от ${issue.date}', '${issue.highlight}', '${issue.file}')">
-            📥 Открыть / Скачать PDF
-          </button>
-        </div>
-      `).join("");
-    }
-
     document.getElementById("category-pills").addEventListener("click", (e) => {
       if (e.target.dataset.cat) {
         document.querySelectorAll(".cat-pill").forEach(btn => btn.classList.remove("active"));
@@ -1874,11 +1676,6 @@
     document.getElementById("search-input").addEventListener("input", (e) => {
       searchQuery = e.target.value;
       renderNews();
-    });
-
-    document.getElementById("pdf-search-input").addEventListener("input", (e) => {
-      pdfSearchQuery = e.target.value;
-      renderPdfArchive();
     });
 
     function quickSearch(term) {
@@ -1903,7 +1700,7 @@
     heroCard.addEventListener("click", () => {
       openArticleModal(
         "Развитие агропромышленного комплекса и поддержка фермерских хозяйств Калмыкии в новом сезоне",
-        "Главная тема номера • Экономика",
+        "Главная тема • Экономика",
         "Сегодня, 10:30 • г. Элиста • 3 мин чтения",
         "В правительстве Республики Калмыкия прошло расширенное совещание, посвящённое развитию животноводства и растениеводства. Особое внимание уделено грантовой поддержке семейных ферм, бурению артезианских скважин и обновлению парка сельскохозяйственной техники в районах республики."
       );
@@ -1929,26 +1726,6 @@
       document.getElementById("modal-title").textContent = title;
       document.getElementById("modal-meta").textContent = meta;
       bodyEl.innerHTML = `<p>${text}</p>`;
-      document.getElementById("modal-backdrop").classList.add("open");
-    }
-
-    function openPdfModal(issueTitle, description, fileUrl) {
-      const bodyEl = document.getElementById("modal-body");
-      bodyEl.style.fontSize = "16px";
-      document.getElementById("modal-actions").style.display = "flex";
-      document.getElementById("modal-category").textContent = "Электронный выпуск газеты (PDF)";
-      document.getElementById("modal-title").textContent = `Газета «Известия Калмыкии» ${issueTitle}`;
-      document.getElementById("modal-meta").textContent = `Файл: ${fileUrl}`;
-      bodyEl.innerHTML = `
-        <p><strong>Анонс номера:</strong> ${description}</p>
-        <div style="background: var(--bg); padding: 16px; border-radius: 12px; border: 1px solid var(--border); margin: 14px 0;">
-          <iframe src="${fileUrl}" style="width:100%; height:380px; border:1px solid var(--border); border-radius:9px; margin-bottom:14px; background:#fff;"></iframe>
-          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <a href="${fileUrl}" target="_blank" class="btn-primary" style="flex: 1;">👁 Открыть в новой вкладке</a>
-            <a href="${fileUrl}" download class="btn-outline" style="flex: 1; margin-top: 0;">⬇ Скачать PDF</a>
-          </div>
-        </div>
-      `;
       document.getElementById("modal-backdrop").classList.add("open");
     }
 
@@ -2043,7 +1820,6 @@
     renderNews();
     renderPopular();
     renderSaved();
-    renderPdfArchive();
   </script>
 </body>
 </html>
