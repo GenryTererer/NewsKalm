@@ -6,10 +6,10 @@
   <title>Известия Калмыкии — Общественно-политическая газета Республики Калмыкия</title>
   <style>
     :root {
-      --primary: #133873;        /* Фирменный глубокий синий под логотип */
+      --primary: #133873;
       --primary-dark: #0b234a;
       --primary-soft: #eef3fa;
-      --accent: #c89b3c;         /* Степной золотой акцент */
+      --accent: #c89b3c;
       --bg: #f4f6f9;
       --surface: #ffffff;
       --text: #1a1d24;
@@ -21,7 +21,6 @@
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     }
 
-    /* Темы для слабовидящих */
     body.a11y-light {
       --bg: #ffffff;
       --surface: #ffffff;
@@ -84,7 +83,6 @@
       padding: 0 16px;
     }
 
-    /* Панель настроек для слабовидящих */
     .a11y-panel {
       display: none;
       background: #eef3fa;
@@ -123,7 +121,6 @@
       border-color: #133873;
     }
 
-    /* Верхняя информационная панель */
     .topbar {
       background: #0d2347;
       color: #e6ecf5;
@@ -164,7 +161,6 @@
       background: rgba(255, 255, 255, 0.22);
     }
 
-    /* Шапка газеты */
     .header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -228,7 +224,6 @@
       margin-top: 4px;
     }
 
-    /* Поиск */
     .search-box {
       display: flex;
       align-items: center;
@@ -256,7 +251,6 @@
       font-size: 15px;
     }
 
-    /* Навигация и рубрики */
     .nav-bar {
       border-top: 1px solid var(--border);
       display: flex;
@@ -292,7 +286,6 @@
       border-bottom-color: var(--primary);
     }
 
-    /* Строка срочных новостей (Ticker) */
     .ticker-bar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -348,7 +341,6 @@
       font-size: 12px;
     }
 
-    /* Главная сетка контента */
     .main-grid {
       display: grid;
       grid-template-columns: 1fr 340px;
@@ -357,7 +349,6 @@
       margin-bottom: 48px;
     }
 
-    /* Главная новость (Hero) */
     .hero-card {
       background: var(--surface);
       border-radius: var(--radius);
@@ -410,7 +401,6 @@
       font-size: 15px;
     }
 
-    /* Секции и заголовки */
     .section-header {
       display: flex;
       justify-content: space-between;
@@ -425,7 +415,6 @@
       font-weight: 700;
     }
 
-    /* Лента новостей с превью-карточками */
     .news-feed {
       display: flex;
       flex-direction: column;
@@ -508,7 +497,6 @@
       color: var(--text-muted);
     }
 
-    /* Боковая колонка (Сайдбар) */
     .sidebar {
       display: flex;
       flex-direction: column;
@@ -533,7 +521,6 @@
       align-items: center;
     }
 
-    /* Карточка свежего PDF-номера */
     .pdf-showcase {
       background: var(--primary-soft);
       border: 1px solid var(--border);
@@ -608,7 +595,6 @@
       background: var(--primary-soft);
     }
 
-    /* Самое читаемое */
     .popular-list {
       display: flex;
       flex-direction: column;
@@ -637,7 +623,6 @@
       line-height: 1.35;
     }
 
-    /* Теги районов */
     .district-tags {
       display: flex;
       flex-wrap: wrap;
@@ -657,7 +642,6 @@
       color: var(--primary);
     }
 
-    /* Официальные документы */
     .doc-item {
       padding: 10px 0;
       border-bottom: 1px solid var(--border);
@@ -677,7 +661,6 @@
       margin-bottom: 3px;
     }
 
-    /* Секция архива выпусков во всю ширину */
     .pdf-section {
       background: var(--surface);
       border-top: 1px solid var(--border);
@@ -702,7 +685,6 @@
       gap: 12px;
     }
 
-    /* Подвал сайта */
     .footer {
       background: #0d2347;
       color: #cbd5e1;
@@ -731,7 +713,6 @@
       font-size: 12.5px;
     }
 
-    /* Кнопка Наверх */
     .scroll-top {
       position: fixed;
       right: 20px;
@@ -753,7 +734,6 @@
       display: flex;
     }
 
-    /* Модальное окно */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -826,7 +806,6 @@
       font-size: 16px;
     }
 
-    /* Форма обратной связи */
     .form-group {
       margin-bottom: 14px;
     }
@@ -848,7 +827,6 @@
       font-size: 14px;
     }
 
-    /* Адаптивность для планшетов и смартфонов */
     @media (max-width: 920px) {
       .main-grid {
         grid-template-columns: 1fr;
@@ -892,7 +870,6 @@
 </head>
 <body>
 
-  <!-- Панель версии для слабовидящих -->
   <div class="a11y-panel" id="a11y-panel">
     <div class="container a11y-panel-inner">
       <div class="a11y-controls">
@@ -910,7 +887,6 @@
     </div>
   </div>
 
-  <!-- Верхняя панель -->
   <div class="topbar">
     <div class="container topbar-inner">
       <div class="topbar-info">
@@ -925,7 +901,6 @@
     </div>
   </div>
 
-  <!-- Шапка сайта -->
   <header class="header">
     <div class="container">
       <div class="header-main">
@@ -949,7 +924,6 @@
         </div>
       </div>
 
-      <!-- Рубрикатор -->
       <nav class="nav-bar" aria-label="Рубрики газеты">
         <ul class="nav-list" id="category-nav">
           <li><button class="nav-btn active" data-cat="all">Все новости</button></li>
@@ -964,7 +938,6 @@
     </div>
   </header>
 
-  <!-- Полоса главных новостей дня -->
   <div class="ticker-bar">
     <div class="container ticker-inner">
       <div class="ticker-left">
@@ -978,11 +951,8 @@
     </div>
   </div>
 
-  <!-- Основной контент -->
   <main class="container main-grid">
-    <!-- Левая колонка: Главная тема + лента новостей -->
     <div>
-      <!-- Главная новость -->
       <article class="hero-card" id="hero-article">
         <div class="hero-banner">
           <span class="badge">Главная тема номера</span>
@@ -994,7 +964,6 @@
         </div>
       </article>
 
-      <!-- Лента новостей -->
       <div class="section-header">
         <h2 class="section-title" id="feed-heading">Лента новостей</h2>
         <span id="news-count" style="font-size: 13px; color: var(--text-muted);"></span>
@@ -1003,9 +972,7 @@
       <div class="news-feed" id="news-feed"></div>
     </div>
 
-    <!-- Правая колонка: Свежий номер PDF, Самое читаемое, Районы и Официальные документы -->
     <aside class="sidebar">
-      <!-- Блок свежего PDF-выпуска -->
       <section class="widget">
         <div class="widget-title">
           <span>Свежий номер (PDF)</span>
@@ -1038,7 +1005,6 @@
         <a href="#pdf-archive-section" class="btn-outline">Все PDF-выпуски за месяц</a>
       </section>
 
-      <!-- Самое читаемое -->
       <section class="widget">
         <div class="widget-title">
           <span>Самое читаемое</span>
@@ -1046,7 +1012,6 @@
         <div class="popular-list" id="popular-list"></div>
       </section>
 
-      <!-- Быстрый фильтр по районам -->
       <section class="widget">
         <div class="widget-title">
           <span>Районы Калмыкии</span>
@@ -1061,7 +1026,6 @@
         </div>
       </section>
 
-      <!-- Блок официальных документов -->
       <section class="widget">
         <div class="widget-title">
           <span>Официальный раздел</span>
@@ -1088,7 +1052,6 @@
     </aside>
   </main>
 
-  <!-- Полноширинный блок архива PDF-выпусков -->
   <section class="pdf-section" id="pdf-archive-section">
     <div class="container">
       <div class="section-header">
@@ -1100,7 +1063,6 @@
     </div>
   </section>
 
-  <!-- Подвал -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
@@ -1126,10 +1088,8 @@
     </div>
   </footer>
 
-  <!-- Кнопка Наверх -->
   <button class="scroll-top" id="scroll-top" type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Наверх">↑</button>
 
-  <!-- Модальное окно -->
   <div class="modal-backdrop" id="modal-backdrop" onclick="closeModalOnBackdrop(event)">
     <div class="modal" role="dialog" aria-modal="true">
       <button class="modal-close" type="button" onclick="closeModal()" aria-label="Закрыть">✕</button>
@@ -1145,7 +1105,6 @@
   </div>
 
   <script>
-    // База новостей (в поле image можно добавить путь к фото, например: image: "img/news1.jpg")
     const newsData = [
       {
         id: 1,
@@ -1215,19 +1174,17 @@
       }
     ];
 
-    // База PDF-выпусков (укажите реальные пути к файлам в поле file, например "pdf/issue-134.pdf")
     const pdfIssues = [
       { number: "№ 134 (6892)", date: "4 декабря 2026", pages: "8 полос", size: "4.2 МБ", file: "pdf/issue-134.pdf", highlight: "Итоги недели, АПК республики, официальные указы" },
       { number: "№ 133 (6891)", date: "1 декабря 2026", pages: "8 полос", size: "3.9 МБ", file: "pdf/issue-133.pdf", highlight: "Развитие Элисты, интервью с врачами, спорт" },
-      { number: "№ 132 (6890)", date: "27 ноября 2026", pages: "12 полос", size: "5.6 МБ", file: "pdf/issue-132.pdf", highlight: "Спецвыпуск: образование, история и культура" },
-      { number: "№ 131 (6889)", date: "24 ноября 2026", pages: "8 полос", size: "4.0 МБ", file: "pdf/issue-131.pdf", highlight: "Районные вести, социальные выплаты, афиша" }
+      { number: "№ 132 (6890)", date: "27 ноября 2026", pages: "12 полос", size: "5.6 МБ", highlight: "Спецвыпуск: образование, история и культура" },
+      { number: "№ 131 (6889)", date: "24 ноября 2026", pages: "8 полос", size: "4.0 МБ", highlight: "Районные вести, социальные выплаты, афиша" }
     ];
 
     let activeCategory = "all";
     let searchQuery = "";
     let tickerIndex = 0;
 
-    // Установка текущей даты
     const dateEl = document.getElementById("current-date");
     const now = new Date();
     dateEl.textContent = now.toLocaleDateString("ru-RU", {
@@ -1237,7 +1194,6 @@
       year: "numeric"
     }) + " • г. Элиста";
 
-    // Бегущая строка новостей
     function updateTicker() {
       const item = newsData[tickerIndex % newsData.length];
       document.getElementById("ticker-text").textContent = `${item.title} (${item.date})`;
@@ -1256,7 +1212,6 @@
     }
     setInterval(nextTicker, 6000);
 
-    // Рендер ленты новостей
     function renderNews() {
       const feed = document.getElementById("news-feed");
       const countEl = document.getElementById("news-count");
@@ -1303,7 +1258,6 @@
       `).join("");
     }
 
-    // Рендер "Самое читаемое"
     function renderPopular() {
       const list = document.getElementById("popular-list");
       list.innerHTML = newsData.slice(0, 3).map((item, idx) => `
@@ -1317,7 +1271,6 @@
       `).join("");
     }
 
-    // Рендер архива PDF
     function renderPdfArchive() {
       const grid = document.getElementById("pdf-grid");
       grid.innerHTML = pdfIssues.map(issue => `
@@ -1335,7 +1288,6 @@
       `).join("");
     }
 
-    // Фильтрация по рубрикам
     document.getElementById("category-nav").addEventListener("click", (e) => {
       if (e.target.dataset.cat) {
         document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
@@ -1345,7 +1297,6 @@
       }
     });
 
-    // Поиск
     document.getElementById("search-input").addEventListener("input", (e) => {
       searchQuery = e.target.value;
       renderNews();
@@ -1371,7 +1322,6 @@
       renderNews();
     }
 
-    // Главная новость
     document.getElementById("hero-article").addEventListener("click", () => {
       openArticleModal(
         "Развитие агропромышленного комплекса и поддержка фермерских хозяйств Калмыкии в новом сезоне",
@@ -1381,7 +1331,6 @@
       );
     });
 
-    // Модальные окна
     function openArticleById(id) {
       const article = newsData.find(n => n.id === id);
       if (!article) return;
@@ -1468,7 +1417,6 @@
       if (e.target.id === "modal-backdrop") closeModal();
     }
 
-    // Режим для слабовидящих
     document.getElementById("toggle-a11y").addEventListener("click", () => {
       document.getElementById("a11y-panel").classList.toggle("open");
     });
@@ -1489,14 +1437,12 @@
       btn.classList.add("active");
     }
 
-    // Кнопка Наверх
     window.addEventListener("scroll", () => {
       const btn = document.getElementById("scroll-top");
       if (window.scrollY > 360) btn.classList.add("visible");
       else btn.classList.remove("visible");
     });
 
-    // Инициализация
     updateTicker();
     renderNews();
     renderPopular();
