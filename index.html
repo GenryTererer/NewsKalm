@@ -56,15 +56,8 @@
       --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.54);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: var(--font-sans);
@@ -79,38 +72,18 @@
       transition: background-color 280ms var(--ease-out-expo), color 280ms var(--ease-out-expo);
     }
 
-    button, input, textarea {
-      font-family: inherit;
-    }
+    button, input, textarea, select { font-family: inherit; }
+    button { cursor: pointer; touch-action: manipulation; }
+    a { color: inherit; text-decoration: none; }
 
-    button {
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button:focus-visible,
-    a:focus-visible,
-    input:focus-visible,
-    textarea:focus-visible,
-    article[tabindex]:focus-visible {
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, article[tabindex]:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
 
     @keyframes cardEnter {
-      from {
-        opacity: 0;
-        transform: translateY(10px) scale(0.992);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(10px) scale(0.992); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .rise {
@@ -118,7 +91,6 @@
       will-change: transform, opacity;
     }
 
-    /* Индикатор прокрутки */
     .progress-bar {
       position: fixed;
       top: 0;
@@ -130,13 +102,8 @@
       transition: width 90ms linear;
     }
 
-    .wrap {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
 
-    /* Верхняя тонкая полоса */
     .topstrip {
       background: #081936;
       color: #dbe6f7;
@@ -144,28 +111,9 @@
       padding: 7px 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
-    body.night .topstrip {
-      background: #060b14;
-    }
-    .topstrip-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .topstrip-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .topstrip-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    body.night .topstrip { background: #060b14; }
+    .topstrip-inner { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .topstrip-left, .topstrip-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .pill-gold {
       background: rgba(200, 155, 60, 0.2);
       color: #f7dc9c;
@@ -189,19 +137,11 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      transition:
-        transform 180ms var(--ease-spring),
-        background-color 200ms var(--ease-out-expo);
+      transition: transform 180ms var(--ease-spring), background-color 200ms var(--ease-out-expo);
     }
-    .topstrip-btn:hover {
-      background: rgba(255, 255, 255, 0.2);
-      transform: translateY(-1px);
-    }
-    .topstrip-btn:active {
-      transform: scale(0.97);
-    }
+    .topstrip-btn:hover { background: rgba(255, 255, 255, 0.2); transform: translateY(-1px); }
+    .topstrip-btn:active { transform: scale(0.97); }
 
-    /* Шапка */
     .header {
       background: var(--header-bg);
       backdrop-filter: blur(14px);
@@ -212,1063 +152,242 @@
       z-index: 90;
       transition: box-shadow 250ms var(--ease-out-expo), background-color 280ms var(--ease-out-expo);
     }
-    .header.scrolled {
-      box-shadow: var(--shadow-sm);
-    }
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 0 10px;
-      gap: 14px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-width: 0;
-    }
-    .brand-logo {
-      height: 52px;
-      width: auto;
-      object-fit: contain;
-      mix-blend-mode: multiply;
-      flex-shrink: 0;
-      transition: background-color 250ms var(--ease-out-expo);
-    }
-    body.night .brand-logo {
-      background: #ffffff;
-      padding: 4px 8px;
-      border-radius: 9px;
-      mix-blend-mode: normal;
-    }
+    .header.scrolled { box-shadow: var(--shadow-sm); }
+    .header-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 0 10px; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .brand-logo { height: 52px; width: auto; object-fit: contain; mix-blend-mode: multiply; flex-shrink: 0; }
+    body.night .brand-logo { background: #ffffff; padding: 4px 8px; border-radius: 9px; mix-blend-mode: normal; }
     .brand-mark {
-      width: 50px;
-      height: 50px;
-      border-radius: 13px;
+      width: 50px; height: 50px; border-radius: 13px;
       background: linear-gradient(135deg, #133873, #1d53a8);
-      color: #fff;
-      font-family: var(--font-serif);
-      font-weight: 700;
-      font-size: 21px;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      color: #fff; font-family: var(--font-serif); font-weight: 700; font-size: 21px;
+      display: none; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .brand-name {
-      font-family: var(--font-serif);
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--primary);
-      line-height: 1.12;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-    }
-    .brand-tagline {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .brand-name { font-family: var(--font-serif); font-size: 24px; font-weight: 700; color: var(--primary); line-height: 1.12; text-transform: uppercase; letter-spacing: 0.3px; }
+    .brand-tagline { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
 
-    /* Навигация */
-    .nav {
-      display: flex;
-      gap: 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      border-top: 1px solid var(--border);
-    }
-    .nav::-webkit-scrollbar {
-      display: none;
-    }
+    .nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; border-top: 1px solid var(--border); }
+    .nav::-webkit-scrollbar { display: none; }
     .nav-btn {
-      background: transparent;
-      border: none;
-      border-bottom: 2.5px solid transparent;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 600;
-      padding: 12px 15px;
-      min-height: 44px;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition:
-        color 200ms var(--ease-out-expo),
-        border-color 220ms var(--ease-out-expo),
-        transform 180ms var(--ease-spring);
+      background: transparent; border: none; border-bottom: 2.5px solid transparent;
+      color: var(--muted); font-size: 14px; font-weight: 600; padding: 12px 15px; min-height: 44px;
+      white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+      transition: color 200ms var(--ease-out-expo), border-color 220ms var(--ease-out-expo), transform 180ms var(--ease-spring);
     }
-    .nav-btn:hover {
-      color: var(--primary);
-    }
-    .nav-btn:active {
-      transform: scale(0.97);
-    }
-    .nav-btn.active {
-      color: var(--primary);
-      border-bottom-color: var(--primary);
-    }
-    .nav-count {
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 1px 7px;
-      border-radius: 999px;
-    }
+    .nav-btn:hover { color: var(--primary); }
+    .nav-btn:active { transform: scale(0.97); }
+    .nav-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+    .nav-count { background: var(--primary-soft); color: var(--primary); font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; }
 
-    /* Бегущая строка дня */
-    .ticker {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 9px 0;
-      font-size: 13.5px;
-      transition: background-color 280ms var(--ease-out-expo);
-    }
-    .ticker-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .ticker-main {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      flex: 1;
-      cursor: pointer;
-    }
-    .dot-gold {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 4px var(--accent-soft);
-      flex-shrink: 0;
-    }
-    .ticker-tag {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--primary);
-      letter-spacing: 0.5px;
-      white-space: nowrap;
-    }
-    .ticker-headline {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      font-weight: 500;
-      transition: opacity 200ms var(--ease-out-expo);
-    }
-    .ticker-controls {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .ticker { background: var(--surface); border-bottom: 1px solid var(--border); padding: 9px 0; font-size: 13.5px; }
+    .ticker-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .ticker-main { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; cursor: pointer; }
+    .dot-gold { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); flex-shrink: 0; }
+    .ticker-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--primary); letter-spacing: 0.5px; white-space: nowrap; }
+    .ticker-headline { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+    .ticker-controls { display: flex; gap: 6px; flex-shrink: 0; }
     .ticker-controls button {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 15px;
-      transition:
-        transform 180ms var(--ease-spring),
-        border-color 200ms var(--ease-out-expo),
-        background-color 200ms var(--ease-out-expo),
-        color 200ms var(--ease-out-expo);
+      width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border-strong);
+      background: var(--bg); color: var(--text); font-size: 15px;
+      transition: transform 180ms var(--ease-spring), border-color 200ms var(--ease-out-expo), background-color 200ms var(--ease-out-expo);
     }
-    .ticker-controls button:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: var(--primary-soft);
-      transform: translateY(-1px);
-    }
-    .ticker-controls button:active {
-      transform: scale(0.95);
-    }
+    .ticker-controls button:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); transform: translateY(-1px); }
 
-    /* Страницы */
-    .page {
-      display: none;
-      padding: 24px 0 64px;
-    }
-    .page.active {
-      display: block;
-      animation: cardEnter 320ms var(--ease-out-expo);
-    }
+    .page { display: none; padding: 24px 0 64px; }
+    .page.active { display: block; animation: cardEnter 320ms var(--ease-out-expo); }
+    .grid-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 26px; align-items: start; }
 
-    .grid-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 340px;
-      gap: 26px;
-      align-items: start;
-    }
-
-    /* Фильтры и поиск */
     .toolbar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: background-color 280ms var(--ease-out-expo), border-color 280ms var(--ease-out-expo);
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 14px; box-shadow: var(--shadow-sm); margin-bottom: 20px; display: flex; flex-direction: column; gap: 12px;
     }
-    .cats {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding-bottom: 2px;
-    }
-    .cats::-webkit-scrollbar {
-      display: none;
-    }
+    .cats { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+    .cats::-webkit-scrollbar { display: none; }
     .cat-btn {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      border-radius: 999px;
-      padding: 7px 14px;
-      min-height: 36px;
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
-      transition:
-        transform 180ms var(--ease-spring),
-        background-color 200ms var(--ease-out-expo),
-        color 200ms var(--ease-out-expo),
-        border-color 200ms var(--ease-out-expo);
+      background: var(--bg); border: 1px solid var(--border); color: var(--muted);
+      border-radius: 999px; padding: 7px 14px; min-height: 36px; font-size: 13px; font-weight: 600; white-space: nowrap;
+      transition: transform 180ms var(--ease-spring), background-color 200ms var(--ease-out-expo), color 200ms var(--ease-out-expo);
     }
-    .cat-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      transform: translateY(-1px);
-    }
-    .cat-btn:active {
-      transform: scale(0.96);
-    }
-    .cat-btn.active {
-      background: #133873;
-      color: #fff;
-      border-color: #133873;
-    }
-    body.night .cat-btn.active {
-      background: var(--primary);
-      color: #09111e;
-      border-color: var(--primary);
-    }
+    .cat-btn:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
+    .cat-btn.active { background: #133873; color: #fff; border-color: #133873; }
+    body.night .cat-btn.active { background: var(--primary); color: #09111e; border-color: var(--primary); }
 
-    .search-bar {
-      display: flex;
-      gap: 8px;
-    }
+    .search-bar { display: flex; gap: 8px; }
     .search-input-wrap {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 0 13px;
-      min-height: 44px;
-      transition: border-color 200ms var(--ease-out-expo), box-shadow 200ms var(--ease-out-expo);
+      flex: 1; display: flex; align-items: center; gap: 8px; background: var(--bg);
+      border: 1px solid var(--border); border-radius: 11px; padding: 0 13px; min-height: 44px;
     }
-    .search-input-wrap:focus-within {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-soft);
-    }
-    .search-input-wrap input {
-      border: none;
-      background: transparent;
-      outline: none;
-      width: 100%;
-      font-size: 15px;
-      color: var(--text);
-    }
-    .reset-btn {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      border-radius: 11px;
-      padding: 0 14px;
-      min-height: 44px;
-      font-size: 13px;
-      font-weight: 600;
-      transition:
-        transform 180ms var(--ease-spring),
-        border-color 200ms var(--ease-out-expo),
-        color 200ms var(--ease-out-expo);
-    }
-    .reset-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      transform: translateY(-1px);
-    }
-    .reset-btn:active {
-      transform: scale(0.97);
-    }
+    .search-input-wrap:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+    .search-input-wrap input { border: none; background: transparent; outline: none; width: 100%; font-size: 15px; color: var(--text); }
+    .reset-btn { background: var(--bg); border: 1px solid var(--border); color: var(--muted); border-radius: 11px; padding: 0 14px; min-height: 44px; font-size: 13px; font-weight: 600; }
 
-    /* Главная новость */
     .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-md);
-      margin-bottom: 24px;
-      cursor: pointer;
-      transition:
-        transform 260ms var(--ease-out-expo),
-        box-shadow 280ms var(--ease-out-expo),
-        border-color 220ms var(--ease-out-expo);
-      will-change: transform;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      overflow: hidden; box-shadow: var(--shadow-md); margin-bottom: 24px; cursor: pointer;
+      transition: transform 260ms var(--ease-out-expo), box-shadow 280ms var(--ease-out-expo), border-color 220ms var(--ease-out-expo);
     }
-    .hero:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-lg);
-      border-color: var(--border-strong);
-    }
-    .hero:active {
-      transform: translateY(-1px) scale(0.994);
-    }
-    .hero-top {
-      background: linear-gradient(135deg, #081c3b 0%, #133873 58%, #1d53a8 100%);
-      color: #fff;
-      padding: 28px;
-    }
-    body.night .hero-top {
-      background: linear-gradient(135deg, #0c1930 0%, #162e57 60%, #1f4178 100%);
-    }
-    .hero-badge {
-      display: inline-block;
-      background: var(--accent);
-      color: #111827;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 12px;
-    }
-    .hero h1 {
-      font-family: var(--font-serif);
-      font-size: 25px;
-      line-height: 1.24;
-      margin-bottom: 10px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-    .hero-meta {
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.85);
-    }
-    .hero-bottom {
-      padding: 18px 24px;
-      background: var(--surface-subtle);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      font-size: 14.5px;
-      color: var(--muted);
-    }
-    .hero-link {
-      font-weight: 700;
-      color: var(--primary);
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: transform 200ms var(--ease-out-expo);
-    }
-    .hero:hover .hero-link {
-      transform: translateX(3px);
-    }
+    .hero:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--border-strong); }
+    .hero:active { transform: translateY(-1px) scale(0.994); }
+    .hero-top { background: linear-gradient(135deg, #081c3b 0%, #133873 58%, #1d53a8 100%); color: #fff; padding: 28px; }
+    body.night .hero-top { background: linear-gradient(135deg, #0c1930 0%, #162e57 60%, #1f4178 100%); }
+    .hero-badge { display: inline-block; background: var(--accent); color: #111827; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; }
+    .hero h1 { font-family: var(--font-serif); font-size: 25px; line-height: 1.24; margin-bottom: 10px; font-weight: 700; }
+    .hero-meta { font-size: 13px; color: rgba(255, 255, 255, 0.85); }
+    .hero-bottom { padding: 18px 24px; background: var(--surface-subtle); display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 14.5px; color: var(--muted); }
+    .hero-link { font-weight: 700; color: var(--primary); white-space: nowrap; flex-shrink: 0; }
 
-    /* Заголовки секций */
-    .sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      border-left: 4px solid var(--primary);
-      padding-left: 12px;
-      margin-bottom: 16px;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .sec-title {
-      font-family: var(--font-serif);
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
+    .sec-head { display: flex; justify-content: space-between; align-items: baseline; border-left: 4px solid var(--primary); padding-left: 12px; margin-bottom: 16px; gap: 10px; flex-wrap: wrap; }
+    .sec-title { font-family: var(--font-serif); font-size: 21px; font-weight: 700; }
 
-    /* Карточки новостей и статей */
-    .feed {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .articles-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 18px;
-    }
+    .feed { display: flex; flex-direction: column; gap: 14px; }
+    .articles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 18px 20px;
-      box-shadow: var(--shadow-sm);
-      cursor: pointer;
-      transition:
-        transform 240ms var(--ease-out-expo),
-        box-shadow 260ms var(--ease-out-expo),
-        border-color 220ms var(--ease-out-expo),
-        background-color 280ms var(--ease-out-expo);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      will-change: transform;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 18px 20px; box-shadow: var(--shadow-sm); cursor: pointer;
+      transition: transform 240ms var(--ease-out-expo), box-shadow 260ms var(--ease-out-expo), border-color 220ms var(--ease-out-expo);
+      display: flex; flex-direction: column; justify-content: space-between;
     }
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--border-strong);
-    }
-    .card:active {
-      transform: translateY(-1px) scale(0.992);
-    }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 7px;
-      flex-wrap: wrap;
-    }
-    .card-meta-group {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-    .tag {
-      color: var(--primary);
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.35px;
-    }
-    .save-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 4px 9px;
-      min-height: 32px;
-      border-radius: 7px;
-      transition:
-        transform 180ms var(--ease-spring),
-        background-color 200ms var(--ease-out-expo),
-        color 200ms var(--ease-out-expo);
-    }
-    .save-btn:hover {
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-    .save-btn:active {
-      transform: scale(0.95);
-    }
-    .save-btn.saved {
-      color: var(--accent);
-      background: var(--accent-soft);
-      border-color: rgba(200, 155, 60, 0.35);
-    }
-    .card h2,
-    .card h3 {
-      font-family: var(--font-serif);
-      font-size: 18.5px;
-      line-height: 1.28;
-      margin-bottom: 7px;
-      letter-spacing: -0.008em;
-      transition: color 200ms var(--ease-out-expo);
-    }
-    .card:hover h2,
-    .card:hover h3 {
-      color: var(--primary);
-    }
-    .card p {
-      font-size: 14.5px;
-      color: var(--muted);
-    }
-    .article-author {
-      margin-top: 14px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      font-size: 12.5px;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
+    .card:active { transform: translateY(-1px) scale(0.992); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); margin-bottom: 7px; flex-wrap: wrap; }
+    .card-meta-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .tag { color: var(--primary); font-weight: 800; text-transform: uppercase; letter-spacing: 0.35px; }
+    .save-btn { background: transparent; border: 1px solid transparent; color: var(--muted); font-size: 12.5px; font-weight: 600; padding: 4px 9px; min-height: 32px; border-radius: 7px; }
+    .save-btn.saved { color: var(--accent); background: var(--accent-soft); border-color: rgba(200, 155, 60, 0.35); }
+    .card h2, .card h3 { font-family: var(--font-serif); font-size: 18.5px; line-height: 1.28; margin-bottom: 7px; transition: color 200ms var(--ease-out-expo); }
+    .card:hover h2, .card:hover h3 { color: var(--primary); }
+    .card p { font-size: 14.5px; color: var(--muted); }
+    .article-author { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
 
-    /* Фотогалерея */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 18px;
-    }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
     .photo-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      cursor: pointer;
-      transition:
-        transform 250ms var(--ease-out-expo),
-        box-shadow 270ms var(--ease-out-expo),
-        border-color 220ms var(--ease-out-expo);
-      will-change: transform;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      overflow: hidden; box-shadow: var(--shadow-sm); cursor: pointer;
+      transition: transform 250ms var(--ease-out-expo), box-shadow 270ms var(--ease-out-expo);
     }
-    .photo-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--border-strong);
-    }
-    .photo-card:active {
-      transform: translateY(-1px) scale(0.992);
-    }
-    .photo-cover {
-      height: 185px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      color: #fff;
-      position: relative;
-      transition: transform 320ms var(--ease-out-expo);
-    }
-    .photo-card:hover .photo-cover {
-      transform: scale(1.02);
-    }
-    .photo-cover-icon {
-      font-size: 34px;
-    }
-    .photo-count-pill {
-      align-self: flex-start;
-      background: rgba(8, 22, 46, 0.58);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-    }
-    .photo-info {
-      padding: 16px 18px;
-      background: var(--surface);
-      position: relative;
-    }
-    .photo-info h3 {
-      font-family: var(--font-serif);
-      font-size: 17.5px;
-      line-height: 1.3;
-      margin: 5px 0;
-    }
+    .photo-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .photo-cover { height: 185px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; }
+    .photo-cover-icon { font-size: 34px; }
+    .photo-count-pill { align-self: flex-start; background: rgba(8, 22, 46, 0.58); backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, 0.22); padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+    .photo-info { padding: 16px 18px; }
+    .photo-info h3 { font-family: var(--font-serif); font-size: 17.5px; line-height: 1.3; margin: 5px 0; }
 
-    /* Архив номеров PDF */
-    .pdf-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 16px;
-    }
-    .pdf-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 18px 20px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      transition:
-        transform 240ms var(--ease-out-expo),
-        box-shadow 260ms var(--ease-out-expo),
-        border-color 220ms var(--ease-out-expo);
-    }
-    .pdf-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--border-strong);
-    }
-    .pdf-file-name {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 11.5px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      padding: 4px 8px;
-      border-radius: 7px;
-      display: inline-block;
-      margin-top: 8px;
-      word-break: break-all;
-    }
-    .pdf-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .slide-box { border-radius: 14px; padding: 28px 20px; color: #fff; text-align: center; margin-bottom: 14px; user-select: none; }
+    .slide-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
 
-    /* История газеты */
-    .history-hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 22px 24px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 22px;
-    }
-    .timeline {
-      position: relative;
-      padding-left: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .timeline::before {
-      content: "";
-      position: absolute;
-      left: 7px;
-      top: 6px;
-      bottom: 6px;
-      width: 2px;
-      background: var(--border-strong);
-    }
-    .timeline-item {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px 20px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 220ms var(--ease-out-expo), border-color 220ms var(--ease-out-expo);
-    }
-    .timeline-item:hover {
-      transform: translateX(3px);
-      border-color: var(--border-strong);
-    }
-    .timeline-item::before {
-      content: "";
-      position: absolute;
-      left: -22px;
-      top: 20px;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid var(--surface);
-      box-shadow: 0 0 0 2px var(--primary);
-    }
-    .timeline-year {
-      font-family: var(--font-serif);
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 4px;
-    }
+    .pdf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+    .pdf-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px 20px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .pdf-file-name { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; background: var(--primary-soft); color: var(--primary); padding: 4px 8px; border-radius: 7px; display: inline-block; margin-top: 8px; word-break: break-all; }
+    .pdf-actions { display: flex; flex-direction: column; gap: 8px; }
 
-    /* Сайдбар */
-    .aside {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-    .box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 18px;
-      box-shadow: var(--shadow-sm);
-      transition: background-color 280ms var(--ease-out-expo), border-color 280ms var(--ease-out-expo);
-    }
-    .box-title {
-      font-family: var(--font-serif);
-      font-size: 17px;
-      font-weight: 700;
-      padding-bottom: 10px;
-      margin-bottom: 13px;
-      border-bottom: 1.5px solid var(--border-strong);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .history-hero { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 22px 24px; box-shadow: var(--shadow-sm); margin-bottom: 22px; }
+    .timeline { position: relative; padding-left: 24px; display: flex; flex-direction: column; gap: 16px; }
+    .timeline::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: var(--border-strong); }
+    .timeline-item { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 20px; box-shadow: var(--shadow-sm); }
+    .timeline-item::before { content: ""; position: absolute; left: -22px; top: 20px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); box-shadow: 0 0 0 2px var(--primary); }
+    .timeline-year { font-family: var(--font-serif); font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+
+    .aside { display: flex; flex-direction: column; gap: 18px; }
+    .box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px; box-shadow: var(--shadow-sm); }
+    .box-title { font-family: var(--font-serif); font-size: 17px; font-weight: 700; padding-bottom: 10px; margin-bottom: 13px; border-bottom: 1.5px solid var(--border-strong); display: flex; justify-content: space-between; align-items: center; }
+
     .btn-main {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      width: 100%;
-      min-height: 44px;
-      border: none;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #133873, #1d53a8);
-      color: #fff;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 10px 16px;
-      transition:
-        transform 180ms var(--ease-spring),
-        box-shadow 220ms var(--ease-out-expo),
-        filter 180ms var(--ease-out-expo);
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px; width: 100%; min-height: 44px;
+      border: none; border-radius: 10px; background: linear-gradient(135deg, #133873, #1d53a8);
+      color: #fff; font-size: 14px; font-weight: 600; padding: 10px 16px;
+      transition: transform 180ms var(--ease-spring), box-shadow 220ms var(--ease-out-expo);
     }
-    .btn-main:hover {
-      transform: translateY(-1.5px);
-      box-shadow: 0 8px 18px rgba(19, 56, 115, 0.24);
-      filter: brightness(1.04);
-    }
-    .btn-main:active {
-      transform: translateY(0) scale(0.97);
-    }
+    .btn-main:hover { transform: translateY(-1.5px); box-shadow: 0 8px 18px rgba(19, 56, 115, 0.24); }
+    .btn-main:active { transform: scale(0.97); }
     .btn-sub {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      width: 100%;
-      min-height: 42px;
-      border-radius: 10px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid var(--border-strong);
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 9px 14px;
-      transition:
-        transform 180ms var(--ease-spring),
-        background-color 200ms var(--ease-out-expo),
-        border-color 200ms var(--ease-out-expo);
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px; width: 100%; min-height: 42px;
+      border-radius: 10px; background: var(--primary-soft); color: var(--primary); border: 1px solid var(--border-strong);
+      font-size: 13.5px; font-weight: 600; padding: 9px 14px;
+      transition: transform 180ms var(--ease-spring), border-color 200ms var(--ease-out-expo);
     }
-    .btn-sub:hover {
-      transform: translateY(-1px);
-      border-color: var(--primary);
-    }
-    .btn-sub:active {
-      transform: scale(0.97);
-    }
+    .btn-sub:hover { transform: translateY(-1px); border-color: var(--primary); }
+    .btn-sub:active { transform: scale(0.97); }
 
-    .popular-item {
-      display: flex;
-      gap: 11px;
-      align-items: flex-start;
-      padding: 7px 6px;
-      border-radius: 9px;
-      cursor: pointer;
-      transition: background-color 180ms var(--ease-out-expo), transform 180ms var(--ease-out-expo);
-    }
-    .popular-item:hover {
-      background: var(--primary-soft);
-      transform: translateX(2px);
-    }
-    .popular-num {
-      font-family: var(--font-serif);
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--primary);
-      line-height: 1;
-      min-width: 22px;
-    }
-    .popular-text {
-      font-size: 13.5px;
-      font-weight: 600;
-      line-height: 1.35;
-    }
+    .modal-tools { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .modal-tools .btn-sub { width: auto; flex: 1 1 160px; }
 
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-    .chip {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 6px 12px;
-      min-height: 34px;
-      font-size: 12.5px;
-      font-weight: 500;
-      transition:
-        transform 180ms var(--ease-spring),
-        border-color 200ms var(--ease-out-expo),
-        color 200ms var(--ease-out-expo),
-        background-color 200ms var(--ease-out-expo);
-    }
-    .chip:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: var(--primary-soft);
-      transform: translateY(-1px);
-    }
-    .chip:active {
-      transform: scale(0.96);
-    }
+    .popular-item { display: flex; gap: 11px; align-items: flex-start; padding: 7px 6px; border-radius: 9px; cursor: pointer; }
+    .popular-item:hover { background: var(--primary-soft); }
+    .popular-num { font-family: var(--font-serif); font-size: 20px; font-weight: 700; color: var(--primary); line-height: 1; min-width: 22px; }
+    .popular-text { font-size: 13.5px; font-weight: 600; line-height: 1.35; }
 
-    /* Подвал */
-    .footer {
-      background: #081936;
-      color: #cbd5e1;
-      padding: 36px 0 24px;
-      font-size: 13.5px;
-    }
-    body.night .footer {
-      background: #060b14;
-      border-top: 1px solid var(--border);
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 24px;
-      margin-bottom: 20px;
-    }
-    .footer h4 {
-      color: #fff;
-      font-family: var(--font-serif);
-      font-size: 16px;
-      margin-bottom: 10px;
-    }
-    .footer a:hover {
-      color: #fff;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .footer-bottom {
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      padding-top: 16px;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 12.5px;
-      color: #94a3b8;
-    }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip { background: var(--bg); border: 1px solid var(--border); color: var(--text); border-radius: 999px; padding: 6px 12px; min-height: 34px; font-size: 12.5px; font-weight: 500; }
+
+    .footer { background: #081936; color: #cbd5e1; padding: 36px 0 24px; font-size: 13.5px; }
+    body.night .footer { background: #060b14; border-top: 1px solid var(--border); }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px; margin-bottom: 20px; }
+    .footer h4 { color: #fff; font-family: var(--font-serif); font-size: 16px; margin-bottom: 10px; }
+    .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 16px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: #94a3b8; }
 
     .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 24px;
-      transform: translate(-50%, 16px);
-      background: #081936;
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
+      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px);
+      background: #081936; color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none;
       transition: transform 260ms var(--ease-out-expo), opacity 220ms var(--ease-out-expo);
-      z-index: 400;
-      max-width: calc(100vw - 32px);
-      text-align: center;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: var(--shadow-md);
+      z-index: 400; max-width: calc(100vw - 32px); text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: var(--shadow-md);
     }
-    .toast.show {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    /* Модальное окно */
     .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(7, 17, 36, 0.68);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      z-index: 300;
-      opacity: 0;
-      transition: opacity 200ms var(--ease-out-expo);
+      position: fixed; inset: 0; background: rgba(7, 17, 36, 0.68);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 300;
     }
-    .modal-bg.open {
-      display: flex;
-      opacity: 1;
-    }
+    .modal-bg.open { display: flex; }
     .modal {
-      background: var(--surface);
-      color: var(--text);
-      width: 100%;
-      max-width: 760px;
-      max-height: 90vh;
-      overflow-y: auto;
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: var(--shadow-lg);
-      border: 1px solid var(--border);
-      animation: cardEnter 260ms var(--ease-out-expo);
+      background: var(--surface); color: var(--text); width: 100%; max-width: 760px;
+      max-height: 90vh; overflow-y: auto; border-radius: var(--radius-lg); padding: 24px;
+      box-shadow: var(--shadow-lg); border: 1px solid var(--border); animation: cardEnter 260ms var(--ease-out-expo);
     }
-    .modal-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    .modal-close {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      font-size: 16px;
-      flex-shrink: 0;
-      transition: transform 180ms var(--ease-spring), background-color 180ms var(--ease-out-expo);
-    }
-    .modal-close:hover {
-      background: var(--primary-soft);
-      transform: rotate(90deg);
-    }
-    .modal-title {
-      font-family: var(--font-serif);
-      font-size: 22px;
-      line-height: 1.28;
-      margin-bottom: 12px;
-      max-width: 36ch;
-    }
-    .modal-body {
-      font-size: 16px;
-      line-height: 1.65;
-    }
-    .modal-body p {
-      margin-bottom: 14px;
-      max-width: 68ch;
-    }
-    .pdf-frame {
-      width: 100%;
-      height: 400px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #ffffff;
-      margin-bottom: 12px;
+    .modal-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .modal-close { background: var(--bg); border: 1px solid var(--border); color: var(--text); width: 36px; height: 36px; border-radius: 50%; font-size: 16px; flex-shrink: 0; }
+    .modal-title { font-family: var(--font-serif); font-size: 22px; line-height: 1.28; margin-bottom: 12px; max-width: 36ch; }
+    .modal-body { font-size: 16px; line-height: 1.65; }
+    .modal-body p { margin-bottom: 14px; max-width: 68ch; }
+    .pdf-frame { width: 100%; height: 400px; border: 1px solid var(--border); border-radius: 10px; background: #ffffff; margin-bottom: 12px; }
+
+    .field { margin-bottom: 13px; }
+    .field label { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 5px; }
+    .field input, .field textarea, .field select {
+      width: 100%; padding: 10px 13px; border: 1px solid var(--border-strong);
+      border-radius: 10px; background: var(--bg); color: var(--text); font-size: 15px;
     }
 
-    .field {
-      margin-bottom: 13px;
-    }
-    .field label {
-      display: block;
-      font-size: 13.5px;
-      font-weight: 600;
-      margin-bottom: 5px;
-    }
-    .field input,
-    .field textarea {
-      width: 100%;
-      padding: 10px 13px;
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      background: var(--bg);
-      color: var(--text);
-      font-size: 15px;
-      transition: border-color 180ms var(--ease-out-expo), box-shadow 180ms var(--ease-out-expo);
-    }
-    .field input:focus,
-    .field textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-soft);
-    }
+    .admin-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tip-card { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; font-size: 14px; }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
     }
 
     @media (max-width: 920px) {
-      .grid-layout {
-        grid-template-columns: 1fr;
-      }
-      .footer-grid {
-        grid-template-columns: 1fr;
-      }
-      .header {
-        position: static;
-      }
+      .grid-layout { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .header { position: static; }
     }
 
     @media (max-width: 600px) {
-      .wrap {
-        padding: 0 14px;
-      }
-      .brand-logo {
-        height: 42px;
-      }
-      .brand-name {
-        font-size: 18px;
-      }
-      .brand-tagline {
-        font-size: 11.5px;
-      }
-      .nav-btn {
-        padding: 11px 11px;
-        font-size: 13px;
-      }
-      .hero-top {
-        padding: 20px 18px;
-      }
-      .hero h1 {
-        font-size: 19px;
-      }
-      .hero-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 15px 18px;
-        gap: 10px;
-        font-size: 14px;
-      }
-      .card, .pdf-card, .history-hero {
-        padding: 15px;
-      }
-      .card h2,
-      .card h3 {
-        font-size: 17px;
-      }
-      .pdf-frame {
-        height: 220px;
-      }
-      .modal-bg {
-        align-items: flex-end;
-        padding: 0;
-      }
-      .modal {
-        border-radius: 20px 20px 0 0;
-        padding: 20px 16px 26px;
-        max-height: 92vh;
-      }
-      .modal-title {
-        font-size: 19px;
-      }
+      .wrap { padding: 0 14px; }
+      .brand-logo { height: 42px; }
+      .brand-name { font-size: 18px; }
+      .brand-tagline { font-size: 11.5px; }
+      .nav-btn { padding: 11px 11px; font-size: 13px; }
+      .hero-top { padding: 20px 18px; }
+      .hero h1 { font-size: 19px; }
+      .hero-bottom { flex-direction: column; align-items: flex-start; padding: 15px 18px; gap: 10px; font-size: 14px; }
+      .card, .pdf-card, .history-hero { padding: 15px; }
+      .card h2, .card h3 { font-size: 17px; }
+      .pdf-frame { height: 220px; }
+      .modal-bg { align-items: flex-end; padding: 0; }
+      .modal { border-radius: 20px 20px 0 0; padding: 20px 16px 26px; max-height: 92vh; }
+      .modal-title { font-size: 19px; }
     }
   </style>
 </head>
@@ -1285,6 +404,7 @@
       <div class="topstrip-right">
         <button type="button" class="topstrip-btn" id="mode-toggle" onclick="toggleDayNight()">🌙 Ночь</button>
         <button type="button" class="topstrip-btn" onclick="openTipModal()">✉️ Сообщить новость</button>
+        <button type="button" class="topstrip-btn" onclick="openAdminModal()">⚙️ Админка</button>
       </div>
     </div>
   </div>
@@ -1331,7 +451,7 @@
     </div>
   </div>
 
-  <!-- РАЗДЕЛ 1: НОВОСТИ -->
+  <!-- 1. НОВОСТИ -->
   <main class="wrap page active" id="page-news">
     <div class="grid-layout">
       <div>
@@ -1354,17 +474,7 @@
           </div>
         </div>
 
-        <article class="hero rise" tabindex="0" onclick="openHeroModal()" onkeydown="if(event.key==='Enter')openHeroModal()">
-          <div class="hero-top">
-            <span class="hero-badge">Главная новость</span>
-            <h1>Развитие агропромышленного комплекса и поддержка фермерских хозяйств Калмыкии в новом сезоне</h1>
-            <div class="hero-meta">Сегодня, 10:30 • Экономика и АПК • г. Элиста</div>
-          </div>
-          <div class="hero-bottom">
-            <span>В правительстве республики обсудили меры субсидирования животноводческих стоянок, обновление мелиоративных систем и подготовку к сезонным работам в районах.</span>
-            <span class="hero-link">Читать →</span>
-          </div>
-        </article>
+        <article class="hero rise" id="hero-card" tabindex="0" onclick="openHeroModal()" onkeydown="if(event.key==='Enter')openHeroModal()"></article>
 
         <div class="sec-head">
           <h2 class="sec-title" id="feed-title">Лента новостей</h2>
@@ -1378,13 +488,13 @@
         <section class="box">
           <div class="box-title">
             <span>Свежий номер (PDF)</span>
-            <span style="font-size: 12px; color: var(--primary); font-weight: 700;">№ 29 (6171)</span>
+            <span style="font-size: 12px; color: var(--primary); font-weight: 700;" id="fresh-pdf-label">№ 29 (6171)</span>
           </div>
-          <p style="font-size: 13.5px; color: var(--muted); margin-bottom: 12px;">
-            Электронный выпуск газеты от 01.12.2026 — главные новости республики и официальные публикации.
+          <p style="font-size: 13.5px; color: var(--muted); margin-bottom: 12px;" id="fresh-pdf-desc">
+            Электронный выпуск газеты — ключевые новости республики и официальные публикации.
           </p>
           <div class="pdf-actions">
-            <a href="issue-29-6171-2026-12-01.pdf" target="_blank" class="btn-main">📖 Открыть свежий PDF</a>
+            <a id="fresh-pdf-link" href="issue-29-6171-2026-12-01.pdf" target="_blank" class="btn-main">📖 Открыть свежий PDF</a>
             <button type="button" class="btn-sub" onclick="switchTab('archive')">Перейти в архив номеров</button>
           </div>
         </section>
@@ -1417,7 +527,7 @@
     </div>
   </main>
 
-  <!-- РАЗДЕЛ 2: СТАТЬИ -->
+  <!-- 2. СТАТЬИ -->
   <section class="wrap page" id="page-articles">
     <div class="sec-head">
       <h2 class="sec-title">Аналитика, очерки и интервью</h2>
@@ -1426,16 +536,16 @@
     <div class="articles-grid" id="articles-grid"></div>
   </section>
 
-  <!-- РАЗДЕЛ 3: ФОТОГАЛЕРЕЯ -->
+  <!-- 3. ФОТОГАЛЕРЕЯ -->
   <section class="wrap page" id="page-gallery">
     <div class="sec-head">
       <h2 class="sec-title">Фотогалерея и репортажи</h2>
-      <span style="font-size: 13.5px; color: var(--muted);">События Элисты и районов в кадрах фотокорреспондентов</span>
+      <span style="font-size: 13.5px; color: var(--muted);">Свайпайте или листайте кадры внутри репортажа</span>
     </div>
     <div class="gallery-grid" id="gallery-grid"></div>
   </section>
 
-  <!-- РАЗДЕЛ 4: АРХИВ НОМЕРОВ -->
+  <!-- 4. АРХИВ НОМЕРОВ -->
   <section class="wrap page" id="page-archive">
     <div class="sec-head">
       <h2 class="sec-title">Архив номеров газеты</h2>
@@ -1444,41 +554,22 @@
     <div class="pdf-grid" id="pdf-grid"></div>
   </section>
 
-  <!-- РАЗДЕЛ 5: ИСТОРИЯ ГАЗЕТЫ -->
+  <!-- 5. ИСТОРИЯ ГАЗЕТЫ -->
   <section class="wrap page" id="page-history">
     <div class="sec-head">
       <h2 class="sec-title">История газеты «Известия Калмыкии»</h2>
       <span style="font-size: 13.5px; color: var(--muted);">Летопись республики с 1991 года</span>
     </div>
-
     <div class="history-hero rise">
       <h3 style="font-family: var(--font-serif); font-size: 20px; margin-bottom: 10px;">Главная республиканская общественно-политическая газета</h3>
       <p style="color: var(--muted); margin-bottom: 12px;">
-        Газета «Известия Калмыкии» была основана в 1991 году как официальное общественно-политическое издание Республики Калмыкия. На протяжении десятилетий на страницах газеты публиковались ключевые государственные решения, экономические обзоры, очерки о людях труда, культурные и спортивные события.
+        Газета «Известия Калмыкии» была основана в 1991 году как официальное общественно-политическое издание Республики Калмыкия.
       </p>
       <p style="font-size: 14px;">
         <strong>Адрес редакции:</strong> 358000, Республика Калмыкия, г. Элиста, ул. Ленина, 243 • <strong>Тел.:</strong> +7 (84722) 3-45-67 • <strong>Подписной индекс:</strong> П2418
       </p>
     </div>
-
-    <div class="timeline">
-      <div class="timeline-item rise" style="animation-delay: 0.04s">
-        <div class="timeline-year">1991 год — Основание издания</div>
-        <p style="color: var(--muted);">Выход первых номеров республиканской газеты «Известия Калмыкии», формирование редакционного коллектива и сети районных корреспондентов.</p>
-      </div>
-      <div class="timeline-item rise" style="animation-delay: 0.08s">
-        <div class="timeline-year">2000-е годы — Развитие тематических рубрик</div>
-        <p style="color: var(--muted);">Запуск специальных полос, посвящённых сельскому хозяйству, образованию, сохранению калмыцкого языка и национальных традиций.</p>
-      </div>
-      <div class="timeline-item rise" style="animation-delay: 0.12s">
-        <div class="timeline-year">2010-е годы — Переход к цифровой вёрстке</div>
-        <p style="color: var(--muted);">Внедрение современных издательских стандартов и формирование электронного архива PDF-выпусков для подписчиков по всей России.</p>
-      </div>
-      <div class="timeline-item rise" style="animation-delay: 0.16s">
-        <div class="timeline-year">2026 год — Современный мультимедийный портал</div>
-        <p style="color: var(--muted);">Обновление веб-платформы издания: оперативная лента новостей, авторские статьи, фоторепортажи и открытый онлайн-архив номеров.</p>
-      </div>
-    </div>
+    <div class="timeline" id="history-timeline"></div>
   </section>
 
   <footer class="footer">
@@ -1523,129 +614,41 @@
   </div>
 
   <script>
-    const newsList = [
-      {
-        id: 1,
-        category: "Общество",
-        date: "Сегодня, 12:15",
-        read: "2 мин",
-        title: "В Элисте открыли обновлённый культурно-образовательный центр для молодёжи",
-        excerpt: "Новое пространство оснащено лекторием, коворкингом и студией для изучения калмыцкого языка и истории.",
-        text: "В столице Калмыкии открылся обновлённый молодёжный центр. На площадке будут проходить лекции, мастер-классы, встречи с деятелями культуры и языковые клубы с упором на доступную среду и современное оснащение."
-      },
-      {
-        id: 2,
-        category: "Районы РК",
-        date: "Сегодня, 09:40",
-        read: "3 мин",
-        title: "В Лаганском и Черноземельском районах завершают модернизацию водопроводных сетей",
-        excerpt: "Работы идут по региональной программе повышения надёжности коммунальной инфраструктуры.",
-        text: "Специалисты завершают укладку новых магистральных труб и монтаж насосного оборудования. Обновление сетей повысит стабильность водоснабжения жителей прибрежных и степных посёлков."
-      },
-      {
-        id: 3,
-        category: "Политика",
-        date: "Вчера, 17:20",
-        read: "2 мин",
-        title: "Депутаты Народного Хурала рассмотрели поправки в закон о поддержке малого бизнеса",
-        excerpt: "Предлагается продлить налоговые каникулы для начинающих предпринимателей в туризме и ремёслах.",
-        text: "На заседании парламентского комитета обсудили поддержку локального предпринимательства. Льготный режим поможет запускать новые проекты в сфере внутреннего туризма и народных промыслов."
-      },
-      {
-        id: 4,
-        category: "Культура",
-        date: "Вчера, 14:05",
-        read: "2 мин",
-        title: "Национальный оркестр Калмыкии представит праздничную программу в Большом зале",
-        excerpt: "В программе — традиционные домбровые наигрыши и сочинения современных композиторов.",
-        text: "Концерт объединит классические степные мелодии и современные аранжировки. Билеты на вечернюю программу доступны в том числе по Пушкинской карте."
-      },
-      {
-        id: 5,
-        category: "Экономика",
-        date: "2 декабря 2026",
-        read: "3 мин",
-        title: "Экспорт продукции животноводства из Калмыкии вырос на 14% с начала года",
-        excerpt: "Основной объём поставок составляет мясная продукция региональных перерабатывающих предприятий.",
-        text: "Предприятия республики нарастили объёмы переработки и расширили поставки продукции благодаря программам поддержки на обновление холодильного и упаковочного оборудования."
-      }
-    ];
+    const fallbackData = {
+      news: [
+        { id: 1, category: "Экономика", date: "Сегодня, 10:30", read_time: "4 мин", title: "Развитие агропромышленного комплекса и поддержка фермерских хозяйств Калмыкии в новом сезоне", excerpt: "В правительстве республики обсудили меры субсидирования животноводческих стоянок, обновление мелиоративных систем и подготовку к сезонным работам в районах.", body: "В правительстве Республики Калмыкия прошло совещание по развитию животноводства и растениеводства. Основные акценты сделаны на поддержке семейных ферм, развитии мелиорации и подготовке техники в районах.", is_hero: 1 },
+        { id: 2, category: "Общество", date: "Сегодня, 12:15", read_time: "2 мин", title: "В Элисте открыли обновлённый культурно-образовательный центр для молодёжи", excerpt: "Новое пространство оснащено лекторием, коворкингом и студией для изучения калмыцкого языка и истории.", body: "В столице Калмыкии открылся обновлённый молодёжный центр. На площадке будут проходить лекции, мастер-классы, встречи с деятелями культуры и языковые клубы с упором на доступную среду и современное оснащение.", is_hero: 0 },
+        { id: 3, category: "Районы РК", date: "Сегодня, 09:40", read_time: "3 мин", title: "В Лаганском и Черноземельском районах завершают модернизацию водопроводных сетей", excerpt: "Работы идут по региональной программе повышения надёжности коммунальной инфраструктуры.", body: "Специалисты завершают укладку новых магистральных труб и монтаж насосного оборудования. Обновление сетей повысит стабильность водоснабжения жителей прибрежных и степных посёлков.", is_hero: 0 },
+        { id: 4, category: "Политика", date: "Вчера, 17:20", read_time: "2 мин", title: "Депутаты Народного Хурала рассмотрели поправки в закон о поддержке малого бизнеса", excerpt: "Предлагается продлить налоговые каникулы для начинающих предпринимателей в туризме и ремёслах.", body: "На заседании парламентского комитета обсудили поддержку локального предпринимательства. Льготный режим поможет запускать новые проекты в сфере внутреннего туризма и народных промыслов.", is_hero: 0 },
+        { id: 5, category: "Культура", date: "Вчера, 14:05", read_time: "2 мин", title: "Национальный оркестр Калмыкии представит праздничную программу в Большом зале", excerpt: "В программе — традиционные домбровые наигрыши и сочинения современных композиторов.", body: "Концерт объединит классические степные мелодии и современные аранжировки. Билеты на вечернюю программу доступны в том числе по Пушкинской карте.", is_hero: 0 }
+      ],
+      articles: [
+        { id: 1, topic: "Экономика и село", read_time: "6 мин чтения", author: "Редакционный отдел", title: "Степной характер: как семейные фермы Калмыкии внедряют современные технологии животноводства", lead: "Репортаж из животноводческих хозяйств республики о солнечных электростанциях на стоянках, племенной работе и поддержке молодых фермеров.", body: "Современная животноводческая стоянка в калмыцкой степи всё чаще сочетает многовековой опыт отгонного скотоводства с автономными солнечными панелями, спутниковой связью и современными системами водопоя." },
+        { id: 2, topic: "Культура и наследие", read_time: "5 мин чтения", author: "Отдел культуры", title: "Мелодия домбры и голос степи: как в школах Элисты возрождают интерес к народным инструментам", lead: "Интервью с педагогами детских школ искусств о том, почему всё больше юных элистинцев выбирают национальную музыку.", body: "В музыкальных классах столицы республики сегодня звучат как старинные калмыцкие наигрыши, так и современные обработки для ансамблей домбристов." }
+      ],
+      gallery: [
+        { id: 1, title: "Утренняя Элиста: архитектурные символы и обновлённые скверы столицы", date: "01.12.2026", count_label: "3 кадра", icon: "🏛", gradient: "linear-gradient(135deg, #102a56, #255bb5)", description: "Фотопрогулка по центральным площадям, пагоде Семи Дней и благоустроенным аллеям Элисты.", slides: [{ caption: "Кадр 1/3 • Утренний свет над центральными аллеями Элисты", badge: "Элиста" }, { caption: "Кадр 2/3 • Обновлённые пешеходные зоны и озеленение", badge: "Благоустройство" }, { caption: "Кадр 3/3 • Вечерняя подсветка городских пространств", badge: "Столица РК" }] },
+        { id: 2, title: "Трудовые будни районов: репортаж с животноводческих стоянок", date: "28.11.2026", count_label: "3 кадра", icon: "🌾", gradient: "linear-gradient(135deg, #1e3c72, #8c6b27)", description: "Кадры из Черноземельского и Яшкульского районов — подготовка к зимовке скота и работа хозяйств.", slides: [{ caption: "Кадр 1/3 • Подготовка кормов и техники перед сезоном", badge: "АПК РК" }, { caption: "Кадр 2/3 • Автономное энергоснабжение на степной стоянке", badge: "Технологии" }, { caption: "Кадр 3/3 • Работа животноводов в районах Калмыкии", badge: "Районы РК" }] }
+      ],
+      pdfIssues: [
+        { id: 1, number_label: "№ 29 (6171)", issue_date: "01.12.2026", file_name: "issue-29-6171-2026-12-01.pdf", note: "Свежий выпуск газеты: ключевые новости республики, социальная поддержка и официальные материалы." },
+        { id: 2, number_label: "№ 28 (6170)", issue_date: "28.11.2026", file_name: "issue-28-6170-2026-11-28.pdf", note: "Постановления о благоустройстве, районные репортажи и события недели." }
+      ],
+      history: [
+        { id: 1, year_label: "1991 год — Основание издания", description: "Выход первых номеров республиканской газеты «Известия Калмыкии», формирование редакционного коллектива и сети районных корреспондентов." },
+        { id: 2, year_label: "2000-е годы — Развитие тематических рубрик", description: "Запуск специальных полос, посвящённых сельскому хозяйству, образованию, сохранению калмыцкого языка и национальных традиций." },
+        { id: 3, year_label: "2010-е годы — Переход к цифровой вёрстке", description: "Внедрение современных издательских стандартов и формирование электронного архива PDF-выпусков для подписчиков по всей России." },
+        { id: 4, year_label: "2026 год — Современный мультимедийный портал", description: "Обновление веб-платформы издания: оперативная лента новостей, авторские статьи, фоторепортажи и открытый онлайн-архив номеров." }
+      ]
+    };
 
-    const featureArticles = [
-      {
-        topic: "Экономика и село",
-        readTime: "6 мин чтения",
-        author: "Редакционный отдел",
-        title: "Степной характер: как семейные фермы Калмыкии внедряют современные технологии животноводства",
-        lead: "Репортаж из животноводческих хозяйств республики о солнечных электростанциях на стоянках, племенной работе и поддержке молодых фермеров.",
-        body: "Современная животноводческая стоянка в калмыцкой степи всё чаще сочетает многовековой опыт отгонного скотоводства с автономными солнечными панелями, спутниковой связью и современными системами водопоя. Корреспонденты «Известий Калмыкии» побывали в хозяйствах и поговорили с фермерами о планах на предстоящий сезон."
-      },
-      {
-        topic: "Культура и наследие",
-        readTime: "5 мин чтения",
-        author: "Отдел культуры",
-        title: "Мелодия домбры и голос степи: как в школах Элисты возрождают интерес к народным инструментам",
-        lead: "Интервью с педагогами детских школ искусств о том, почему всё больше юных элистинцев выбирают национальную музыку.",
-        body: "В музыкальных классах столицы республики сегодня звучат как старинные калмыцкие наигрыши, так и современные обработки для ансамблей домбристов. Педагоги отмечают, что участие ребят в республиканских фестивалях помогает бережно передавать культурный код новым поколениям."
-      },
-      {
-        topic: "Городская среда",
-        readTime: "4 мин чтения",
-        author: "Обозреватель",
-        title: "Зелёный каркас Элисты: какие общественные пространства обновят в ближайшем году",
-        lead: "Разбираем планы благоустройства скверов, пешеходных зон и дворовых территорий столицы республики.",
-        body: "Комфортная городская среда начинается с небольших, но продуманных деталей: теневых навесов, поливочного водопровода для молодых саженцев, освещения и удобных пешеходных связей между микрорайонами Элисты."
-      }
-    ];
-
-    const photoReports = [
-      {
-        title: "Утренняя Элиста: архитектурные символы и обновлённые скверы столицы",
-        date: "01.12.2026",
-        count: "12 фото",
-        icon: "🏛",
-        gradient: "linear-gradient(135deg, #102a56, #255bb5)",
-        desc: "Фотопрогулка по центральным площадям, пагоде Семи Дней и благоустроенным аллеям Элисты."
-      },
-      {
-        title: "Трудовые будни районов: репортаж с животноводческих стоянок",
-        date: "28.11.2026",
-        count: "18 фото",
-        icon: "🌾",
-        gradient: "linear-gradient(135deg, #1e3c72, #8c6b27)",
-        desc: "Кадры из Черноземельского и Яшкульского районов — подготовка к зимовке скота и работа фермерских хозяйств."
-      },
-      {
-        title: "Концерт Национального оркестра Калмыкии в Большом зале",
-        date: "25.11.2026",
-        count: "15 фото",
-        icon: "🎼",
-        gradient: "linear-gradient(135deg, #0b1e3d, #1f54a8)",
-        desc: "Репортаж со сцены и закулисья большого праздничного концерта мастеров искусств республики."
-      }
-    ];
-
-    const pdfIssues = [
-      {
-        number: "№ 29 (6171)",
-        date: "01.12.2026",
-        file: "issue-29-6171-2026-12-01.pdf",
-        note: "Свежий выпуск газеты: ключевые новости республики, социальная поддержка и официальные материалы."
-      },
-      {
-        number: "№ 28 (6170)",
-        date: "28.11.2026",
-        file: "issue-28-6170-2026-11-28.pdf",
-        note: "Постановления о благоустройстве, районные репортажи и события недели."
-      }
-    ];
-
+    let state = JSON.parse(JSON.stringify(fallbackData));
     let activeCat = "all";
     let searchText = "";
     let tickerIdx = 0;
-    let savedIds = JSON.parse(localStorage.getItem("ik_bookmarks_v3") || "[]");
-
-    document.getElementById("pdf-badge").textContent = pdfIssues.length;
+    let savedIds = JSON.parse(localStorage.getItem("ik_bookmarks_v4") || "[]");
+    let adminPass = sessionStorage.getItem("ik_admin_pass") || "";
+    let touchStartX = 0;
 
     function applyDayNight(isNight) {
       document.body.classList.toggle("night", isNight);
@@ -1671,7 +674,44 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function toggleSpeech(title, text) {
+      if (!("speechSynthesis" in window)) {
+        toast("Озвучка не поддерживается в этом браузере");
+        return;
+      }
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        toast("Озвучка остановлена");
+        return;
+      }
+      const utter = new SpeechSynthesisUtterance(`${title}. ${text}`);
+      utter.lang = "ru-RU";
+      utter.rate = 1.0;
+      window.speechSynthesis.speak(utter);
+      toast("Включена озвучка материала");
+    }
+
+    async function shareContent(title, text) {
+      const shareData = { title, text, url: window.location.href };
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+          return;
+        }
+      } catch (_) {}
+      try {
+        await navigator.clipboard.writeText(`${title}\n${window.location.href}`);
+        toast("Ссылка и заголовок скопированы");
+      } catch (_) {
+        toast("Скопируйте ссылку из адресной строки");
+      }
     }
 
     function switchTab(tab) {
@@ -1681,22 +721,55 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function getFeedNews() {
+      const nonHero = state.news.filter(n => !n.is_hero);
+      return nonHero.length ? nonHero : state.news;
+    }
+
+    function getHeroNews() {
+      return state.news.find(n => n.is_hero) || state.news[0];
+    }
+
     function updateHeadline() {
-      const item = newsList[tickerIdx % newsList.length];
+      const list = getFeedNews();
+      if (!list.length) return;
+      const item = list[tickerIdx % list.length];
       document.getElementById("ticker-headline").textContent = `${item.title} (${item.date})`;
     }
     function nextHeadline() {
-      tickerIdx = (tickerIdx + 1) % newsList.length;
+      const list = getFeedNews();
+      if (!list.length) return;
+      tickerIdx = (tickerIdx + 1) % list.length;
       updateHeadline();
     }
     function prevHeadline() {
-      tickerIdx = (tickerIdx - 1 + newsList.length) % newsList.length;
+      const list = getFeedNews();
+      if (!list.length) return;
+      tickerIdx = (tickerIdx - 1 + list.length) % list.length;
       updateHeadline();
     }
     function openTickerArticle() {
-      openById(newsList[tickerIdx % newsList.length].id);
+      const list = getFeedNews();
+      if (!list.length) return;
+      openById(list[tickerIdx % list.length].id);
     }
     setInterval(nextHeadline, 6500);
+
+    function renderHero() {
+      const h = getHeroNews();
+      if (!h) return;
+      document.getElementById("hero-card").innerHTML = `
+        <div class="hero-top">
+          <span class="hero-badge">Главная новость</span>
+          <h1>${h.title}</h1>
+          <div class="hero-meta">${h.date} • ${h.category} • г. Элиста</div>
+        </div>
+        <div class="hero-bottom">
+          <span>${h.excerpt}</span>
+          <span class="hero-link">Читать →</span>
+        </div>
+      `;
+    }
 
     function toggleSave(e, id) {
       e.stopPropagation();
@@ -1707,7 +780,7 @@
         savedIds.push(id);
         toast("Сохранено в закладки");
       }
-      localStorage.setItem("ik_bookmarks_v3", JSON.stringify(savedIds));
+      localStorage.setItem("ik_bookmarks_v4", JSON.stringify(savedIds));
       renderFeed();
       renderBookmarks();
     }
@@ -1716,7 +789,7 @@
       const box = document.getElementById("bookmarks-box");
       const list = document.getElementById("bookmarks-list");
       const count = document.getElementById("bookmarks-count");
-      const items = newsList.filter(a => savedIds.includes(a.id));
+      const items = state.news.filter(a => savedIds.includes(a.id));
 
       count.textContent = items.length;
       if (!items.length) {
@@ -1734,14 +807,14 @@
 
     function renderFeed() {
       const q = searchText.trim().toLowerCase();
-      const filtered = newsList.filter(a => {
+      const baseList = getFeedNews();
+      const filtered = baseList.filter(a => {
         const okCat = activeCat === "all" || a.category === activeCat;
         const okQ = !q || a.title.toLowerCase().includes(q) || a.excerpt.toLowerCase().includes(q) || a.category.toLowerCase().includes(q);
         return okCat && okQ;
       });
 
-      document.getElementById("feed-title").textContent =
-        activeCat === "all" ? "Лента новостей" : `Рубрика: ${activeCat}`;
+      document.getElementById("feed-title").textContent = activeCat === "all" ? "Лента новостей" : `Рубрика: ${activeCat}`;
       document.getElementById("feed-count").textContent = `Материалов: ${filtered.length}`;
 
       const container = document.getElementById("feed-list");
@@ -1762,7 +835,7 @@
                   <span>•</span>
                   <span>${a.date}</span>
                   <span>•</span>
-                  <span>${a.read}</span>
+                  <span>${a.read_time}</span>
                 </div>
                 <button type="button" class="save-btn ${isSaved ? "saved" : ""}" onclick="toggleSave(event, ${a.id})">
                   ${isSaved ? "★ В закладках" : "☆ Сохранить"}
@@ -1777,14 +850,14 @@
     }
 
     function renderFeatureArticles() {
-      document.getElementById("articles-grid").innerHTML = featureArticles.map((art, i) => {
+      document.getElementById("articles-grid").innerHTML = state.articles.map((art, i) => {
         const delay = Math.min(i * 0.05, 0.24).toFixed(2);
         return `
           <article class="card rise" tabindex="0" style="animation-delay: ${delay}s" onclick="openFeatureArticle(${i})" onkeydown="if(event.key==='Enter')openFeatureArticle(${i})">
             <div>
               <div class="card-top">
                 <span class="tag">${art.topic}</span>
-                <span>${art.readTime}</span>
+                <span>${art.read_time}</span>
               </div>
               <h3>${art.title}</h3>
               <p>${art.lead}</p>
@@ -1799,18 +872,18 @@
     }
 
     function renderGallery() {
-      document.getElementById("gallery-grid").innerHTML = photoReports.map((rep, i) => {
+      document.getElementById("gallery-grid").innerHTML = state.gallery.map((rep, i) => {
         const delay = Math.min(i * 0.05, 0.24).toFixed(2);
         return `
-          <article class="photo-card rise" tabindex="0" style="animation-delay: ${delay}s" onclick="openGalleryReport(${i})" onkeydown="if(event.key==='Enter')openGalleryReport(${i})">
+          <article class="photo-card rise" tabindex="0" style="animation-delay: ${delay}s" onclick="openGalleryReport(${i}, 0)" onkeydown="if(event.key==='Enter')openGalleryReport(${i}, 0)">
             <div class="photo-cover" style="background: ${rep.gradient};">
-              <span class="photo-count-pill">📸 ${rep.count}</span>
+              <span class="photo-count-pill">📸 ${rep.count_label}</span>
               <div class="photo-cover-icon">${rep.icon}</div>
             </div>
             <div class="photo-info">
               <span class="tag">${rep.date}</span>
               <h3>${rep.title}</h3>
-              <p style="font-size: 13.5px; color: var(--muted);">${rep.desc}</p>
+              <p style="font-size: 13.5px; color: var(--muted);">${rep.description}</p>
             </div>
           </article>
         `;
@@ -1818,33 +891,50 @@
     }
 
     function renderPdfGrid() {
-      document.getElementById("pdf-grid").innerHTML = pdfIssues.map((issue, idx) => {
+      document.getElementById("pdf-badge").textContent = state.pdfIssues.length;
+      if (state.pdfIssues[0]) {
+        const topPdf = state.pdfIssues[0];
+        document.getElementById("fresh-pdf-label").textContent = topPdf.number_label;
+        document.getElementById("fresh-pdf-desc").textContent = topPdf.note;
+        document.getElementById("fresh-pdf-link").href = topPdf.file_name;
+      }
+
+      document.getElementById("pdf-grid").innerHTML = state.pdfIssues.map((issue, idx) => {
         const delay = Math.min(idx * 0.05, 0.24).toFixed(2);
         return `
           <div class="pdf-card rise" style="animation-delay: ${delay}s">
             <div>
               <div class="card-top">
                 <span class="tag">Электронный номер</span>
-                <span>от ${issue.date}</span>
+                <span>от ${issue.issue_date}</span>
               </div>
-              <h3>Газета ${issue.number}</h3>
+              <h3>Газета ${issue.number_label}</h3>
               <p>${issue.note}</p>
-              <div class="pdf-file-name">${issue.file}</div>
+              <div class="pdf-file-name">${issue.file_name}</div>
             </div>
             <div class="pdf-actions">
-              <button type="button" class="btn-main" onclick="openPdfIssueModal('${issue.number} от ${issue.date}', '${issue.file}', '${issue.note}')">
+              <button type="button" class="btn-main" onclick="openPdfIssueModal('${issue.number_label} от ${issue.issue_date}', '${issue.file_name}', '${issue.note.replace(/'/g, "\\'")}')">
                 📖 Предпросмотр и ссылки
               </button>
-              <a href="${issue.file}" target="_blank" class="btn-sub">↗ Открыть PDF в новой вкладке</a>
-              <a href="${issue.file}" download class="btn-sub">⬇ Скачать PDF</a>
+              <a href="${issue.file_name}" target="_blank" class="btn-sub">↗ Открыть PDF в новой вкладке</a>
+              <a href="${issue.file_name}" download class="btn-sub">⬇ Скачать PDF</a>
             </div>
           </div>
         `;
       }).join("");
     }
 
+    function renderHistory() {
+      document.getElementById("history-timeline").innerHTML = state.history.map((item, i) => `
+        <div class="timeline-item rise" style="animation-delay: ${Math.min(i * 0.05, 0.24).toFixed(2)}s">
+          <div class="timeline-year">${item.year_label}</div>
+          <p style="color: var(--muted);">${item.description}</p>
+        </div>
+      `).join("");
+    }
+
     function renderPopular() {
-      document.getElementById("popular-box").innerHTML = newsList.slice(0, 3).map((a, idx) => `
+      document.getElementById("popular-box").innerHTML = state.news.slice(0, 3).map((a, idx) => `
         <div class="popular-item" onclick="openById(${a.id})">
           <span class="popular-num">0${idx + 1}</span>
           <div>
@@ -1855,38 +945,67 @@
       `).join("");
     }
 
+    function readerActionsHtml(title, text) {
+      const safeTitle = title.replace(/'/g, "\\'").replace(/"/g, "&quot;");
+      const safeText = text.replace(/'/g, "\\'").replace(/"/g, "&quot;");
+      return `
+        <div class="modal-tools">
+          <button type="button" class="btn-sub" onclick="toggleSpeech('${safeTitle}', '${safeText}')">🔊 Озвучить / Стоп</button>
+          <button type="button" class="btn-sub" onclick="shareContent('${safeTitle}', '${safeText}')">🔗 Поделиться</button>
+        </div>
+      `;
+    }
+
     function openById(id) {
-      const a = newsList.find(x => x.id === id);
+      const a = state.news.find(x => x.id === id);
       if (!a) return;
-      openModal(a.title, `${a.category} • ${a.date} • ${a.read}`, `<p>${a.text}</p>`);
-    }
-
-    function openFeatureArticle(idx) {
-      const art = featureArticles[idx];
-      openModal(art.title, `Статья • ${art.topic} • ${art.readTime}`, `<p><strong>${art.lead}</strong></p><p>${art.body}</p>`);
-    }
-
-    function openGalleryReport(idx) {
-      const rep = photoReports[idx];
-      openModal(
-        rep.title,
-        `Фоторепортаж • ${rep.date} • ${rep.count}`,
-        `
-          <div style="background: ${rep.gradient}; color: #fff; padding: 36px 20px; border-radius: 14px; text-align: center; margin-bottom: 14px;">
-            <div style="font-size: 46px; margin-bottom: 8px;">${rep.icon}</div>
-            <div style="font-weight: 700;">${rep.count} из редакционного фотоархива</div>
-          </div>
-          <p>${rep.desc}</p>
-        `
-      );
+      openModal(a.title, `${a.category} • ${a.date} • ${a.read_time}`, `<p>${a.body}</p>${readerActionsHtml(a.title, a.body)}`);
     }
 
     function openHeroModal() {
+      const h = getHeroNews();
+      if (!h) return;
+      openModal(h.title, `Главная новость • ${h.category} • ${h.date}`, `<p>${h.body}</p>${readerActionsHtml(h.title, h.body)}`);
+    }
+
+    function openFeatureArticle(idx) {
+      const art = state.articles[idx];
+      const full = `${art.lead} ${art.body}`;
+      openModal(art.title, `Статья • ${art.topic} • ${art.read_time}`, `<p><strong>${art.lead}</strong></p><p>${art.body}</p>${readerActionsHtml(art.title, full)}`);
+    }
+
+    function openGalleryReport(repIdx, slideIdx = 0) {
+      const rep = state.gallery[repIdx];
+      const slides = rep.slides && rep.slides.length ? rep.slides : [{ caption: rep.description, badge: rep.date }];
+      const curIdx = ((slideIdx % slides.length) + slides.length) % slides.length;
+      const cur = slides[curIdx];
+
       openModal(
-        "Развитие агропромышленного комплекса и поддержка фермерских хозяйств Калмыкии в новом сезоне",
-        "Главная новость • Экономика • г. Элиста",
-        "<p>В правительстве Республики Калмыкия прошло совещание по развитию животноводства и растениеводства. Основные акценты сделаны на поддержке семейных ферм, развитии мелиорации и подготовке техники в районах.</p>"
+        rep.title,
+        `Фоторепортаж • ${rep.date} • ${curIdx + 1} из ${slides.length}`,
+        `
+          <div id="slide-zone" class="slide-box" style="background: ${rep.gradient};">
+            <span class="photo-count-pill" style="display:inline-block; margin-bottom:10px;">${cur.badge}</span>
+            <div style="font-size: 44px; margin-bottom: 10px;">${rep.icon}</div>
+            <div style="font-weight: 700; font-size: 16px;">${cur.caption}</div>
+          </div>
+          <div class="slide-nav">
+            <button type="button" class="btn-sub" style="width:auto;" onclick="openGalleryReport(${repIdx}, ${curIdx - 1})">← Назад</button>
+            <span style="font-size:13px; color:var(--muted);">Кадр ${curIdx + 1} / ${slides.length}</span>
+            <button type="button" class="btn-sub" style="width:auto;" onclick="openGalleryReport(${repIdx}, ${curIdx + 1})">Далее →</button>
+          </div>
+          <p>${rep.description}</p>
+        `
       );
+
+      const zone = document.getElementById("slide-zone");
+      if (zone) {
+        zone.addEventListener("touchstart", e => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+        zone.addEventListener("touchend", e => {
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(dx) > 40) openGalleryReport(repIdx, dx < 0 ? curIdx + 1 : curIdx - 1);
+        }, { passive: true });
+      }
     }
 
     function openPdfIssueModal(issueLabel, fileName, description) {
@@ -1904,30 +1023,23 @@
       );
     }
 
-    function openModal(title, tag, htmlBody) {
-      document.getElementById("modal-tag").textContent = tag;
-      document.getElementById("modal-title").textContent = title;
-      document.getElementById("modal-body").innerHTML = htmlBody;
-      document.getElementById("modal-bg").classList.add("open");
-    }
-
     function openTipModal() {
       openModal(
         "Сообщить новость в редакцию",
         "Обратная связь",
         `
-          <form onsubmit="event.preventDefault(); document.getElementById('modal-body').innerHTML='<p style=&quot;padding:14px;background:var(--primary-soft);border-radius:10px;font-weight:600;&quot;>✅ Сообщение отправлено в редакцию газеты «Известия Калмыкии».</p>'; toast('Отправлено в редакцию');">
+          <form onsubmit="submitTipForm(event)">
             <div class="field">
               <label>Ваше имя и район</label>
-              <input type="text" required placeholder="Например: Баатр, г. Элиста" />
+              <input type="text" id="tip-author" required placeholder="Например: Баатр, г. Элиста" />
             </div>
             <div class="field">
               <label>Телефон или Email</label>
-              <input type="text" required placeholder="+7 (___) ___-__-__" />
+              <input type="text" id="tip-contact" required placeholder="+7 (___) ___-__-__" />
             </div>
             <div class="field">
               <label>Текст сообщения</label>
-              <textarea rows="3" required placeholder="Расскажите о событии..."></textarea>
+              <textarea id="tip-msg" rows="3" required placeholder="Расскажите о событии..."></textarea>
             </div>
             <button type="submit" class="btn-main">Отправить сообщение</button>
           </form>
@@ -1935,7 +1047,240 @@
       );
     }
 
+    async function submitTipForm(e) {
+      e.preventDefault();
+      const payload = {
+        author_info: document.getElementById("tip-author").value,
+        contact: document.getElementById("tip-contact").value,
+        message: document.getElementById("tip-msg").value
+      };
+      try {
+        await fetch("/api/tips", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch (_) {}
+      document.getElementById("modal-body").innerHTML = `<p style="padding:14px;background:var(--primary-soft);border-radius:10px;font-weight:600;">✅ Сообщение отправлено в редакцию газеты «Известия Калмыкии».</p>`;
+      toast("Отправлено в редакцию");
+    }
+
+    function openAdminModal() {
+      if (!adminPass) {
+        openModal(
+          "Вход в панель редактора",
+          "Администрирование",
+          `
+            <form onsubmit="loginAdmin(event)">
+              <div class="field">
+                <label>Пароль редактора (по умолчанию: admin123)</label>
+                <input type="password" id="admin-pass-input" required placeholder="Введите пароль" />
+              </div>
+              <button type="submit" class="btn-main">Войти в админку</button>
+            </form>
+          `
+        );
+        return;
+      }
+      renderAdminPanel("news");
+    }
+
+    async function loginAdmin(e) {
+      e.preventDefault();
+      const pass = document.getElementById("admin-pass-input").value;
+      try {
+        const res = await fetch("/api/admin/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password: pass })
+        });
+        if (!res.ok) {
+          toast("Неверный пароль");
+          return;
+        }
+      } catch (_) {
+        if (pass !== "admin123") {
+          toast("Неверный пароль");
+          return;
+        }
+      }
+      adminPass = pass;
+      sessionStorage.setItem("ik_admin_pass", pass);
+      renderAdminPanel("news");
+    }
+
+    async function renderAdminPanel(tab = "news") {
+      openModal(
+        "Панель редакции «Известия Калмыкии»",
+        "Управление контентом",
+        `
+          <div class="admin-tabs">
+            <button type="button" class="cat-btn ${tab === "news" ? "active" : ""}" onclick="renderAdminPanel('news')">+ Новость</button>
+            <button type="button" class="cat-btn ${tab === "article" ? "active" : ""}" onclick="renderAdminPanel('article')">+ Статья</button>
+            <button type="button" class="cat-btn ${tab === "pdf" ? "active" : ""}" onclick="renderAdminPanel('pdf')">+ PDF-выпуск</button>
+            <button type="button" class="cat-btn ${tab === "tips" ? "active" : ""}" onclick="renderAdminPanel('tips')">Письма читателей</button>
+          </div>
+          <div id="admin-tab-content"></div>
+        `
+      );
+
+      const box = document.getElementById("admin-tab-content");
+      if (tab === "news") {
+        box.innerHTML = `
+          <form onsubmit="createNewsItem(event)">
+            <div class="field">
+              <label>Рубрика</label>
+              <select id="adm-news-cat">
+                <option>Общество</option>
+                <option>Политика</option>
+                <option>Экономика</option>
+                <option>Районы РК</option>
+                <option>Культура</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Заголовок</label>
+              <input type="text" id="adm-news-title" required />
+            </div>
+            <div class="field">
+              <label>Краткий лид</label>
+              <input type="text" id="adm-news-excerpt" required />
+            </div>
+            <div class="field">
+              <label>Текст новости</label>
+              <textarea id="adm-news-body" rows="3" required></textarea>
+            </div>
+            <div class="field">
+              <label><input type="checkbox" id="adm-news-hero" style="width:auto; margin-right:6px;" /> Сделать главной новостью</label>
+            </div>
+            <button type="submit" class="btn-main">Опубликовать новость</button>
+          </form>
+        `;
+      } else if (tab === "article") {
+        box.innerHTML = `
+          <form onsubmit="createArticleItem(event)">
+            <div class="field"><label>Тема</label><input type="text" id="adm-art-topic" value="Общество" required /></div>
+            <div class="field"><label>Автор</label><input type="text" id="adm-art-author" value="Редакция" required /></div>
+            <div class="field"><label>Заголовок статьи</label><input type="text" id="adm-art-title" required /></div>
+            <div class="field"><label>Лид</label><input type="text" id="adm-art-lead" required /></div>
+            <div class="field"><label>Текст статьи</label><textarea id="adm-art-body" rows="4" required></textarea></div>
+            <button type="submit" class="btn-main">Опубликовать статью</button>
+          </form>
+        `;
+      } else if (tab === "pdf") {
+        box.innerHTML = `
+          <form onsubmit="createPdfItem(event)">
+            <div class="field"><label>Номер выпуска</label><input type="text" id="adm-pdf-num" placeholder="№ 30 (6172)" required /></div>
+            <div class="field"><label>Дата выпуска</label><input type="text" id="adm-pdf-date" placeholder="05.12.2026" required /></div>
+            <div class="field"><label>Имя PDF-файла в папке сайта</label><input type="text" id="adm-pdf-file" placeholder="issue-30-6172-2026-12-05.pdf" required /></div>
+            <div class="field"><label>Описание</label><input type="text" id="adm-pdf-note" value="Электронный выпуск газеты." /></div>
+            <button type="submit" class="btn-main">Добавить в архив</button>
+          </form>
+        `;
+      } else if (tab === "tips") {
+        box.innerHTML = `<p style="color:var(--muted);">Загрузка сообщений...</p>`;
+        try {
+          const res = await fetch("/api/admin/tips", { headers: { "x-admin-pass": adminPass } });
+          const data = await res.json();
+          if (!data.tips || !data.tips.length) {
+            box.innerHTML = `<p style="color:var(--muted);">Сообщений пока нет.</p>`;
+            return;
+          }
+          box.innerHTML = data.tips.map(t => `
+            <div class="tip-card">
+              <strong>${t.author_info}</strong> • <span style="color:var(--muted);">${t.contact}</span>
+              <p style="margin-top:6px;">${t.message}</p>
+            </div>
+          `).join("");
+        } catch (_) {
+          box.innerHTML = `<p style="color:var(--muted);">Запустите сервер (node server.js), чтобы читать письма из базы SQLite.</p>`;
+        }
+      }
+    }
+
+    async function createNewsItem(e) {
+      e.preventDefault();
+      const item = {
+        category: document.getElementById("adm-news-cat").value,
+        read_time: "2 мин",
+        title: document.getElementById("adm-news-title").value,
+        excerpt: document.getElementById("adm-news-excerpt").value,
+        body: document.getElementById("adm-news-body").value,
+        is_hero: document.getElementById("adm-news-hero").checked ? 1 : 0
+      };
+      try {
+        await fetch("/api/admin/news", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-admin-pass": adminPass },
+          body: JSON.stringify(item)
+        });
+        await loadPortalData();
+      } catch (_) {
+        if (item.is_hero) state.news.forEach(n => (n.is_hero = 0));
+        state.news.unshift({ id: Date.now(), date: "Только что", ...item });
+        renderAll();
+      }
+      closeModal();
+      toast("Новость добавлена");
+    }
+
+    async function createArticleItem(e) {
+      e.preventDefault();
+      const item = {
+        topic: document.getElementById("adm-art-topic").value,
+        read_time: "5 мин чтения",
+        author: document.getElementById("adm-art-author").value,
+        title: document.getElementById("adm-art-title").value,
+        lead: document.getElementById("adm-art-lead").value,
+        body: document.getElementById("adm-art-body").value
+      };
+      try {
+        await fetch("/api/admin/articles", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-admin-pass": adminPass },
+          body: JSON.stringify(item)
+        });
+        await loadPortalData();
+      } catch (_) {
+        state.articles.unshift({ id: Date.now(), ...item });
+        renderAll();
+      }
+      closeModal();
+      toast("Статья опубликована");
+    }
+
+    async function createPdfItem(e) {
+      e.preventDefault();
+      const item = {
+        number_label: document.getElementById("adm-pdf-num").value,
+        issue_date: document.getElementById("adm-pdf-date").value,
+        file_name: document.getElementById("adm-pdf-file").value,
+        note: document.getElementById("adm-pdf-note").value
+      };
+      try {
+        await fetch("/api/admin/pdf", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-admin-pass": adminPass },
+          body: JSON.stringify(item)
+        });
+        await loadPortalData();
+      } catch (_) {
+        state.pdfIssues.unshift({ id: Date.now(), ...item });
+        renderAll();
+      }
+      closeModal();
+      toast("Выпуск добавлен в архив");
+    }
+
+    function openModal(title, tag, htmlBody) {
+      document.getElementById("modal-tag").textContent = tag;
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-body").innerHTML = htmlBody;
+      document.getElementById("modal-bg").classList.add("open");
+    }
+
     function closeModal() {
+      stopSpeech();
       document.getElementById("modal-bg").classList.remove("open");
     }
 
@@ -1980,13 +1325,30 @@
       document.getElementById("site-header").classList.toggle("scrolled", y > 12);
     });
 
-    updateHeadline();
-    renderFeed();
-    renderFeatureArticles();
-    renderGallery();
-    renderPdfGrid();
-    renderPopular();
-    renderBookmarks();
+    function renderAll() {
+      updateHeadline();
+      renderHero();
+      renderFeed();
+      renderFeatureArticles();
+      renderGallery();
+      renderPdfGrid();
+      renderHistory();
+      renderPopular();
+      renderBookmarks();
+    }
+
+    async function loadPortalData() {
+      try {
+        const res = await fetch("/api/portal");
+        if (res.ok) {
+          const data = await res.json();
+          if (data.news && data.news.length) state = data;
+        }
+      } catch (_) {}
+      renderAll();
+    }
+
+    loadPortalData();
   </script>
 </body>
 </html>
