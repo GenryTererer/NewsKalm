@@ -1597,4 +1597,453 @@
         image: "",
         title: "В Лаганском и Черноземельском районах завершают модернизацию водопроводных сетей",
         excerpt: "Работы проводятся в рамках региональной программы повышения качества коммунальной инфраструктуры.",
-        fullText: "Специалисты коммунальных служб завершают укладку новых магистральных труб и установку современных насосных станций. Реализация проекта позволит обеспечить бесперебойным водоснабжением более 12 тысяч жителей прибрежных и степных пос
+        fullText: "Специалисты коммунальных служб завершают укладку новых магистральных труб и установку современных насосных станций. Реализация проекта позволит обеспечить бесперебойным водоснабжением более 12 тысяч жителей прибрежных и степных посёлков."
+      },
+      {
+        id: 3,
+        category: "Политика",
+        date: "Вчера, 17:20",
+        readTime: "2 мин чтения",
+        icon: "📜",
+        image: "",
+        title: "Депутаты Народного Хурала рассмотрели поправки в закон о поддержке малого бизнеса",
+        excerpt: "Предлагается продлить налоговые каникулы для начинающих предпринимателей в сфере туризма и ремёсел.",
+        fullText: "На очередном заседании парламентского комитета обсудили стимулирование локального предпринимательства. Льготный режим налогообложения позволит снизить финансовую нагрузку на новые проекты, ориентированные на развитие внутреннего туризма в республике."
+      },
+      {
+        id: 4,
+        category: "Культура",
+        date: "Вчера, 14:05",
+        readTime: "2 мин чтения",
+        icon: "🎼",
+        image: "",
+        title: "Национальный оркестр Калмыкии представит праздничную программу в Большом зале",
+        excerpt: "В программе прозвучат традиционные домбровые наигрыши и произведения современных композиторов республики.",
+        fullText: "Концертная программа объединит классические степные мелодии и современные аранжировки. Билеты на мероприятие также доступны по Пушкинской карте для школьников и студентов."
+      },
+      {
+        id: 5,
+        category: "Экономика",
+        date: "2 декабря 2026",
+        readTime: "3 мин чтения",
+        icon: "📈",
+        image: "",
+        title: "Экспорт продукции животноводства из Калмыкии вырос на 14% с начала года",
+        excerpt: "Основной объём поставок приходится на экологически чистую мясную продукцию местных перерабатывающих предприятий.",
+        fullText: "По данным профильного министерства, предприятия республики нарастили объёмы переработки и расширили географию поставок. Этому способствовала государственная поддержка на закупку современного холодильного и упаковочного оборудования."
+      }
+    ];
+
+    const pdfIssues = [
+      {
+        number: "№ 29 (6171)",
+        date: "01.12.2026",
+        file: "pdf/issue-29-6171-2026-12-01.pdf",
+        highlight: "Свежий выпуск: ключевые новости республики, социальная поддержка и официальные материалы"
+      },
+      {
+        number: "№ 28 (6170)",
+        date: "28.11.2026",
+        file: "pdf/issue-28-6170-2026-11-28.pdf",
+        highlight: "Постановления о благоустройстве, районные репортажи и события недели"
+      }
+    ];
+
+    let activeCategory = "all";
+    let searchQuery = "";
+    let pdfSearchQuery = "";
+    let tickerIndex = 0;
+    let readerFontPx = 16;
+    let savedIds = JSON.parse(localStorage.getItem("ik_saved_news") || "[]");
+
+    document.getElementById("pdf-count-badge").textContent = pdfIssues.length;
+
+    const dateEl = document.getElementById("current-date");
+    const now = new Date();
+    dateEl.textContent = now.toLocaleDateString("ru-RU", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    }) + " • г. Элиста";
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    // Световой блик на главной карточке
+    const heroCard = document.getElementById("hero-article");
+    heroCard.addEventListener("mousemove", (e) => {
+      const rect = heroCard.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      heroCard.style.setProperty("--mx", `${x}%`);
+      heroCard.style.setProperty("--my", `${y}%`);
+    });
+
+    function switchPage(pageName, btnEl, scrollTop = true) {
+      document.querySelectorAll(".page-view").forEach(view => view.classList.remove("active"));
+      const targetView = document.getElementById(`page-${pageName}`);
+      if (targetView) targetView.classList.add("active");
+
+      document.querySelectorAll(".page-tab").forEach(tab => tab.classList.remove("active"));
+      if (btnEl) {
+        btnEl.classList.add("active");
+      } else {
+        const defaultTab = document.querySelector(`.page-tab[data-page="${pageName}"]`);
+        if (defaultTab) defaultTab.classList.add("active");
+      }
+
+      if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openArchivePageFromBtn() {
+      const archiveTab = document.querySelector('.page-tab[data-page="archive"]');
+      switchPage("archive", archiveTab, true);
+    }
+
+    function updateTicker() {
+      const item = newsData[tickerIndex % newsData.length];
+      document.getElementById("ticker-text").textContent = `${item.title} (${item.date})`;
+    }
+    function nextTicker() {
+      tickerIndex = (tickerIndex + 1) % newsData.length;
+      updateTicker();
+    }
+    function prevTicker() {
+      tickerIndex = (tickerIndex - 1 + newsData.length) % newsData.length;
+      updateTicker();
+    }
+    function openCurrentTicker() {
+      const item = newsData[tickerIndex % newsData.length];
+      openArticleById(item.id);
+    }
+    setInterval(nextTicker, 6500);
+
+    function toggleBookmark(e, id) {
+      e.stopPropagation();
+      if (savedIds.includes(id)) {
+        savedIds = savedIds.filter(x => x !== id);
+        showToast("Удалено из сохранённого");
+      } else {
+        savedIds.push(id);
+        showToast("Сохранено в закладки");
+      }
+      localStorage.setItem("ik_saved_news", JSON.stringify(savedIds));
+      renderNews();
+      renderSaved();
+    }
+
+    function renderSaved() {
+      const widget = document.getElementById("saved-widget");
+      const list = document.getElementById("saved-list");
+      const count = document.getElementById("saved-count");
+      const savedItems = newsData.filter(n => savedIds.includes(n.id));
+
+      count.textContent = savedItems.length;
+      if (savedItems.length === 0) {
+        widget.style.display = "none";
+        return;
+      }
+      widget.style.display = "block";
+      list.innerHTML = savedItems.map(item => `
+        <div class="popular-item" onclick="openArticleById(${item.id})">
+          <span class="popular-num">★</span>
+          <div>
+            <div class="popular-title">${item.title}</div>
+            <div style="font-size: 11.5px; color: var(--text-muted); margin-top: 2px;">${item.category}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderNews() {
+      const feed = document.getElementById("news-feed");
+      const countEl = document.getElementById("news-count");
+      const headingEl = document.getElementById("feed-heading");
+
+      const filtered = newsData.filter(item => {
+        const matchesCat = activeCategory === "all" || item.category === activeCategory;
+        const q = searchQuery.toLowerCase().trim();
+        const matchesQuery = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.excerpt.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      headingEl.textContent = activeCategory === "all" ? "Лента новостей" : `Рубрика: ${activeCategory}`;
+      countEl.textContent = `Материалов: ${filtered.length}`;
+
+      if (filtered.length === 0) {
+        feed.innerHTML = `<div class="news-card reveal-item" style="grid-template-columns:1fr;"><p>По вашему запросу материалов не найдено. Попробуйте изменить фильтры.</p></div>`;
+        return;
+      }
+
+      feed.innerHTML = filtered.map((item, i) => {
+        const isSaved = savedIds.includes(item.id);
+        return `
+          <article class="news-card reveal-item" style="animation-delay: ${i * 0.04}s" onclick="openArticleById(${item.id})">
+            <div class="news-thumb">
+              ${item.image
+                ? `<img src="${item.image}" alt="${item.title}">`
+                : `<div class="news-thumb-icon">${item.icon}</div><div class="news-thumb-label">${item.category}</div>`
+              }
+            </div>
+            <div class="news-card-content">
+              <div class="news-card-top">
+                <div class="news-meta-left">
+                  <span class="news-tag">${item.category}</span>
+                  <span>•</span>
+                  <span>${item.date}</span>
+                  <span>•</span>
+                  <span>${item.readTime}</span>
+                </div>
+                <button
+                  type="button"
+                  class="bookmark-mini ${isSaved ? "saved" : ""}"
+                  title="${isSaved ? "Убрать из сохранённого" : "Сохранить материал"}"
+                  onclick="toggleBookmark(event, ${item.id})"
+                >${isSaved ? "★ Сохранено" : "☆ В закладки"}</button>
+              </div>
+              <h3 class="news-card-title">${item.title}</h3>
+              <p class="news-card-excerpt">${item.excerpt}</p>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderPopular() {
+      const list = document.getElementById("popular-list");
+      list.innerHTML = newsData.slice(0, 3).map((item, idx) => `
+        <div class="popular-item" onclick="openArticleById(${item.id})">
+          <span class="popular-num">0${idx + 1}</span>
+          <div>
+            <div class="popular-title">${item.title}</div>
+            <div style="font-size: 11.5px; color: var(--text-muted); margin-top: 2px;">${item.category} • ${item.date}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderPdfArchive() {
+      const grid = document.getElementById("pdf-grid");
+      const q = pdfSearchQuery.toLowerCase().trim();
+      const filtered = pdfIssues.filter(issue =>
+        !q ||
+        issue.number.toLowerCase().includes(q) ||
+        issue.date.toLowerCase().includes(q) ||
+        issue.highlight.toLowerCase().includes(q)
+      );
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="pdf-card"><p>Выпуск по вашему запросу не найден.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((issue, idx) => `
+        <div class="pdf-card reveal-item" style="animation-delay: ${idx * 0.05}s">
+          <div>
+            <div style="font-size: 11.5px; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.4px;">Печатный выпуск</div>
+            <h3 style="font-family: var(--font-serif); font-size: 19px; margin: 5px 0;">${issue.number}</h3>
+            <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 10px;">от ${issue.date}</div>
+            <p style="font-size: 13.5px; color: var(--text-muted);">${issue.highlight}</p>
+            <div class="pdf-file-chip">${issue.file}</div>
+          </div>
+          <button class="btn-outline" type="button" onclick="openPdfModal('${issue.number} от ${issue.date}', '${issue.highlight}', '${issue.file}')">
+            📥 Открыть / Скачать PDF
+          </button>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("category-pills").addEventListener("click", (e) => {
+      if (e.target.dataset.cat) {
+        document.querySelectorAll(".cat-pill").forEach(btn => btn.classList.remove("active"));
+        e.target.classList.add("active");
+        activeCategory = e.target.dataset.cat;
+        renderNews();
+      }
+    });
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderNews();
+    });
+
+    document.getElementById("pdf-search-input").addEventListener("input", (e) => {
+      pdfSearchQuery = e.target.value;
+      renderPdfArchive();
+    });
+
+    function quickSearch(term) {
+      activeCategory = "all";
+      document.querySelectorAll(".cat-pill").forEach(btn => btn.classList.remove("active"));
+      document.querySelector('[data-cat="all"]').classList.add("active");
+      searchQuery = term;
+      document.getElementById("search-input").value = term;
+      renderNews();
+      document.getElementById("feed-heading").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetFilters() {
+      activeCategory = "all";
+      searchQuery = "";
+      document.getElementById("search-input").value = "";
+      document.querySelectorAll(".cat-pill").forEach(btn => btn.classList.remove("active"));
+      document.querySelector('[data-cat="all"]').classList.add("active");
+      renderNews();
+    }
+
+    heroCard.addEventListener("click", () => {
+      openArticleModal(
+        "Развитие агропромышленного комплекса и поддержка фермерских хозяйств Калмыкии в новом сезоне",
+        "Главная тема номера • Экономика",
+        "Сегодня, 10:30 • г. Элиста • 3 мин чтения",
+        "В правительстве Республики Калмыкия прошло расширенное совещание, посвящённое развитию животноводства и растениеводства. Особое внимание уделено грантовой поддержке семейных ферм, бурению артезианских скважин и обновлению парка сельскохозяйственной техники в районах республики."
+      );
+    });
+
+    function adjustReaderSize(delta) {
+      readerFontPx = Math.min(24, Math.max(14, readerFontPx + delta * 2));
+      document.getElementById("modal-body").style.fontSize = `${readerFontPx}px`;
+    }
+
+    function openArticleById(id) {
+      const article = newsData.find(n => n.id === id);
+      if (!article) return;
+      openArticleModal(article.title, article.category, `${article.date} • ${article.readTime}`, article.fullText);
+    }
+
+    function openArticleModal(title, category, meta, text) {
+      readerFontPx = 16;
+      const bodyEl = document.getElementById("modal-body");
+      bodyEl.style.fontSize = "16px";
+      document.getElementById("modal-actions").style.display = "flex";
+      document.getElementById("modal-category").textContent = category;
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-meta").textContent = meta;
+      bodyEl.innerHTML = `<p>${text}</p>`;
+      document.getElementById("modal-backdrop").classList.add("open");
+    }
+
+    function openPdfModal(issueTitle, description, fileUrl) {
+      const bodyEl = document.getElementById("modal-body");
+      bodyEl.style.fontSize = "16px";
+      document.getElementById("modal-actions").style.display = "flex";
+      document.getElementById("modal-category").textContent = "Электронный выпуск газеты (PDF)";
+      document.getElementById("modal-title").textContent = `Газета «Известия Калмыкии» ${issueTitle}`;
+      document.getElementById("modal-meta").textContent = `Файл: ${fileUrl}`;
+      bodyEl.innerHTML = `
+        <p><strong>Анонс номера:</strong> ${description}</p>
+        <div style="background: var(--bg); padding: 16px; border-radius: 12px; border: 1px solid var(--border); margin: 14px 0;">
+          <iframe src="${fileUrl}" style="width:100%; height:380px; border:1px solid var(--border); border-radius:9px; margin-bottom:14px; background:#fff;"></iframe>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="${fileUrl}" target="_blank" class="btn-primary" style="flex: 1;">👁 Открыть в новой вкладке</a>
+            <a href="${fileUrl}" download class="btn-outline" style="flex: 1; margin-top: 0;">⬇ Скачать PDF</a>
+          </div>
+        </div>
+      `;
+      document.getElementById("modal-backdrop").classList.add("open");
+    }
+
+    function openSuggestModal() {
+      const bodyEl = document.getElementById("modal-body");
+      bodyEl.style.fontSize = "16px";
+      document.getElementById("modal-actions").style.display = "none";
+      document.getElementById("modal-category").textContent = "Обратная связь с редакцией";
+      document.getElementById("modal-title").textContent = "Сообщить новость или тему для публикации";
+      document.getElementById("modal-meta").textContent = "Редакция газеты «Известия Калмыкии»";
+      bodyEl.innerHTML = `
+        <form onsubmit="submitNewsTip(event)">
+          <div class="form-group">
+            <label>Ваше имя и район / населённый пункт</label>
+            <input type="text" required placeholder="Например: Баатр, г. Элиста" />
+          </div>
+          <div class="form-group">
+            <label>Контактный телефон или Email</label>
+            <input type="text" required placeholder="+7 (___) ___-__-__" />
+          </div>
+          <div class="form-group">
+            <label>Суть новости или обращения</label>
+            <textarea rows="4" required placeholder="Опишите событие, дату и место..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Отправить в редакцию</button>
+        </form>
+      `;
+      document.getElementById("modal-backdrop").classList.add("open");
+    }
+
+    function submitNewsTip(e) {
+      e.preventDefault();
+      document.getElementById("modal-body").innerHTML = `
+        <p style="padding: 16px; background: var(--primary-soft); border-radius: 10px; font-weight: 600;">
+          ✅ Спасибо! Ваше сообщение принято редакцией газеты «Известия Калмыкии».
+        </p>
+      `;
+      showToast("Сообщение отправлено в редакцию");
+    }
+
+    function copyShareLink() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(window.location.href);
+      }
+      showToast("Ссылка скопирована в буфер обмена");
+    }
+
+    function closeModal() {
+      document.getElementById("modal-backdrop").classList.remove("open");
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === "modal-backdrop") closeModal();
+    }
+
+    document.getElementById("toggle-a11y").addEventListener("click", () => {
+      document.getElementById("a11y-panel").classList.toggle("open");
+    });
+
+    function setFontSize(size, btn) {
+      document.body.classList.remove("font-lg", "font-xl");
+      if (size === "lg") document.body.classList.add("font-lg");
+      if (size === "xl") document.body.classList.add("font-xl");
+      btn.parentElement.querySelectorAll(".a11y-chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function setTheme(theme, btn) {
+      document.body.classList.remove("a11y-light", "a11y-dark");
+      if (theme === "light") document.body.classList.add("a11y-light");
+      if (theme === "dark") document.body.classList.add("a11y-dark");
+      btn.parentElement.querySelectorAll(".a11y-chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    window.addEventListener("scroll", () => {
+      const top = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (top / docHeight) * 100) : 0;
+      document.getElementById("scroll-meter").style.width = `${pct}%`;
+
+      const header = document.getElementById("main-header");
+      if (top > 16) header.classList.add("is-stuck");
+      else header.classList.remove("is-stuck");
+
+      const topBtn = document.getElementById("scroll-top");
+      if (top > 360) topBtn.classList.add("visible");
+      else topBtn.classList.remove("visible");
+    });
+
+    updateTicker();
+    renderNews();
+    renderPopular();
+    renderSaved();
+    renderPdfArchive();
+  </script>
+</body>
+</html>
