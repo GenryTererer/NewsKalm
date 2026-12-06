@@ -8,15 +8,18 @@
     :root {
       --primary: #133873;
       --primary-dark: #0b234a;
+      --primary-mid: #1d4f9e;
       --primary-soft: #eef3fa;
       --accent: #c89b3c;
-      --bg: #f4f6f9;
+      --bg: #f3f6fa;
       --surface: #ffffff;
-      --text: #1a1d24;
-      --text-muted: #5a6270;
-      --border: #dce2ec;
-      --radius: 10px;
-      --shadow: 0 4px 16px rgba(19, 56, 115, 0.06);
+      --surface-alt: #f9fbfe;
+      --text: #161b24;
+      --text-muted: #596375;
+      --border: #dce3ee;
+      --radius: 12px;
+      --shadow: 0 6px 20px rgba(19, 56, 115, 0.06);
+      --shadow-hover: 0 12px 28px rgba(19, 56, 115, 0.12);
       --font-serif: "Georgia", "Times New Roman", serif;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     }
@@ -24,23 +27,29 @@
     body.a11y-light {
       --bg: #ffffff;
       --surface: #ffffff;
+      --surface-alt: #ffffff;
       --text: #000000;
       --text-muted: #000000;
       --primary: #000000;
       --primary-dark: #000000;
+      --primary-mid: #000000;
       --primary-soft: #eeeeee;
       --border: #000000;
     }
+
     body.a11y-dark {
-      --bg: #0f1115;
-      --surface: #171a21;
+      --bg: #0d1017;
+      --surface: #151a24;
+      --surface-alt: #1b2230;
       --text: #ffffff;
-      --text-muted: #d0d5dd;
+      --text-muted: #cbd5e1;
       --primary: #7ab0ff;
       --primary-dark: #5496f5;
-      --primary-soft: #222834;
-      --border: #3a4252;
+      --primary-mid: #9bc3ff;
+      --primary-soft: #20293a;
+      --border: #334155;
     }
+
     body.a11y-light *,
     body.a11y-dark * {
       box-shadow: none !important;
@@ -63,8 +72,8 @@
       font-family: var(--font-sans);
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.55;
-      transition: background 0.2s, color 0.2s;
+      line-height: 1.58;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     a {
@@ -72,9 +81,51 @@
       text-decoration: none;
     }
 
-    button {
+    button, input, textarea, select {
       font-family: inherit;
+    }
+
+    button {
       cursor: pointer;
+    }
+
+    /* Анимации */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .anim-card {
+      animation: fadeUp 0.38s ease both;
+    }
+
+    /* Индикатор прогресса чтения */
+    .read-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      z-index: 200;
+      transition: width 0.1s linear;
     }
 
     .container {
@@ -83,15 +134,17 @@
       padding: 0 16px;
     }
 
+    /* Панель слабовидящих */
     .a11y-panel {
       display: none;
-      background: #eef3fa;
+      background: var(--primary-soft);
       border-bottom: 2px solid var(--primary);
       padding: 10px 0;
-      color: #111;
+      color: var(--text);
     }
     .a11y-panel.open {
       display: block;
+      animation: fadeUp 0.22s ease;
     }
     .a11y-panel-inner {
       display: flex;
@@ -108,21 +161,23 @@
       flex-wrap: wrap;
     }
     .a11y-chip {
-      background: #fff;
-      border: 1px solid #888;
-      padding: 4px 10px;
-      border-radius: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 11px;
+      border-radius: 6px;
       font-weight: 600;
-      color: #111;
+      color: var(--text);
+      transition: all 0.2s ease;
     }
     .a11y-chip.active {
-      background: #133873;
+      background: var(--primary);
       color: #fff;
-      border-color: #133873;
+      border-color: var(--primary);
     }
 
+    /* Верхняя панель */
     .topbar {
-      background: #0d2347;
+      background: #0b1f3f;
       color: #e6ecf5;
       font-size: 13px;
       padding: 8px 0;
@@ -142,62 +197,82 @@
     }
     .topbar-actions {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
+      flex-wrap: wrap;
     }
     .top-btn {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.11);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       padding: 4px 12px;
       border-radius: 6px;
-      font-size: 13px;
+      font-size: 12.5px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: background 0.2s;
+      transition: background 0.2s ease, transform 0.15s ease;
     }
     .top-btn:hover {
       background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
     }
 
+    /* Шапка */
     .header {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 18px 0 0;
+      padding: 16px 0 0;
       position: sticky;
       top: 0;
       z-index: 90;
+      transition: box-shadow 0.25s ease, background 0.25s ease;
     }
+    body.a11y-dark .header {
+      background: rgba(21, 26, 36, 0.96);
+    }
+    body.a11y-light .header {
+      background: #ffffff;
+      backdrop-filter: none;
+    }
+    .header.scrolled {
+      box-shadow: 0 8px 24px rgba(11, 31, 63, 0.08);
+    }
+
     .header-main {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 20px;
-      padding-bottom: 16px;
+      gap: 18px;
+      padding-bottom: 14px;
       flex-wrap: wrap;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 15px;
     }
     .brand-logo {
-      height: 62px;
+      height: 58px;
       width: auto;
       object-fit: contain;
       mix-blend-mode: multiply;
       flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+    .brand:hover .brand-logo {
+      transform: scale(1.03);
     }
     body.a11y-dark .brand-logo {
       background: #ffffff;
       padding: 4px 8px;
-      border-radius: 6px;
+      border-radius: 7px;
       mix-blend-mode: normal;
     }
     .brand-fallback {
-      width: 58px;
-      height: 58px;
+      width: 56px;
+      height: 56px;
       background: var(--primary);
       color: #fff;
       border-radius: 10px;
@@ -211,81 +286,57 @@
     }
     .brand-title {
       font-family: var(--font-serif);
-      font-size: 28px;
+      font-size: 27px;
       font-weight: 700;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       color: var(--primary);
       line-height: 1.1;
       text-transform: uppercase;
     }
     .brand-subtitle {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--text-muted);
       margin-top: 4px;
     }
 
-    .search-box {
-      display: flex;
-      align-items: center;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 12px;
-      width: 100%;
-      max-width: 340px;
-      transition: border-color 0.2s;
-    }
-    .search-box:focus-within {
-      border-color: var(--primary);
-    }
-    .search-box input {
-      border: none;
-      background: transparent;
-      outline: none;
-      width: 100%;
-      font-size: 14px;
-      color: var(--text);
-    }
-    .search-box span {
-      color: var(--text-muted);
-      font-size: 15px;
-    }
-
-    .nav-bar {
+    /* Навигация страниц и рубрик */
+    .nav-wrapper {
       border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       overflow-x: auto;
       scrollbar-width: none;
     }
-    .nav-bar::-webkit-scrollbar {
+    .nav-wrapper::-webkit-scrollbar {
       display: none;
     }
-    .nav-list {
+    .page-tabs {
       display: flex;
       list-style: none;
       gap: 4px;
     }
-    .nav-btn {
+    .page-tab {
       background: transparent;
       border: none;
-      padding: 12px 15px;
+      padding: 12px 16px;
       font-size: 14.5px;
       font-weight: 600;
       color: var(--text);
       white-space: nowrap;
       border-bottom: 3px solid transparent;
-      transition: all 0.2s;
+      transition: color 0.2s ease, border-color 0.2s ease;
     }
-    .nav-btn:hover {
+    .page-tab:hover {
       color: var(--primary);
     }
-    .nav-btn.active {
+    .page-tab.active {
       color: var(--primary);
       border-bottom-color: var(--primary);
     }
 
+    /* Строка главных новостей */
     .ticker-bar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -301,7 +352,7 @@
     .ticker-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       overflow: hidden;
     }
     .ticker-label {
@@ -313,7 +364,6 @@
       padding: 3px 8px;
       border-radius: 4px;
       white-space: nowrap;
-      letter-spacing: 0.4px;
     }
     .ticker-text {
       white-space: nowrap;
@@ -321,10 +371,10 @@
       text-overflow: ellipsis;
       cursor: pointer;
       font-weight: 500;
+      transition: color 0.2s ease;
     }
     .ticker-text:hover {
       color: var(--primary);
-      text-decoration: underline;
     }
     .ticker-arrows {
       display: flex;
@@ -337,63 +387,160 @@
       color: var(--text);
       width: 26px;
       height: 26px;
-      border-radius: 5px;
-      font-size: 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      transition: all 0.2s ease;
+    }
+    .ticker-arrows button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
+    /* Виртуальные страницы */
+    .page-view {
+      display: none;
+      margin-top: 24px;
+      margin-bottom: 48px;
+    }
+    .page-view.active {
+      display: block;
+      animation: fadeUp 0.3s ease;
+    }
+
+    /* Сетка главной страницы */
     .main-grid {
       display: grid;
       grid-template-columns: 1fr 340px;
       gap: 24px;
-      margin-top: 24px;
-      margin-bottom: 48px;
     }
 
+    /* Панель фильтров и поиска внутри ленты */
+    .feed-toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .category-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .category-pills::-webkit-scrollbar {
+      display: none;
+    }
+    .cat-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .cat-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .cat-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      transition: border-color 0.2s ease;
+    }
+    .search-box:focus-within {
+      border-color: var(--primary);
+    }
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    /* Главная новость */
     .hero-card {
       background: var(--surface);
       border-radius: var(--radius);
       overflow: hidden;
       box-shadow: var(--shadow);
       border: 1px solid var(--border);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       cursor: pointer;
-      transition: transform 0.2s, border-color 0.2s;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
     .hero-card:hover {
-      transform: translateY(-2px);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
       border-color: var(--primary);
     }
     .hero-banner {
-      min-height: 270px;
-      background: linear-gradient(135deg, #0b234a 0%, #133873 58%, #2254a3 100%);
+      min-height: 265px;
+      background: linear-gradient(125deg, #091c3b 0%, #133873 55%, #2359ad 100%);
       padding: 28px;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
       color: #fff;
       position: relative;
+      overflow: hidden;
+    }
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(200, 155, 60, 0.14);
+      pointer-events: none;
     }
     .badge {
       display: inline-block;
       background: var(--accent);
       color: #111827;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 5px;
       text-transform: uppercase;
       width: fit-content;
       margin-bottom: 12px;
+      letter-spacing: 0.4px;
     }
     .hero-title {
       font-family: var(--font-serif);
-      font-size: 26px;
+      font-size: 25px;
       line-height: 1.25;
       margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
     }
     .hero-meta {
       font-size: 13px;
-      opacity: 0.9;
+      opacity: 0.92;
+      position: relative;
+      z-index: 1;
     }
     .hero-body {
       padding: 18px 24px;
@@ -401,6 +548,7 @@
       font-size: 15px;
     }
 
+    /* Заголовки секций */
     .section-header {
       display: flex;
       justify-content: space-between;
@@ -408,6 +556,8 @@
       margin-bottom: 16px;
       border-left: 4px solid var(--primary);
       padding-left: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .section-title {
       font-family: var(--font-serif);
@@ -415,10 +565,11 @@
       font-weight: 700;
     }
 
+    /* Лента новостей */
     .news-feed {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 15px;
     }
     .news-card {
       background: var(--surface);
@@ -427,21 +578,22 @@
       padding: 16px;
       box-shadow: var(--shadow);
       cursor: pointer;
-      transition: border-color 0.2s, transform 0.15s;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
       display: grid;
-      grid-template-columns: 190px 1fr;
+      grid-template-columns: 188px 1fr;
       gap: 18px;
       align-items: center;
     }
     .news-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
       border-color: var(--primary);
-      transform: translateY(-1px);
     }
     .news-thumb {
       width: 100%;
-      height: 124px;
-      border-radius: 7px;
-      background: linear-gradient(135deg, #e7eef8 0%, #d4e1f5 100%);
+      height: 122px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--primary-soft) 0%, #dce7f9 100%);
       border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
@@ -457,6 +609,10 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .news-card:hover .news-thumb img {
+      transform: scale(1.04);
     }
     .news-thumb-icon {
       font-size: 24px;
@@ -471,7 +627,7 @@
     .news-card-content {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
     .news-card-top {
       display: flex;
@@ -497,10 +653,11 @@
       color: var(--text-muted);
     }
 
+    /* Сайдбар */
     .sidebar {
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 20px;
     }
     .widget {
       background: var(--surface);
@@ -508,6 +665,10 @@
       border-radius: var(--radius);
       padding: 20px;
       box-shadow: var(--shadow);
+      transition: box-shadow 0.25s ease;
+    }
+    .widget:hover {
+      box-shadow: var(--shadow-hover);
     }
     .widget-title {
       font-family: var(--font-serif);
@@ -521,10 +682,11 @@
       align-items: center;
     }
 
+    /* Карточка свежего PDF */
     .pdf-showcase {
       background: var(--primary-soft);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 9px;
       padding: 16px;
       text-align: center;
       margin-bottom: 14px;
@@ -534,10 +696,14 @@
       border: 1px solid #cbd5e1;
       padding: 12px;
       margin: 0 auto 12px;
-      max-width: 195px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      max-width: 190px;
+      box-shadow: 0 5px 12px rgba(19, 56, 115, 0.1);
       text-align: left;
       color: #111;
+      transition: transform 0.25s ease;
+    }
+    .widget:hover .newspaper-mockup {
+      transform: translateY(-2px);
     }
     .mockup-head {
       font-family: var(--font-serif);
@@ -556,45 +722,54 @@
       border-radius: 2px;
     }
     .mockup-lines div.accent {
-      height: 36px;
+      height: 34px;
       background: #dbe7fa;
       margin: 6px 0;
     }
 
     .btn-primary {
-      display: block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       width: 100%;
       background: var(--primary);
       color: #fff;
       border: none;
       padding: 11px 16px;
-      border-radius: 7px;
+      border-radius: 8px;
       font-weight: 600;
       font-size: 14px;
       text-align: center;
-      transition: background 0.2s;
+      transition: background 0.2s ease, transform 0.15s ease;
     }
     .btn-primary:hover {
       background: var(--primary-dark);
+      transform: translateY(-1px);
     }
     .btn-outline {
-      display: block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       width: 100%;
       background: transparent;
       color: var(--primary);
       border: 1px solid var(--primary);
       padding: 9px 14px;
-      border-radius: 7px;
+      border-radius: 8px;
       font-weight: 600;
       font-size: 13.5px;
       text-align: center;
       margin-top: 8px;
-      transition: background 0.2s;
+      transition: background 0.2s ease, transform 0.15s ease;
     }
     .btn-outline:hover {
       background: var(--primary-soft);
+      transform: translateY(-1px);
     }
 
+    /* Популярное и районы */
     .popular-list {
       display: flex;
       flex-direction: column;
@@ -605,13 +780,19 @@
       gap: 12px;
       align-items: flex-start;
       cursor: pointer;
+      padding: 4px;
+      border-radius: 6px;
+      transition: background 0.2s ease;
+    }
+    .popular-item:hover {
+      background: var(--surface-alt);
     }
     .popular-item:hover .popular-title {
       color: var(--primary);
     }
     .popular-num {
       font-family: var(--font-serif);
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 700;
       color: var(--primary);
       line-height: 1;
@@ -621,6 +802,7 @@
       font-size: 13.5px;
       font-weight: 600;
       line-height: 1.35;
+      transition: color 0.2s ease;
     }
 
     .district-tags {
@@ -633,60 +815,89 @@
       border: 1px solid var(--border);
       color: var(--text);
       font-size: 12.5px;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
-      transition: all 0.2s;
+      transition: all 0.2s ease;
     }
     .district-chip:hover {
       border-color: var(--primary);
       color: var(--primary);
+      transform: translateY(-1px);
     }
 
-    .doc-item {
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 13.5px;
-    }
-    .doc-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-    .doc-item a:hover {
-      color: var(--primary);
-    }
-    .doc-date {
-      font-size: 12px;
-      color: var(--text-muted);
-      display: block;
-      margin-bottom: 3px;
-    }
-
-    .pdf-section {
+    /* Страница архива PDF */
+    .archive-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
       background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 36px 0;
-      margin-bottom: 36px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
     }
     .pdf-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 18px;
-      margin-top: 18px;
     }
     .pdf-card {
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
-      background: var(--bg);
+      padding: 18px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .pdf-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--primary);
+    }
+    .pdf-file-badge {
+      font-family: monospace;
+      font-size: 11.5px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 3px 8px;
+      border-radius: 5px;
+      display: inline-block;
+      margin-top: 8px;
+      word-break: break-all;
     }
 
+    /* Официальные документы и О редакции */
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .info-card:hover {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+    }
+    .doc-date {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Подвал */
     .footer {
-      background: #0d2347;
+      background: #0b1f3f;
       color: #cbd5e1;
       padding: 36px 0 24px;
       font-size: 13.5px;
@@ -713,6 +924,7 @@
       font-size: 12.5px;
     }
 
+    /* Кнопка Наверх */
     .scroll-top {
       position: fixed;
       right: 20px;
@@ -724,20 +936,31 @@
       color: #fff;
       border: none;
       font-size: 18px;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
-      display: none;
+      box-shadow: 0 6px 18px rgba(11, 31, 63, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.22s ease, transform 0.22s ease, background 0.2s ease;
+      display: flex;
       align-items: center;
       justify-content: center;
       z-index: 95;
     }
     .scroll-top.visible {
-      display: flex;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .scroll-top:hover {
+      background: var(--primary-dark);
     }
 
+    /* Модальное окно */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(10, 20, 40, 0.65);
+      background: rgba(9, 20, 41, 0.65);
+      backdrop-filter: blur(3px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -750,14 +973,15 @@
     .modal {
       background: var(--surface);
       color: var(--text);
-      max-width: 740px;
+      max-width: 760px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 28px;
       position: relative;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.32);
+      animation: modalPop 0.24s ease;
     }
     .modal-close {
       position: absolute;
@@ -773,6 +997,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .modal-close:hover {
+      border-color: var(--primary);
+      color: var(--primary);
     }
     .modal-title {
       font-family: var(--font-serif);
@@ -793,9 +1022,10 @@
       border: 1px solid var(--border);
       color: var(--text);
       padding: 6px 12px;
-      border-radius: 6px;
+      border-radius: 7px;
       font-size: 13px;
       font-weight: 600;
+      transition: all 0.2s ease;
     }
     .action-pill:hover {
       border-color: var(--primary);
@@ -820,14 +1050,13 @@
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
-      border-radius: 7px;
+      border-radius: 8px;
       background: var(--bg);
       color: var(--text);
-      font-family: inherit;
       font-size: 14px;
     }
 
-    @media (max-width: 920px) {
+    @media (max-width: 940px) {
       .main-grid {
         grid-template-columns: 1fr;
       }
@@ -847,10 +1076,10 @@
         height: 140px;
       }
       .brand-title {
-        font-size: 21px;
+        font-size: 20px;
       }
       .brand-logo {
-        height: 48px;
+        height: 46px;
       }
       .hero-banner {
         min-height: 220px;
@@ -858,9 +1087,6 @@
       }
       .hero-title {
         font-size: 20px;
-      }
-      .search-box {
-        max-width: 100%;
       }
       .modal {
         padding: 20px;
@@ -870,6 +1096,9 @@
 </head>
 <body>
 
+  <div class="read-progress" id="read-progress"></div>
+
+  <!-- Панель слабовидящих -->
   <div class="a11y-panel" id="a11y-panel">
     <div class="container a11y-panel-inner">
       <div class="a11y-controls">
@@ -887,6 +1116,7 @@
     </div>
   </div>
 
+  <!-- Верхняя панель -->
   <div class="topbar">
     <div class="container topbar-inner">
       <div class="topbar-info">
@@ -901,10 +1131,11 @@
     </div>
   </div>
 
-  <header class="header">
+  <!-- Шапка -->
+  <header class="header" id="main-header">
     <div class="container">
       <div class="header-main">
-        <a href="#" class="brand" onclick="resetFilters(event)">
+        <a href="#home" class="brand" onclick="switchPage('home', null, true); resetFilters();">
           <img
             src="logo.jpg"
             alt="Логотип Известия Калмыкии"
@@ -917,27 +1148,21 @@
             <div class="brand-subtitle">Общественно-политическая газета • Издаётся с 1991 года</div>
           </div>
         </a>
-
-        <div class="search-box">
-          <input type="text" id="search-input" placeholder="Поиск по новостям, районам и выпускам..." />
-          <span>🔍</span>
-        </div>
       </div>
 
-      <nav class="nav-bar" aria-label="Рубрики газеты">
-        <ul class="nav-list" id="category-nav">
-          <li><button class="nav-btn active" data-cat="all">Все новости</button></li>
-          <li><button class="nav-btn" data-cat="Политика">Политика</button></li>
-          <li><button class="nav-btn" data-cat="Экономика">Экономика</button></li>
-          <li><button class="nav-btn" data-cat="Общество">Общество</button></li>
-          <li><button class="nav-btn" data-cat="Районы РК">Районы РК</button></li>
-          <li><button class="nav-btn" data-cat="Культура">Культура и спорт</button></li>
-          <li><a href="#pdf-archive-section" class="nav-btn" style="color: var(--primary);">📄 PDF-выпуски</a></li>
+      <!-- Навигация по разделам / страницам -->
+      <nav class="nav-wrapper" aria-label="Разделы газеты">
+        <ul class="page-tabs" id="page-tabs">
+          <li><button class="page-tab active" data-page="home" type="button" onclick="switchPage('home', this)">📰 Главная и лента</button></li>
+          <li><button class="page-tab" data-page="archive" type="button" onclick="switchPage('archive', this)">📄 Архив PDF-выпусков</button></li>
+          <li><button class="page-tab" data-page="docs" type="button" onclick="switchPage('docs', this)">⚖️ Официальные документы</button></li>
+          <li><button class="page-tab" data-page="about" type="button" onclick="switchPage('about', this)">🏛 О редакции</button></li>
         </ul>
       </nav>
     </div>
   </header>
 
+  <!-- Строка главных новостей -->
   <div class="ticker-bar">
     <div class="container ticker-inner">
       <div class="ticker-left">
@@ -951,124 +1176,177 @@
     </div>
   </div>
 
-  <main class="container main-grid">
-    <div>
-      <article class="hero-card" id="hero-article">
-        <div class="hero-banner">
-          <span class="badge">Главная тема номера</span>
-          <h1 class="hero-title">Развитие агропромышленного комплекса и поддержка фермерских хозяйств Калмыкии в новом сезоне</h1>
-          <div class="hero-meta">Сегодня, 10:30 • Экономика и АПК • г. Элиста</div>
-        </div>
-        <div class="hero-body">
-          В правительстве республики обсудили меры субсидирования животноводческих стоянок, обновление мелиоративных систем и подготовку к весенне-полевым работам в районах.
-        </div>
-      </article>
-
-      <div class="section-header">
-        <h2 class="section-title" id="feed-heading">Лента новостей</h2>
-        <span id="news-count" style="font-size: 13px; color: var(--text-muted);"></span>
-      </div>
-
-      <div class="news-feed" id="news-feed"></div>
-    </div>
-
-    <aside class="sidebar">
-      <section class="widget">
-        <div class="widget-title">
-          <span>Свежий номер (PDF)</span>
-          <span style="font-size: 12px; color: var(--primary);">№ 134 (6892)</span>
-        </div>
-
-        <div class="pdf-showcase">
-          <div class="newspaper-mockup">
-            <div class="mockup-head">ИЗВЕСТИЯ КАЛМЫКИИ</div>
-            <div class="mockup-lines">
-              <div></div>
-              <div></div>
-              <div class="accent"></div>
-              <div></div>
-              <div></div>
-              <div></div>
-            </div>
+  <!-- СТРАНИЦА 1: ГЛАВНАЯ И ЛЕНТА -->
+  <div class="container page-view active" id="page-home">
+    <div class="main-grid">
+      <div>
+        <!-- Панель рубрик и поиска -->
+        <div class="feed-toolbar">
+          <div class="category-pills" id="category-pills">
+            <button class="cat-pill active" data-cat="all" type="button">Все новости</button>
+            <button class="cat-pill" data-cat="Политика" type="button">Политика</button>
+            <button class="cat-pill" data-cat="Экономика" type="button">Экономика</button>
+            <button class="cat-pill" data-cat="Общество" type="button">Общество</button>
+            <button class="cat-pill" data-cat="Районы РК" type="button">Районы РК</button>
+            <button class="cat-pill" data-cat="Культура" type="button">Культура и спорт</button>
           </div>
-          <div style="font-weight: 700; font-size: 15px;">Выпуск от 4 декабря 2026</div>
-          <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 3px;">Формат PDF • 8 полос • 4.2 МБ</div>
+          <div class="search-box">
+            <input type="text" id="search-input" placeholder="Поиск по новостям, районам и событиям..." />
+            <span>🔍</span>
+          </div>
         </div>
 
-        <button
-          class="btn-primary"
-          type="button"
-          onclick="openPdfModal('№ 134 (6892) от 4 декабря 2026', 'В свежем выпуске: итоги недели в Элисте, репортаж из Яшкульского района, программа культурных мероприятий на выходные и официальные документы Республики Калмыкия.', 'pdf/issue-134.pdf')"
-        >
-          📖 Читать / Скачать PDF
-        </button>
-        <a href="#pdf-archive-section" class="btn-outline">Все PDF-выпуски за месяц</a>
-      </section>
+        <!-- Главная тема -->
+        <article class="hero-card anim-card" id="hero-article">
+          <div class="hero-banner">
+            <span class="badge">Главная тема номера</span>
+            <h1 class="hero-title">Развитие агропромышленного комплекса и поддержка фермерских хозяйств Калмыкии в новом сезоне</h1>
+            <div class="hero-meta">Сегодня, 10:30 • Экономика и АПК • г. Элиста</div>
+          </div>
+          <div class="hero-body">
+            В правительстве республики обсудили меры субсидирования животноводческих стоянок, обновление мелиоративных систем и подготовку к весенне-полевым работам в районах.
+          </div>
+        </article>
 
-      <section class="widget">
-        <div class="widget-title">
-          <span>Самое читаемое</span>
+        <!-- Заголовок ленты -->
+        <div class="section-header">
+          <h2 class="section-title" id="feed-heading">Лента новостей</h2>
+          <span id="news-count" style="font-size: 13px; color: var(--text-muted);"></span>
         </div>
-        <div class="popular-list" id="popular-list"></div>
-      </section>
 
-      <section class="widget">
-        <div class="widget-title">
-          <span>Районы Калмыкии</span>
-        </div>
-        <div class="district-tags">
-          <button class="district-chip" type="button" onclick="quickSearch('Элиста')">Элиста</button>
-          <button class="district-chip" type="button" onclick="quickSearch('Лаганск')">Лаганский</button>
-          <button class="district-chip" type="button" onclick="quickSearch('Черноземельск')">Черноземельский</button>
-          <button class="district-chip" type="button" onclick="quickSearch('Городовиковск')">Городовиковский</button>
-          <button class="district-chip" type="button" onclick="quickSearch('Яшкуль')">Яшкульский</button>
-          <button class="district-chip" type="button" onclick="quickSearch('Целинн')">Целинный</button>
-        </div>
-      </section>
-
-      <section class="widget">
-        <div class="widget-title">
-          <span>Официальный раздел</span>
-        </div>
-        <div class="doc-item">
-          <span class="doc-date">03.12.2026 • Указ Главы РК</span>
-          <a href="#docs" onclick="openArticleModal('Официальный документ: Указ о дополнительных мерах социальной поддержки семей', 'Официальный раздел', '03.12.2026', 'Полный текст нормативного правового акта опубликован в печатном выпуске газеты «Известия Калмыкии» и вступает в силу со дня его официального опубликования.'); return false;">
-            О дополнительных мерах социальной поддержки многодетных семей в Республике Калмыкия
-          </a>
-        </div>
-        <div class="doc-item">
-          <span class="doc-date">01.12.2026 • Постановление Правительства</span>
-          <a href="#docs" onclick="openArticleModal('Постановление об утверждении региональной программы благоустройства', 'Официальный раздел', '01.12.2026', 'Документ определяет перечень общественных территорий г. Элисты и районных центров, подлежащих благоустройству в следующем календарном году.'); return false;">
-            Об утверждении перечня общественных территорий для благоустройства в г. Элисте
-          </a>
-        </div>
-        <div class="doc-item">
-          <span class="doc-date">28.11.2026 • Извещение</span>
-          <a href="#docs" onclick="openArticleModal('Извещение о проведении публичных слушаний по проекту бюджета', 'Официальный раздел', '28.11.2026', 'Публичные слушания состоятся в зале заседаний. Ознакомиться с материалами можно в свежем PDF-выпуске газеты.'); return false;">
-            Извещение о проведении публичных слушаний по проекту республиканского бюджета
-          </a>
-        </div>
-      </section>
-    </aside>
-  </main>
-
-  <section class="pdf-section" id="pdf-archive-section">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">Архив PDF-выпусков газеты</h2>
-        <span style="font-size: 13.5px; color: var(--text-muted);">Электронные копии печатных номеров</span>
+        <!-- Лента -->
+        <div class="news-feed" id="news-feed"></div>
       </div>
 
-      <div class="pdf-grid" id="pdf-grid"></div>
-    </div>
-  </section>
+      <!-- Сайдбар -->
+      <aside class="sidebar">
+        <section class="widget">
+          <div class="widget-title">
+            <span>Свежий номер (PDF)</span>
+            <span style="font-size: 12px; color: var(--primary);">№ 29 (6171)</span>
+          </div>
 
+          <div class="pdf-showcase">
+            <div class="newspaper-mockup">
+              <div class="mockup-head">ИЗВЕСТИЯ КАЛМЫКИИ</div>
+              <div class="mockup-lines">
+                <div></div>
+                <div></div>
+                <div class="accent"></div>
+                <div></div>
+                <div></div>
+                <div></div>
+              </div>
+            </div>
+            <div style="font-weight: 700; font-size: 15px;">Выпуск от 01.12.2026</div>
+            <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 3px;">Формат PDF • Печатная полоса</div>
+          </div>
+
+          <button
+            class="btn-primary"
+            type="button"
+            onclick="openPdfModal('№ 29 (6171) от 01.12.2026', 'Свежий выпуск газеты: ключевые события республики, материалы из районов и официальные публикации.', 'pdf/issue-29-6171-2026-12-01.pdf')"
+          >
+            📖 Открыть / Скачать PDF
+          </button>
+          <button class="btn-outline" type="button" onclick="openArchivePageFromBtn()">
+            Все выпуски в архиве
+          </button>
+        </section>
+
+        <section class="widget">
+          <div class="widget-title">
+            <span>Самое читаемое</span>
+          </div>
+          <div class="popular-list" id="popular-list"></div>
+        </section>
+
+        <section class="widget">
+          <div class="widget-title">
+            <span>Районы Калмыкии</span>
+          </div>
+          <div class="district-tags">
+            <button class="district-chip" type="button" onclick="quickSearch('Элиста')">Элиста</button>
+            <button class="district-chip" type="button" onclick="quickSearch('Лаганск')">Лаганский</button>
+            <button class="district-chip" type="button" onclick="quickSearch('Черноземельск')">Черноземельский</button>
+            <button class="district-chip" type="button" onclick="quickSearch('Городовиковск')">Городовиковский</button>
+            <button class="district-chip" type="button" onclick="quickSearch('Яшкуль')">Яшкульский</button>
+            <button class="district-chip" type="button" onclick="quickSearch('Целинн')">Целинный</button>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <!-- СТРАНИЦА 2: АРХИВ PDF-ВЫПУСКОВ -->
+  <div class="container page-view" id="page-archive">
+    <div class="section-header">
+      <h2 class="section-title">Архив PDF-выпусков газеты</h2>
+      <span style="font-size: 13.5px; color: var(--text-muted);">Электронные копии печатных номеров</span>
+    </div>
+
+    <div class="archive-controls">
+      <div class="search-box" style="max-width: 380px; width: 100%;">
+        <input type="text" id="pdf-search-input" placeholder="Найти выпуск по номеру или дате (например: 29 или 01.12)..." />
+        <span>🔍</span>
+      </div>
+      <div style="font-size: 13px; color: var(--text-muted);">
+        Файлы хранятся в папке <code>pdf/</code> в формате <code>issue-номер-дата.pdf</code>
+      </div>
+    </div>
+
+    <div class="pdf-grid" id="pdf-grid"></div>
+  </div>
+
+  <!-- СТРАНИЦА 3: ОФИЦИАЛЬНЫЕ ДОКУМЕНТЫ -->
+  <div class="container page-view" id="page-docs">
+    <div class="section-header">
+      <h2 class="section-title">Официальные документы и публикации</h2>
+      <span style="font-size: 13.5px; color: var(--text-muted);">Нормативные акты и извещения</span>
+    </div>
+
+    <div class="info-card anim-card">
+      <span class="doc-date">01.12.2026 • Опубликовано в № 29 (6171)</span>
+      <h3 style="font-family: var(--font-serif); font-size: 18px; margin-bottom: 8px;">О дополнительных мерах социальной поддержки многодетных семей в Республике Калмыкия</h3>
+      <p style="font-size: 14.5px; color: var(--text-muted); margin-bottom: 12px;">Полный текст документа доступен в свежем электронном выпуске газеты.</p>
+      <button class="btn-outline" style="width: auto; margin-top: 0;" type="button" onclick="openPdfModal('№ 29 (6171) от 01.12.2026', 'Официальный выпуск от 01.12.2026.', 'pdf/issue-29-6171-2026-12-01.pdf')">
+        Открыть выпуск № 29 (6171)
+      </button>
+    </div>
+
+    <div class="info-card anim-card">
+      <span class="doc-date">28.11.2026 • Опубликовано в № 28 (6170)</span>
+      <h3 style="font-family: var(--font-serif); font-size: 18px; margin-bottom: 8px;">Постановление об утверждении перечня общественных территорий для благоустройства</h3>
+      <p style="font-size: 14.5px; color: var(--text-muted); margin-bottom: 12px;">Материалы и официальные сообщения за конец ноября опубликованы в номере № 28 (6170).</p>
+      <button class="btn-outline" style="width: auto; margin-top: 0;" type="button" onclick="openPdfModal('№ 28 (6170) от 28.11.2026', 'Выпуск газеты от 28.11.2026.', 'pdf/issue-28-6170-2026-11-28.pdf')">
+        Открыть выпуск № 28 (6170)
+      </button>
+    </div>
+  </div>
+
+  <!-- СТРАНИЦА 4: О РЕДАКЦИИ -->
+  <div class="container page-view" id="page-about">
+    <div class="section-header">
+      <h2 class="section-title">О редакции газеты «Известия Калмыкии»</h2>
+      <span style="font-size: 13.5px; color: var(--text-muted);">Контакты и подписка</span>
+    </div>
+
+    <div class="info-card anim-card">
+      <h3 style="font-family: var(--font-serif); font-size: 19px; margin-bottom: 10px;">Республиканское общественно-политическое издание</h3>
+      <p style="margin-bottom: 12px;">Газета освещает ключевые события жизни Республики Калмыкия и города Элисты: работу органов власти, развитие сельского хозяйства и промышленности, социальные программы, культуру, спорт и жизнь всех районов.</p>
+      <p style="margin-bottom: 6px;"><strong>Адрес редакции:</strong> 358000, Республика Калмыкия, г. Элиста, ул. Ленина, 243</p>
+      <p style="margin-bottom: 6px;"><strong>Телефон:</strong> +7 (84722) 3-45-67</p>
+      <p><strong>Подписной индекс:</strong> П2418</p>
+    </div>
+  </div>
+
+  <!-- Подвал -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
         <div>
           <h4>Газета «Известия Калмыкии»</h4>
-          <p>Республиканское общественно-политическое издание. Освещение ключевых событий Элисты и всех 13 районов Республики Калмыкия, официальные публикации органов власти.</p>
+          <p>Республиканское общественно-политическое издание. Освещение ключевых событий Элисты и районов Республики Калмыкия, электронный архив PDF-выпусков.</p>
         </div>
         <div>
           <h4>Редакция</h4>
@@ -1076,20 +1354,23 @@
           <p style="margin-top: 8px;">Тел.: +7 (84722) 3-45-67<br>Email: redaction@izvestia-rk.ru</p>
         </div>
         <div>
-          <h4>Подписка и реклама</h4>
-          <p>Подписной индекс в каталоге Почты России: П2418</p>
-          <p style="margin-top: 8px;">Выходит 2 раза в неделю (вторник, пятница)</p>
+          <h4>Разделы сайта</h4>
+          <p><a href="#home" onclick="switchPage('home', document.querySelector('[data-page=home]')); return false;">Главная и лента новостей</a></p>
+          <p style="margin-top: 6px;"><a href="#archive" onclick="switchPage('archive', document.querySelector('[data-page=archive]')); return false;">Архив PDF-выпусков</a></p>
+          <p style="margin-top: 6px;"><a href="#docs" onclick="switchPage('docs', document.querySelector('[data-page=docs]')); return false;">Официальные документы</a></p>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 АУ РК «РИА Калмыкия» / Газета «Известия Калмыкии». Все права защищены.</span>
+        <span>© 2026 Газета «Известия Калмыкии». Все права защищены.</span>
         <span>Свидетельство о регистрации СМИ ПИ № ТУ08-00142</span>
       </div>
     </div>
   </footer>
 
+  <!-- Кнопка Наверх -->
   <button class="scroll-top" id="scroll-top" type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Наверх">↑</button>
 
+  <!-- Модальное окно -->
   <div class="modal-backdrop" id="modal-backdrop" onclick="closeModalOnBackdrop(event)">
     <div class="modal" role="dialog" aria-modal="true">
       <button class="modal-close" type="button" onclick="closeModal()" aria-label="Закрыть">✕</button>
@@ -1160,31 +1441,31 @@
         title: "Экспорт продукции животноводства из Калмыкии вырос на 14% с начала года",
         excerpt: "Основной объём поставок приходится на экологически чистую мясную продукцию местных перерабатывающих предприятий.",
         fullText: "По данным профильного министерства, предприятия республики нарастили объёмы переработки и расширили географию поставок. Этому способствовала государственная поддержка на закупку современного холодильного и упаковочного оборудования."
-      },
-      {
-        id: 6,
-        category: "Районы РК",
-        date: "1 декабря 2026",
-        readTime: "2 мин чтения",
-        icon: "🎭",
-        image: "",
-        title: "В Городовиковском районе капитально отремонтировали сельский Дом культуры",
-        excerpt: "В здании обновили зрительный зал, кровлю и закупили новое звуковое оборудование.",
-        fullText: "Сельский Дом культуры является центром общественной жизни для нескольких близлежащих посёлков. После завершения ремонта здесь возобновили работу детские танцевальные и вокальные кружки."
       }
     ];
 
+    // Привязаны к переименованным файлам в папке pdf/
     const pdfIssues = [
-      { number: "№ 134 (6892)", date: "4 декабря 2026", pages: "8 полос", size: "4.2 МБ", file: "pdf/issue-134.pdf", highlight: "Итоги недели, АПК республики, официальные указы" },
-      { number: "№ 133 (6891)", date: "1 декабря 2026", pages: "8 полос", size: "3.9 МБ", file: "pdf/issue-133.pdf", highlight: "Развитие Элисты, интервью с врачами, спорт" },
-      { number: "№ 132 (6890)", date: "27 ноября 2026", pages: "12 полос", size: "5.6 МБ", highlight: "Спецвыпуск: образование, история и культура" },
-      { number: "№ 131 (6889)", date: "24 ноября 2026", pages: "8 полос", size: "4.0 МБ", highlight: "Районные вести, социальные выплаты, афиша" }
+      {
+        number: "№ 29 (6171)",
+        date: "01.12.2026",
+        file: "pdf/issue-29-6171-2026-12-01.pdf",
+        highlight: "Свежий выпуск: ключевые новости республики, социальная поддержка и официальные материалы"
+      },
+      {
+        number: "№ 28 (6170)",
+        date: "28.11.2026",
+        file: "pdf/issue-28-6170-2026-11-28.pdf",
+        highlight: "Постановления о благоустройстве, районные репортажи и события недели"
+      }
     ];
 
     let activeCategory = "all";
     let searchQuery = "";
+    let pdfSearchQuery = "";
     let tickerIndex = 0;
 
+    // Дата в шапке
     const dateEl = document.getElementById("current-date");
     const now = new Date();
     dateEl.textContent = now.toLocaleDateString("ru-RU", {
@@ -1194,6 +1475,29 @@
       year: "numeric"
     }) + " • г. Элиста";
 
+    // Переключение страниц
+    function switchPage(pageName, btnEl, scrollTop = true) {
+      document.querySelectorAll(".page-view").forEach(view => view.classList.remove("active"));
+      const targetView = document.getElementById(`page-${pageName}`);
+      if (targetView) targetView.classList.add("active");
+
+      document.querySelectorAll(".page-tab").forEach(tab => tab.classList.remove("active"));
+      if (btnEl) {
+        btnEl.classList.add("active");
+      } else {
+        const defaultTab = document.querySelector(`.page-tab[data-page="${pageName}"]`);
+        if (defaultTab) defaultTab.classList.add("active");
+      }
+
+      if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openArchivePageFromBtn() {
+      const archiveTab = document.querySelector('.page-tab[data-page="archive"]');
+      switchPage("archive", archiveTab, true);
+    }
+
+    // Бегущая строка
     function updateTicker() {
       const item = newsData[tickerIndex % newsData.length];
       document.getElementById("ticker-text").textContent = `${item.title} (${item.date})`;
@@ -1212,6 +1516,7 @@
     }
     setInterval(nextTicker, 6000);
 
+    // Рендер новостей
     function renderNews() {
       const feed = document.getElementById("news-feed");
       const countEl = document.getElementById("news-count");
@@ -1231,12 +1536,12 @@
       countEl.textContent = `Материалов: ${filtered.length}`;
 
       if (filtered.length === 0) {
-        feed.innerHTML = `<div class="news-card" style="grid-template-columns:1fr;"><p>По вашему запросу новостей не найдено. Попробуйте изменить фильтры.</p></div>`;
+        feed.innerHTML = `<div class="news-card" style="grid-template-columns:1fr;"><p>По вашему запросу материалов не найдено.</p></div>`;
         return;
       }
 
-      feed.innerHTML = filtered.map(item => `
-        <article class="news-card" onclick="openArticleById(${item.id})">
+      feed.innerHTML = filtered.map((item, i) => `
+        <article class="news-card anim-card" style="animation-delay: ${i * 0.04}s" onclick="openArticleById(${item.id})">
           <div class="news-thumb">
             ${item.image
               ? `<img src="${item.image}" alt="${item.title}">`
@@ -1258,6 +1563,7 @@
       `).join("");
     }
 
+    // Рендер популярного
     function renderPopular() {
       const list = document.getElementById("popular-list");
       list.innerHTML = newsData.slice(0, 3).map((item, idx) => `
@@ -1271,26 +1577,42 @@
       `).join("");
     }
 
+    // Рендер архива PDF
     function renderPdfArchive() {
       const grid = document.getElementById("pdf-grid");
-      grid.innerHTML = pdfIssues.map(issue => `
-        <div class="pdf-card">
+      const q = pdfSearchQuery.toLowerCase().trim();
+      const filtered = pdfIssues.filter(issue =>
+        !q ||
+        issue.number.toLowerCase().includes(q) ||
+        issue.date.toLowerCase().includes(q) ||
+        issue.highlight.toLowerCase().includes(q)
+      );
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="pdf-card"><p>Выпуск по вашему запросу не найден.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((issue, idx) => `
+        <div class="pdf-card anim-card" style="animation-delay: ${idx * 0.05}s">
           <div>
             <div style="font-size: 12px; font-weight: 700; color: var(--primary); text-transform: uppercase;">Печатный выпуск</div>
-            <h3 style="font-family: var(--font-serif); font-size: 18px; margin: 4px 0;">${issue.number}</h3>
-            <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px;">от ${issue.date} (${issue.pages}, ${issue.size})</div>
+            <h3 style="font-family: var(--font-serif); font-size: 19px; margin: 4px 0;">${issue.number}</h3>
+            <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px;">от ${issue.date}</div>
             <p style="font-size: 13.5px;">${issue.highlight}</p>
+            <div class="pdf-file-badge">${issue.file}</div>
           </div>
           <button class="btn-outline" type="button" onclick="openPdfModal('${issue.number} от ${issue.date}', '${issue.highlight}', '${issue.file}')">
-            📥 Открыть PDF (${issue.size})
+            📥 Открыть / Скачать PDF
           </button>
         </div>
       `).join("");
     }
 
-    document.getElementById("category-nav").addEventListener("click", (e) => {
+    // Фильтры и поиск
+    document.getElementById("category-pills").addEventListener("click", (e) => {
       if (e.target.dataset.cat) {
-        document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+        document.querySelectorAll(".cat-pill").forEach(btn => btn.classList.remove("active"));
         e.target.classList.add("active");
         activeCategory = e.target.dataset.cat;
         renderNews();
@@ -1302,9 +1624,14 @@
       renderNews();
     });
 
+    document.getElementById("pdf-search-input").addEventListener("input", (e) => {
+      pdfSearchQuery = e.target.value;
+      renderPdfArchive();
+    });
+
     function quickSearch(term) {
       activeCategory = "all";
-      document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+      document.querySelectorAll(".cat-pill").forEach(btn => btn.classList.remove("active"));
       document.querySelector('[data-cat="all"]').classList.add("active");
       searchQuery = term;
       document.getElementById("search-input").value = term;
@@ -1312,16 +1639,16 @@
       document.getElementById("feed-heading").scrollIntoView({ behavior: "smooth" });
     }
 
-    function resetFilters(e) {
-      e.preventDefault();
+    function resetFilters() {
       activeCategory = "all";
       searchQuery = "";
       document.getElementById("search-input").value = "";
-      document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+      document.querySelectorAll(".cat-pill").forEach(btn => btn.classList.remove("active"));
       document.querySelector('[data-cat="all"]').classList.add("active");
       renderNews();
     }
 
+    // Главная статья
     document.getElementById("hero-article").addEventListener("click", () => {
       openArticleModal(
         "Развитие агропромышленного комплекса и поддержка фермерских хозяйств Калмыкии в новом сезоне",
@@ -1331,6 +1658,7 @@
       );
     });
 
+    // Модальные окна
     function openArticleById(id) {
       const article = newsData.find(n => n.id === id);
       if (!article) return;
@@ -1350,16 +1678,14 @@
       document.getElementById("modal-actions").style.display = "flex";
       document.getElementById("modal-category").textContent = "Электронная версия газеты (PDF)";
       document.getElementById("modal-title").textContent = `Газета «Известия Калмыкии» ${issueTitle}`;
-      document.getElementById("modal-meta").textContent = "Формат A3 • Полноцветная обложка и официальные полосы";
+      document.getElementById("modal-meta").textContent = `Файл: ${fileUrl}`;
       document.getElementById("modal-body").innerHTML = `
-        <p><strong>Анонс номера:</strong> ${description}</p>
-        <div style="background: var(--bg); padding: 16px; border-radius: 8px; border: 1px solid var(--border); margin: 14px 0;">
-          <p style="margin-bottom: 12px; font-size: 13.5px; color: var(--text-muted);">
-            Файл будет загружен по пути <code>${fileUrl}</code> (положите PDF-выпуск с этим именем в папку <code>pdf/</code>).
-          </p>
+        <p><strong>Анонс выпуска:</strong> ${description}</p>
+        <div style="background: var(--bg); padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin: 14px 0;">
+          <iframe src="${fileUrl}" style="width:100%; height:360px; border:1px solid var(--border); border-radius:8px; margin-bottom:14px; background:#fff;"></iframe>
           <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <a href="${fileUrl}" target="_blank" class="btn-primary" style="flex: 1;">👁 Открыть PDF в браузере</a>
-            <a href="${fileUrl}" download class="btn-outline" style="flex: 1; margin-top: 0;">⬇ Скачать PDF-файл</a>
+            <a href="${fileUrl}" target="_blank" class="btn-primary" style="flex: 1;">👁 Открыть в новой вкладке</a>
+            <a href="${fileUrl}" download class="btn-outline" style="flex: 1; margin-top: 0;">⬇ Скачать PDF</a>
           </div>
         </div>
       `;
@@ -1417,6 +1743,7 @@
       if (e.target.id === "modal-backdrop") closeModal();
     }
 
+    // Слабовидящие
     document.getElementById("toggle-a11y").addEventListener("click", () => {
       document.getElementById("a11y-panel").classList.toggle("open");
     });
@@ -1437,12 +1764,23 @@
       btn.classList.add("active");
     }
 
+    // Прогресс прокрутки, тень шапки и кнопка Наверх
     window.addEventListener("scroll", () => {
-      const btn = document.getElementById("scroll-top");
-      if (window.scrollY > 360) btn.classList.add("visible");
-      else btn.classList.remove("visible");
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      document.getElementById("read-progress").style.width = `${progress}%`;
+
+      const header = document.getElementById("main-header");
+      if (scrollTop > 20) header.classList.add("scrolled");
+      else header.classList.remove("scrolled");
+
+      const topBtn = document.getElementById("scroll-top");
+      if (scrollTop > 360) topBtn.classList.add("visible");
+      else topBtn.classList.remove("visible");
     });
 
+    // Инициализация
     updateTicker();
     renderNews();
     renderPopular();
