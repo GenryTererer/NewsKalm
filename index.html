@@ -9,13 +9,14 @@
       --primary: #133873;
       --primary-soft: rgba(19, 56, 115, 0.07);
       --accent: #b8892c;
+      --accent-soft: rgba(184, 137, 44, 0.14);
       --bg: #f7f8fa;
       --surface: #ffffff;
-      --header-bg: rgba(247, 248, 250, 0.9);
+      --header-bg: rgba(247, 248, 250, 0.92);
       --text: #14181f;
       --muted: #5c6675;
       --rule: rgba(20, 24, 31, 0.11);
-      --rule-strong: rgba(20, 24, 31, 0.22);
+      --rule-strong: rgba(20, 24, 31, 0.24);
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --font-serif: "Georgia", "Times New Roman", serif;
       --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Arial, sans-serif;
@@ -25,13 +26,14 @@
       --primary: #8ab8ff;
       --primary-soft: rgba(138, 184, 255, 0.1);
       --accent: #ddb052;
+      --accent-soft: rgba(221, 176, 82, 0.16);
       --bg: #0e131d;
       --surface: #141b29;
-      --header-bg: rgba(14, 19, 29, 0.9);
+      --header-bg: rgba(14, 19, 29, 0.92);
       --text: #edf2f9;
       --muted: #98a6bc;
       --rule: rgba(237, 242, 249, 0.11);
-      --rule-strong: rgba(237, 242, 249, 0.22);
+      --rule-strong: rgba(237, 242, 249, 0.24);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -61,7 +63,6 @@
       padding: 0 28px;
     }
 
-    /* Верхняя строка */
     .topmeta {
       border-bottom: 1px solid var(--rule);
       font-size: 12.5px;
@@ -75,12 +76,7 @@
       gap: 16px;
       flex-wrap: wrap;
     }
-    .topmeta-actions {
-      display: flex;
-      gap: 18px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
+    .topmeta-actions { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
     .link-btn {
       background: none;
       border: none;
@@ -92,7 +88,6 @@
     }
     .link-btn:hover { color: var(--text); }
 
-    /* Шапка и навигация */
     .header {
       position: sticky;
       top: 0;
@@ -115,7 +110,7 @@
     body.night .brand-logo { background: #fff; padding: 4px 8px; border-radius: 6px; mix-blend-mode: normal; }
     .brand-mark {
       width: 46px; height: 46px; border-radius: 8px;
-      border: 1px solid var(--rule-strong);
+      border: 1.5px solid var(--primary);
       font-family: var(--font-serif); font-weight: 700; font-size: 19px; color: var(--primary);
       display: none; align-items: center; justify-content: center;
     }
@@ -140,7 +135,7 @@
     .nav-btn {
       background: none;
       border: none;
-      border-bottom: 2px solid transparent;
+      border-bottom: 2.5px solid transparent;
       color: var(--muted);
       font-size: 14px;
       font-weight: 500;
@@ -151,7 +146,6 @@
     .nav-btn:hover { color: var(--text); }
     .nav-btn.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
 
-    /* Стр. / Секции */
     .page { display: none; padding: 36px 0 84px; }
     .page.active { display: block; }
 
@@ -162,14 +156,13 @@
       align-items: start;
     }
 
-    /* Поиск и рубрики — без лишних коробок */
     .filter-strip {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 20px;
       padding-bottom: 24px;
-      margin-bottom: 32px;
+      margin-bottom: 36px;
       border-bottom: 1px solid var(--rule);
       flex-wrap: wrap;
     }
@@ -192,10 +185,12 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      border-bottom: 1px solid var(--rule-strong);
+      border-bottom: 1.5px solid var(--rule-strong);
       padding: 6px 2px;
       min-width: 240px;
+      transition: border-color 180ms var(--ease);
     }
+    .search-box:focus-within { border-bottom-color: var(--primary); }
     .search-box input {
       border: none;
       background: transparent;
@@ -205,10 +200,11 @@
       outline: none;
     }
 
-    /* Главная новость — крупно и просторно */
+    /* Якорь 1: главная новость с вертикальным акцентом и крупной типографикой */
     .lead-story {
-      padding-bottom: 36px;
+      padding: 4px 0 36px 22px;
       margin-bottom: 36px;
+      border-left: 3px solid var(--accent);
       border-bottom: 1px solid var(--rule);
       cursor: pointer;
     }
@@ -216,7 +212,7 @@
       font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       color: var(--accent);
       margin-bottom: 12px;
     }
@@ -238,24 +234,42 @@
       margin-bottom: 16px;
     }
     .meta-line { font-size: 12.5px; color: var(--muted); }
+    .read-more-inline {
+      display: inline-block;
+      margin-left: 14px;
+      font-weight: 600;
+      color: var(--primary);
+    }
 
-    /* Лента новостей — чистые строки с воздухом */
+    /* Якорь 2: заголовки разделов с точкой-маркером */
     .section-label {
       font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
+      letter-spacing: 0.09em;
+      color: var(--text);
       margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
+    .section-label::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
     .news-item {
-      padding: 22px 0;
+      padding: 22px 0 22px 14px;
       border-bottom: 1px solid var(--rule);
+      border-left: 2px solid transparent;
       cursor: pointer;
-      transition: transform 200ms var(--ease);
+      transition: border-color 180ms var(--ease), transform 200ms var(--ease);
     }
-    .news-item:first-child { padding-top: 0; }
-    .news-item:hover { transform: translateX(4px); }
+    .news-item:first-child { padding-top: 4px; }
+    .news-item:hover { border-left-color: var(--primary); transform: translateX(3px); }
     .news-item.is-read h2 { color: var(--muted); }
     .news-item-top {
       display: flex;
@@ -266,9 +280,10 @@
       color: var(--muted);
       margin-bottom: 8px;
     }
+    .news-cat { color: var(--primary); font-weight: 700; }
     .news-item h2 {
       font-family: var(--font-serif);
-      font-size: 20px;
+      font-size: 20.5px;
       line-height: 1.3;
       font-weight: 700;
       margin-bottom: 8px;
@@ -278,33 +293,60 @@
     .news-item:hover h2 { color: var(--primary); }
     .news-item p { font-size: 15px; color: var(--muted); max-width: 62ch; }
 
-    /* Сайдбар — спокойная колонка без перегруза */
+    /* Сайдбар с чёткими якорями */
     .side { display: flex; flex-direction: column; gap: 36px; }
-    .side-block { padding-top: 16px; border-top: 1px solid var(--rule-strong); }
+    .side-block { padding-top: 16px; border-top: 2px solid var(--rule-strong); }
     .side-title {
       font-family: var(--font-serif);
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 700;
       margin-bottom: 14px;
+    }
+    .issue-callout {
+      padding: 16px 18px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--primary);
+      margin-bottom: 14px;
+    }
+    .issue-num {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
     }
     .side-row {
       display: flex;
       justify-content: space-between;
       gap: 12px;
-      padding: 8px 0;
+      padding: 9px 0;
       border-bottom: 1px solid var(--rule);
       font-size: 13.5px;
     }
     .side-row:last-child { border-bottom: none; }
-    .side-link-item {
-      padding: 10px 0;
+    .side-row strong { color: var(--primary); }
+
+    /* Якорь 3: крупные номера 01 / 02 / 03 */
+    .popular-row {
+      display: flex;
+      gap: 14px;
+      align-items: baseline;
+      padding: 12px 0;
       border-bottom: 1px solid var(--rule);
       cursor: pointer;
-      font-size: 14px;
-      line-height: 1.42;
     }
-    .side-link-item:last-child { border-bottom: none; }
-    .side-link-item:hover { color: var(--primary); }
+    .popular-row:last-child { border-bottom: none; }
+    .popular-idx {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .popular-txt { font-size: 14px; line-height: 1.42; font-weight: 500; transition: color 180ms var(--ease); }
+    .popular-row:hover .popular-txt { color: var(--primary); }
 
     .btn-ghost {
       display: inline-flex;
@@ -337,7 +379,6 @@
     body.night .btn-solid { color: #0b1019; }
     .btn-solid:hover { opacity: 0.92; transform: translateY(-1px); }
 
-    /* Статьи, галерея, архив, история */
     .page-header {
       padding-bottom: 24px;
       margin-bottom: 36px;
@@ -352,7 +393,8 @@
     .page-header p { color: var(--muted); font-size: 15px; }
 
     .articles-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 36px 40px; }
-    .article-entry { padding-bottom: 28px; border-bottom: 1px solid var(--rule); cursor: pointer; }
+    .article-entry { padding: 4px 0 28px 16px; border-left: 2px solid var(--rule-strong); border-bottom: 1px solid var(--rule); cursor: pointer; transition: border-left-color 180ms var(--ease); }
+    .article-entry:hover { border-left-color: var(--accent); }
     .article-entry h3 { font-family: var(--font-serif); font-size: 21px; line-height: 1.3; margin: 8px 0 10px; transition: color 180ms var(--ease); }
     .article-entry:hover h3 { color: var(--primary); }
     .article-entry p { color: var(--muted); font-size: 15px; margin-bottom: 12px; }
@@ -377,6 +419,7 @@
     .archive-entry {
       background: var(--surface);
       border: 1px solid var(--rule);
+      border-top: 3px solid var(--primary);
       border-radius: 10px;
       padding: 24px;
       display: flex;
@@ -388,10 +431,9 @@
     .archive-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
     .history-list { max-width: 72ch; display: flex; flex-direction: column; gap: 28px; }
-    .history-entry { padding-bottom: 24px; border-bottom: 1px solid var(--rule); }
-    .history-year { font-family: var(--font-serif); font-weight: 700; color: var(--primary); margin-bottom: 6px; font-size: 16px; }
+    .history-entry { padding-left: 18px; padding-bottom: 24px; border-left: 2px solid var(--accent); border-bottom: 1px solid var(--rule); }
+    .history-year { font-family: var(--font-serif); font-weight: 700; color: var(--primary); margin-bottom: 6px; font-size: 17px; }
 
-    /* Подвал */
     .footer {
       border-top: 1px solid var(--rule);
       padding: 44px 0 32px;
@@ -401,7 +443,6 @@
     .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 36px; margin-bottom: 28px; }
     .footer h4 { font-family: var(--font-serif); color: var(--text); font-size: 15px; margin-bottom: 10px; }
 
-    /* Модальное окно */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -432,7 +473,7 @@
     .modal-body.fs-sm { font-size: 15px; }
     .modal-body.fs-lg { font-size: 19px; }
     .modal-body p { margin-bottom: 16px; max-width: 66ch; }
-    .tldr { padding: 14px 18px; background: var(--primary-soft); border-radius: 8px; margin-bottom: 18px; font-size: 15px; max-width: 66ch; }
+    .tldr { padding: 14px 18px; background: var(--primary-soft); border-left: 3px solid var(--primary); border-radius: 8px; margin-bottom: 18px; font-size: 15px; max-width: 66ch; }
     .modal-tools { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--rule); }
     .pdf-frame { width: 100%; height: 380px; border: 1px solid var(--rule); border-radius: 8px; margin-bottom: 14px; background: #fff; }
     .field { margin-bottom: 14px; }
@@ -528,10 +569,13 @@
 
       <aside class="side">
         <div class="side-block">
-          <div class="side-title">Свежий номер</div>
-          <p style="font-size: 14px; color: var(--muted); margin-bottom: 14px;" id="fresh-pdf-note">
-            Выпуск № 29 (6171) от 01.12.2026 в формате PDF.
-          </p>
+          <div class="side-title">Свежий выпуск</div>
+          <div class="issue-callout">
+            <div class="issue-num" id="issue-callout-num">№ 29 (6171)</div>
+            <p style="font-size: 13.5px; color: var(--muted);" id="fresh-pdf-note">
+              Выпуск от 01.12.2026 в формате PDF.
+            </p>
+          </div>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <a id="fresh-pdf-link" href="issue-29-6171-2026-12-01.pdf" target="_blank" class="btn-solid">Открыть PDF</a>
             <button type="button" class="btn-ghost" onclick="switchTab('archive')">Весь архив</button>
@@ -703,7 +747,7 @@
         <div class="lead-kicker">Главная тема • ${h.category}</div>
         <h1>${h.title}</h1>
         <p class="lead-excerpt">${h.excerpt}</p>
-        <div class="meta-line">${h.date} • ${h.read_time}</div>
+        <div class="meta-line">${h.date} • ${h.read_time} <span class="read-more-inline">Читать материал →</span></div>
       `;
     }
 
@@ -722,7 +766,7 @@
       const items = state.news.filter(n => savedIds.includes(n.id));
       if (!items.length) { box.style.display = "none"; return; }
       box.style.display = "block";
-      list.innerHTML = items.map(n => `<div class="side-link-item" onclick="openNews(${n.id})">${n.title}</div>`).join("");
+      list.innerHTML = items.map(n => `<div class="popular-row" onclick="openNews(${n.id})"><span class="popular-idx">★</span><span class="popular-txt">${n.title}</span></div>`).join("");
     }
 
     function renderFeed() {
@@ -741,7 +785,7 @@
         return `
           <article class="news-item ${isRead ? "is-read" : ""}" onclick="openNews(${n.id})">
             <div class="news-item-top">
-              <span>${n.category} • ${n.date} • ${n.read_time}${isRead ? " • Прочитано" : ""}</span>
+              <span><span class="news-cat">${n.category}</span> • ${n.date} • ${n.read_time}${isRead ? " • Прочитано" : ""}</span>
               <button type="button" class="link-btn" onclick="toggleSave(event, ${n.id})">${isSaved ? "Сохранено" : "В закладки"}</button>
             </div>
             <h2>${n.title}</h2>
@@ -752,15 +796,18 @@
     }
 
     function renderPopular() {
-      document.getElementById("popular-list").innerHTML = state.news.slice(0, 3).map(n => `
-        <div class="side-link-item" onclick="openNews(${n.id})">${n.title}</div>
+      document.getElementById("popular-list").innerHTML = state.news.slice(0, 3).map((n, idx) => `
+        <div class="popular-row" onclick="openNews(${n.id})">
+          <span class="popular-idx">0${idx + 1}</span>
+          <span class="popular-txt">${n.title}</span>
+        </div>
       `).join("");
     }
 
     function renderArticles() {
       document.getElementById("articles-list").innerHTML = state.articles.map((a, i) => `
         <article class="article-entry" onclick="openArticle(${i})">
-          <div class="meta-line">${a.topic} • ${a.read_time}</div>
+          <div class="meta-line"><span class="news-cat">${a.topic}</span> • ${a.read_time}</div>
           <h3>${a.title}</h3>
           <p>${a.lead}</p>
           <div class="meta-line">${a.author}</div>
@@ -785,7 +832,8 @@
     function renderArchive() {
       if (state.pdfIssues[0]) {
         const top = state.pdfIssues[0];
-        document.getElementById("fresh-pdf-note").textContent = `Выпуск ${top.number_label} от ${top.issue_date} в формате PDF.`;
+        document.getElementById("issue-callout-num").textContent = top.number_label;
+        document.getElementById("fresh-pdf-note").textContent = `Выпуск от ${top.issue_date} в формате PDF.`;
         document.getElementById("fresh-pdf-link").href = top.file_name;
         document.getElementById("side-issue").textContent = top.number_label;
       }
